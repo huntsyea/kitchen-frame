@@ -5,8 +5,14 @@ description: How to build, test, deploy, and configure the dashboard and Worker,
 tags: [deploy, wrangler, vite, cloudflare, configuration, secrets, operations]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+    at: 2026-12-05T16:58:40.123Z
 sources:
+  - id: openwiki-source-23d1f0d32031635db013d5ed
+    resource: repo://.github/scripts/prepare-openwiki-update.sh
+  - id: openwiki-source-f2292403088287d438035804
+    resource: repo://.github/scripts/test-prepare-openwiki-update.py
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-ea70eb6c045047448e446296
@@ -29,7 +35,7 @@ sources:
     resource: repo://dashboard/wrangler.jsonc
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-05T16:58:40.123Z" }
 ---
 
 # Build, deploy and configuration
@@ -64,7 +70,7 @@ Open the app once with `?key=<DASHBOARD_KEY>`; the page remembers the key. `?dia
 
 Production secrets are set with `npx wrangler secret put <NAME>` from `dashboard/`; the production values are kept in the gitignored `dashboard/.prod.vars`. Never print or commit them. Local development copies `dashboard/.dev.vars.example` to `dashboard/.dev.vars`.
 
-`dashboard/.dev.vars.example`, `.prod.vars` and `.frame.vars` are all gitignored (see `.gitignore`).
+`dashboard/.dev.vars`, `.prod.vars`, `.frame.vars` and `.ollama.vars` are all gitignored (see `.gitignore`).
 
 | Secret/var | Used for |
 | --- | --- |
@@ -89,6 +95,30 @@ The account is on Workers Paid. Steady use is roughly 1,500–2,000 Worker reque
 
 The Free plan's 10 ms cron CPU limit is why the calendar parser pre-filters feeds. The Worker remains on the Paid plan so the cron has enough headroom for a large calendar and for Durable Object WebSocket hibernation.
 
+## Continuous Integration (`.github/workflows/ci.yml`)
+
+CI runs on every push to `main` and on pull requests:
+
+| Job | What it checks |
+| --- | --- |
+| `openwiki-guards` | `bash -n` lints `.github/scripts/prepare-openwiki-update.sh`, and Python runs `.github/scripts/test-prepare-openwiki-update.py` to exercise publication decisions in disposable repositories. |
+| `dashboard` | `npm ci`, `npm test`, and `npm run build` inside `dashboard/`. |
+| `kiosk` | Builds the Android APK with `kiosk/build.sh` and uploads `kiosk/build/frame.apk` as a 14-day artifact. |
+
 ## Keeping this wiki current
 
-`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily (and on demand): it installs OpenWiki, runs `openwiki code --update`, removes transient run state, and opens a "docs: update OpenWiki" pull request with the `openwiki/` changes (preserving partial progress if the run fails). Inference runs on **Ollama Cloud** through OpenWiki's OpenAI-compatible provider (`https://ollama.com/v1`). It needs an `OLLAMA_API_KEY` repository secret; until that exists every step is skipped with a notice instead of failing. The model is the `OPENWIKI_MODEL_ID` repository variable, defaulting to `kimi-k2.7-code`. Pull requests opened by the workflow's `GITHUB_TOKEN` don't trigger CI, so the admin merges them by bypassing the required checks (they only touch `openwiki/`).
+`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily at 08:00 UTC and on demand. It has a single `openwiki-update` concurrency group so only one run may update the shared PR branch at a time.
+
+The workflow guards every step behind the `OLLAMA_API_KEY` repository secret:
+
+- If `OLLAMA_API_KEY` is unset, the first step prints a notice and the remaining steps are skipped, so the job succeeds without doing anything.
+- If the secret is set, it checks out the repository with full history (OpenWiki diffs against the commit it last documented), installs Node.js, installs `openwiki@0.7.2` plus optional `mermaid`/`jsdom` validation, and runs `openwiki code --update --print`.
+- Inference uses OpenWiki's OpenAI-compatible provider pointed at `https://ollama.com/v1`, with the model taken from the `OPENWIKI_MODEL_ID` repository variable defaulting to `kimi-k2.7-code`.
+- The prepare step then runs `.github/scripts/prepare-openwiki-update.sh`, which removes the transient `openwiki/.run.json` file, stages `openwiki/`, `AGENTS.md`, `.github/workflows/openwiki-update.yml` and (if it exists) `CLAUDE.md`, and decides whether there are publishable changes:
+  - Failed status-only attempts, where the only staged change is `openwiki/.last-update.json`, are discarded and the prior wiki is preserved.
+  - Interrupted runs that produced durable output (pages, claims, manifests, managed instructions) are kept so work is not lost.
+  - A successful no-op that refreshes `.last-update.json` is still publishable.
+- If changes remain, `peter-evans/create-pull-request` opens or updates a PR on the `openwiki/update` branch. The PR body records the OpenWiki outcome and the workflow run URL and warns that an `interrupted` status must not be treated as a completed update.
+- Finally, if OpenWiki's own step failed, the job exits with failure so a broken update does not silently merge.
+
+Pull requests opened by the workflow's `GITHUB_TOKEN` don't trigger CI, so the admin merges them by bypassing the required checks (they only touch `openwiki/`).

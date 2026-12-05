@@ -5,7 +5,7 @@ description: The Pastigio FRAME156 photo frame the dashboard runs on, and the sm
 tags: [kiosk, android, webview, device, adb, frame156]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+    at: 2026-12-05T16:58:40.123Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -19,7 +19,7 @@ sources:
     resource: repo://kiosk/build.sh
   - id: openwiki-source-b73a7f32e78736cbd3e31ddc
     resource: repo://kiosk/src/com/huntsyea/frame/MainActivity.java
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-05T16:58:40.123Z" }
 ---
 
 # Kiosk app and the frame device
@@ -76,9 +76,11 @@ The script runs the plain SDK toolchain in order:
 4. `zipalign -f 4` produces `aligned.apk`.
 5. `apksigner sign` signs it with `~/.android/debug.keystore`, creating `kiosk/build/frame.apk`.
 
-The resulting APK targets SDK 27 with min SDK 23, version name 1.3, version code 4. CI builds the
-same APK on every pull request and every push to `main` and uploads it as an artifact
-(`frame-apk`).
+The resulting APK targets SDK 27 with min SDK 23, version name 1.3, version code 4. CI builds it in
+a dedicated `kiosk` job on every pull request and every push to `main`, installing JDK 17 and the
+Android SDK, then running `kiosk/build.sh`, and uploading `kiosk/build/frame.apk` as a 14-day
+artifact named `frame-apk`. The same workflow also runs dashboard tests/build and OpenWiki
+publication guards.
 
 ### Install
 
@@ -109,8 +111,9 @@ Loading never gives up:
   `onPageFinished` only counts a real page with a title, because WebView's built-in error page
   also "finishes".
 
-The web page has its own second line of defence: `index.html` shows a "Starting…" placeholder and
-reloads itself after 10 s unless the app has booted (see
+The web page has its own second line of defence: `index.html` shows a "Starting…" placeholder,
+prints any script error or unhandled rejection on screen so the frame can be diagnosed without a
+cable, and reloads itself after 10 s unless the app has booted (see
 [app shell](../frontend/app-shell-state-and-polling.md)).
 
 ### WebView settings
@@ -163,11 +166,12 @@ Nothing under `/system` or any flash partition has been written. No backup was t
 ## Security warning
 
 The frame is root-accessible to any app with no prompt. The Home Assistant long-lived token is stored
-in the frame's localStorage (`frame-ha-token`) and pushed over ADB/DevTools from the gitignored
-`dashboard/.frame.vars`; it is not in the deployed site or in Cloudflare. The current token belongs
-to an admin HA account (owner's choice). Recommended: create a dedicated, limited "Kitchen Frame"
-user, put its token in `.frame.vars`, push it to the frame, and delete the old admin token in HA
-(Profile → Security). Keep the token secret and treat the frame as a trusted device.
+in the frame's localStorage (`frame-ha-url` and `frame-ha-token`) and pushed over ADB or Chrome remote
+debugging from the gitignored `dashboard/.frame.vars`; it is not in the deployed site or in
+Cloudflare. The current token belongs to an admin HA account (owner's choice). Recommended: create a
+dedicated, limited "Kitchen Frame" user, put its token in `.frame.vars`, push it to the frame, and
+delete the old admin token in HA (Profile → Security). Keep the token secret and treat the frame as
+a trusted device.
 
 ## Operating rules
 

@@ -3,6 +3,9 @@ type: guide
 title: Quickstart
 description: Entry point to this repository's wiki - what the photo-frame family dashboard is, how to run, test and deploy it, and which page to read for each kind of change.
 tags: [quickstart, overview, routing, getting-started]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-12T01:21:38.315Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -12,10 +15,7 @@ sources:
     resource: repo://dashboard/package.json
   - id: openwiki-source-0d4db84e2b7fee7556be759e
     resource: repo://dashboard/wrangler.jsonc
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+generated: { by: "openwiki/0.7.2", at: "2026-12-12T01:21:38.315Z" }
 ---
 
 # Quickstart
@@ -40,7 +40,8 @@ npm run dev         # local app + Worker; open /?key=<DASHBOARD_KEY> once
 npm run deploy      # vite build && wrangler deploy
 ```
 
-Then tap Settings → Reload on the frame to load the new build. Secrets, bindings and plan usage:
+Then reload the frame to pick up the new build: Settings → Reload, hold two fingers for 2 s and
+choose "Reload dashboard", or restart the kiosk. Secrets, bindings, CI and Cloudflare plan usage:
 [build, deploy and configuration](./operations/build-deploy-and-configuration.md).
 
 ## Rules that apply to every change
@@ -76,7 +77,7 @@ Then tap Settings → Reload on the frame to load the new build. Secrets, bindin
 | Deploy, configure secrets, or check Cloudflare usage | [Build, deploy and configuration](./operations/build-deploy-and-configuration.md) |
 | Add or fix tests, or verify a UI change | [Tests and verification](./testing/tests-and-verification.md) |
 
-Human-facing docs in the repo: `README.md` (setup), `AGENTS.md` (OpenWiki retrieval discipline),
+Human-facing docs in the repo: `README.md` (overview and setup), `AGENTS.md` (OpenWiki retrieval discipline),
 `docs/frame.md` (device record and undo commands), `docs/messages.md` and `docs/recipes.md`
-(agent API contracts), `docs/research.md` (upstream findings), `DESIGN.md` / `PRODUCT.md` (design
-and product briefs), `CLAUDE.md` (agent rules).
+(agent API contracts), `docs/research.md` (upstream findings and performance constraints),
+`DESIGN.md` / `PRODUCT.md` (design and product briefs), `CLAUDE.md` (agent rules).

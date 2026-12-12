@@ -5,7 +5,7 @@ description: The Pastigio FRAME156 photo frame the dashboard runs on, and the sm
 tags: [kiosk, android, webview, device, adb, frame156]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+    at: 2026-12-12T01:21:38.315Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -19,7 +19,7 @@ sources:
     resource: repo://kiosk/build.sh
   - id: openwiki-source-b73a7f32e78736cbd3e31ddc
     resource: repo://kiosk/src/com/huntsyea/frame/MainActivity.java
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-12T01:21:38.315Z" }
 ---
 
 # Kiosk app and the frame device
@@ -36,16 +36,16 @@ it). The facts that shape the code:
 
 | Property | Value | Consequence |
 | --- | --- | --- |
-| Android / WebView | 8.1 (API 27), WebView 106 | The web app targets Chrome 106 (no `oklch`, `color-mix`, CSS nesting, `:has`); see [views and design system](../frontend/views-components-and-design-system.md). |
+| Android / WebView | 8.1 (API 27), WebView 106 | The web app targets Chrome 106 (no `oklch`, `color-mix`, CSS nesting, `:has`); see [Views and design system](../frontend/views-components-and-design-system.md). |
 | SoC / RAM | Rockchip RK3326, 32-bit, ~951 MB | Slow JS and image decoding; the app avoids big DOMs, shadows and blur. |
-| Screen | 1920×1080 at 170 dpi | The page uses a 1280px-wide viewport, so it renders at 1280×720 CSS px at 1.5×. |
+| Screen | 1920×1080 at 170 dpi | The page uses a 1280 CSS px viewport, so it renders at 1280×720 at 1.5×. |
 | Clock | No battery-backed RTC | Every power-up starts at 2008-12-31 until Wi-Fi time sync, so the first HTTPS load fails certificate checks. |
-| Trust store | Lacks DigiCert Global Root G2 | The frame can't fetch Apple's photo servers directly; the Worker proxies photos (see [photos](../feeds/photos-and-slideshow.md)). |
+| Trust store | Lacks DigiCert Global Root G2 | The frame can't fetch Apple's photo servers directly; the Worker proxies photos (see [Photos and slideshow](../feeds/photos-and-slideshow.md)). |
 | Root | `su` works without a prompt | Anything installed on the frame can get root; the Home Assistant token stored on it is therefore sensitive. |
 
 Changes made to the frame (all reversible, nothing written to `/system`): the vendor OTA and
 Rockchip updaters are disabled, Frameo is disabled, and the kiosk is installed and set as the Home
-activity. ADB only works with Frameo's "Transfer from computer" turned off; the USB link drops
+activity. ADB only works with Frameo's **Transfer from computer** turned off; the USB link drops
 occasionally, so commands should be retried rather than assumed failed.
 
 ## The kiosk app
@@ -78,7 +78,7 @@ The script runs the plain SDK toolchain in order:
 
 The resulting APK targets SDK 27 with min SDK 23, version name 1.3, version code 4. CI builds the
 same APK on every pull request and every push to `main` and uploads it as an artifact
-(`frame-apk`).
+(`frame-apk`, kept for 14 days).
 
 ### Install
 
@@ -89,9 +89,9 @@ adb install -r kiosk/build/frame.apk
 ### Boot and URL
 
 The manifest registers the activity for `MAIN` with the `LAUNCHER`, `HOME` and `DEFAULT`
-categories, `singleTask`, so after `cmd package set-home-activity com.huntsyea.frame/.MainActivity`
-the frame boots into it and pressing Back does nothing (`onBackPressed` is empty: a Home app has
-nowhere to go back to).
+categories, `singleTask`, so after
+`cmd package set-home-activity com.huntsyea.frame/.MainActivity` the frame boots into it and
+pressing Back does nothing (`onBackPressed` is empty: a Home app has nowhere to go back to).
 
 The dashboard URL (including `?key=<DASHBOARD_KEY>`) is set once over ADB with
 `am start -n com.huntsyea.frame/.MainActivity -d '<url>'`. `handleIntent` saves it to the `kiosk`
@@ -110,8 +110,8 @@ Loading never gives up:
   also "finishes".
 
 The web page has its own second line of defence: `index.html` shows a "Starting…" placeholder and
-reloads itself after 10 s unless the app has booted (see
-[app shell](../frontend/app-shell-state-and-polling.md)).
+reloads itself after 10 s unless the app has booted, and it surfaces script errors on screen so
+the frame can be diagnosed without a cable (see [App shell state and polling](../frontend/app-shell-state-and-polling.md)).
 
 ### WebView settings
 
@@ -119,8 +119,8 @@ JavaScript and DOM storage are on (the dashboard keeps its key, settings and las
 localStorage). Wide viewport is honoured so `<meta name="viewport" content="width=1280">` works,
 zoom is off, links stay inside the kiosk, and the screen is kept on. Mixed content is always
 allowed because the https dashboard talks to Home Assistant on the LAN over plain `ws://` (see
-[Home Assistant](../integrations/home-assistant-music-and-speech.md)). Immersive sticky mode hides
-the system bars whenever the window regains focus.
+[Home Assistant: music and speech](../integrations/home-assistant-music-and-speech.md)). Immersive
+sticky mode hides the system bars whenever the window regains focus.
 
 ### Brightness bridge
 
@@ -172,7 +172,7 @@ user, put its token in `.frame.vars`, push it to the frame, and delete the old a
 ## Operating rules
 
 - Prefer verifying UI changes in a headless browser at 1280×720 over scripted taps on the frame,
-  which may be in use (see [tests and verification](../testing/tests-and-verification.md)).
+  which may be in use (see [Tests and verification](../testing/tests-and-verification.md)).
 - Don't reboot or power-cycle the frame without asking its owner.
 - New web builds reach the frame on its next page load (Settings → Reload); kiosk changes need a
-  rebuilt APK installed over USB. See [build and deploy](../operations/build-deploy-and-configuration.md).
+  rebuilt APK installed over USB. See [Build, deploy and configuration](../operations/build-deploy-and-configuration.md).

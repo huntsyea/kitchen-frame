@@ -15,7 +15,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "lucide-static": "^1.63.0",
     "svelte": "^5.57.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "wrangler": "^4.149.0"
   },
   "dependencies": {

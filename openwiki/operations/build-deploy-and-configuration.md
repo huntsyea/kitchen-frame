@@ -3,10 +3,9 @@ type: operations
 title: Build, deploy and configuration
 description: How to build, test, deploy, and configure the dashboard and Worker, including secrets, bindings, Cloudflare usage and cost boundaries, and how this wiki is kept up to date.
 tags: [deploy, wrangler, vite, cloudflare, configuration, secrets, operations]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
 sources:
+  - id: openwiki-source-23d1f0d32031635db013d5ed
+    resource: repo://.github/scripts/prepare-openwiki-update.sh
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-ea70eb6c045047448e446296
@@ -29,7 +28,10 @@ sources:
     resource: repo://dashboard/wrangler.jsonc
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-25T15:36:49.788Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-25T15:36:49.788Z
 ---
 
 # Build, deploy and configuration
@@ -64,7 +66,7 @@ Open the app once with `?key=<DASHBOARD_KEY>`; the page remembers the key. `?dia
 
 Production secrets are set with `npx wrangler secret put <NAME>` from `dashboard/`; the production values are kept in the gitignored `dashboard/.prod.vars`. Never print or commit them. Local development copies `dashboard/.dev.vars.example` to `dashboard/.dev.vars`.
 
-`dashboard/.dev.vars.example`, `.prod.vars` and `.frame.vars` are all gitignored (see `.gitignore`).
+`dashboard/.dev.vars.example`, `.prod.vars`, `.frame.vars` and `.ollama.vars` are all gitignored (see `.gitignore`).
 
 | Secret/var | Used for |
 | --- | --- |
@@ -75,9 +77,9 @@ Production secrets are set with `npx wrangler secret put <NAME>` from `dashboard
 | `ALBUM_URL` | iCloud shared album link with Public Website on. |
 | `WEATHER_LAT`, `WEATHER_LON` | Weather location (optional `WEATHER_UNIT`). |
 | `DISPLAY_TZ` (optional) | Fallback zone for floating calendar times. |
-| `TODOIST_GROCERY_PROJECT`, `TODOIST_TODO_PROJECT` | Todoist project names for groceries and tasks (default "Groceries" / "To-do"). |
+| `TODOIST_GROCERY_PROJECT`, `TODOIST_TODO_PROJECT` | Todoist project names for groceries and tasks. The Worker falls back to "Groceries" / "To-do" when these are unset; this deployment configures "Grocery List" / "Household" in `wrangler.jsonc`. |
 
-Home Assistant credentials are deliberately **not** Worker secrets: they live only in the frame's localStorage, pushed from the gitignored `.frame.vars` (see [Home Assistant](../integrations/home-assistant-music-and-speech.md)). Agent tooling on the developer's machine uses `KITCHEN_FRAME_URL` / `KITCHEN_FRAME_TOKEN` from `~/.zshenv`.
+Home Assistant credentials are deliberately **not** Worker secrets: they live only in the frame's localStorage, pushed from the gitignored `.frame.vars` (see [Home Assistant](../integrations/home-assistant-music-and-speech.md)).
 
 ## Getting a new build onto the frame
 
@@ -91,4 +93,4 @@ The Free plan's 10 ms cron CPU limit is why the calendar parser pre-filters feed
 
 ## Keeping this wiki current
 
-`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily (and on demand): it installs OpenWiki, runs `openwiki code --update`, removes transient run state, and opens a "docs: update OpenWiki" pull request with the `openwiki/` changes (preserving partial progress if the run fails). Inference runs on **Ollama Cloud** through OpenWiki's OpenAI-compatible provider (`https://ollama.com/v1`). It needs an `OLLAMA_API_KEY` repository secret; until that exists every step is skipped with a notice instead of failing. The model is the `OPENWIKI_MODEL_ID` repository variable, defaulting to `kimi-k2.7-code`. Pull requests opened by the workflow's `GITHUB_TOKEN` don't trigger CI, so the admin merges them by bypassing the required checks (they only touch `openwiki/`).
+`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily at 08:00 UTC (and on demand) with concurrency group `openwiki-update` so only one run updates the shared PR branch at a time. If the `OLLAMA_API_KEY` repository secret is not set, every other step is skipped with a notice rather than failing. When the key is present, the workflow installs OpenWiki (plus optional `mermaid` and `jsdom` for diagram validation), runs `openwiki code --update --print` against Ollama Cloud through OpenWiki's OpenAI-compatible provider (`https://ollama.com/v1`), then runs `.github/scripts/prepare-openwiki-update.sh` to remove transient run state (`openwiki/.run.json`) and stage the durable changes. It opens a "docs: update OpenWiki" pull request only when there are real changes; failed status-only attempts are not published. The pull request body warns that an `interrupted` status preserves unfinished-work semantics and must not be treated as a completed update. Finally, if OpenWiki itself failed, the job exits with an error so the failure is visible even though partial wiki output may have been preserved. The model is the `OPENWIKI_MODEL_ID` repository variable, defaulting to `kimi-k2.7-code`. Pull requests opened by the workflow's `GITHUB_TOKEN` don't trigger CI, so the admin merges them by bypassing the required checks (they only touch `openwiki/`).

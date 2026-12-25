@@ -5,7 +5,7 @@ description: The Pastigio FRAME156 photo frame the dashboard runs on, and the sm
 tags: [kiosk, android, webview, device, adb, frame156]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+    at: 2026-12-25T15:36:49.788Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml

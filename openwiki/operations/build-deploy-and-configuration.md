@@ -3,10 +3,13 @@ type: operations
 title: Build, deploy and configuration
 description: How to build, test, deploy, and configure the dashboard and Worker, including secrets, bindings, Cloudflare usage and cost boundaries, and how this wiki is kept up to date.
 tags: [deploy, wrangler, vite, cloudflare, configuration, secrets, operations]
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
 sources:
+  - id: openwiki-source-23d1f0d32031635db013d5ed
+    resource: repo://.github/scripts/prepare-openwiki-update.sh
+  - id: openwiki-source-f2292403088287d438035804
+    resource: repo://.github/scripts/test-prepare-openwiki-update.py
+  - id: openwiki-source-164e2da859b5277df81c7d94
+    resource: repo://.github/workflows/ci.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-ea70eb6c045047448e446296
@@ -21,6 +24,8 @@ sources:
     resource: repo://dashboard/vite.config.js
   - id: openwiki-source-394f238f10df4406a597a196
     resource: repo://dashboard/worker/calendar.js
+  - id: openwiki-source-93f607093c26733ac1476b93
+    resource: repo://dashboard/worker/images.js
   - id: openwiki-source-761c8b9c5f5e1234a74d94a4
     resource: repo://dashboard/worker/index.js
   - id: openwiki-source-cb5a2109e8a56015671f5cae
@@ -29,7 +34,10 @@ sources:
     resource: repo://dashboard/wrangler.jsonc
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-29T16:22:36.755Z" }
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-29T16:22:36.755Z
 ---
 
 # Build, deploy and configuration
@@ -47,6 +55,10 @@ Everything deployable lives in `dashboard/`: one Cloudflare Worker that serves t
 
 Open the app once with `?key=<DASHBOARD_KEY>`; the page remembers the key. `?diag` turns on a perf overlay (fps, jank, DOM size, image megapixels, heap).
 
+## Vite build targets (`dashboard/vite.config.js`)
+
+Most cheap Android photo frames top out at WebView 106 (Chromium M106, roughly the last for API 23), so `build.target` is `chrome106`. `cssTarget` is deliberately lower (`chrome61`) because that WebView rejects 4/8-digit hex colours, and a newer CSS target lets the minifier rewrite `rgba()` into that form. The dev server listens on the LAN and allows `*.getbb.app` for remote port sharing.
+
 ## Worker configuration (`dashboard/wrangler.jsonc`)
 
 | Setting | Purpose |
@@ -56,7 +68,7 @@ Open the app once with `?key=<DASHBOARD_KEY>`; the page remembers the key. `?dia
 | `kv_namespaces` (`CALENDAR`) | One KV namespace for the calendar, album list, photo bytes (`photo:<id>`), saved recipes and recipe images. |
 | `durable_objects` (`MESSAGES` → `MessageRoom`) + migration `v1` `new_sqlite_classes` | The hibernating message room (see [agent messages](../features/agent-messages.md)). |
 | `triggers.crons: */10 * * * *` | Calendar refresh (see [calendar](../feeds/calendar.md)). |
-| `images` (`IMAGES`) | One-time resizing of saved-recipe and slideshow photos. |
+| `images` (`IMAGES`) | Optional one-time resizing of saved-recipe and slideshow photos. |
 | `vars` | `TODOIST_GROCERY_PROJECT` = "Grocery List", `TODOIST_TODO_PROJECT` = "Household". |
 | `observability` | Workers logs on. |
 
@@ -64,20 +76,20 @@ Open the app once with `?key=<DASHBOARD_KEY>`; the page remembers the key. `?dia
 
 Production secrets are set with `npx wrangler secret put <NAME>` from `dashboard/`; the production values are kept in the gitignored `dashboard/.prod.vars`. Never print or commit them. Local development copies `dashboard/.dev.vars.example` to `dashboard/.dev.vars`.
 
-`dashboard/.dev.vars.example`, `.prod.vars` and `.frame.vars` are all gitignored (see `.gitignore`).
+`dashboard/.dev.vars`, `.prod.vars`, `.frame.vars` and `.ollama.vars` are all gitignored (see `.gitignore`).
 
 | Secret/var | Used for |
 | --- | --- |
-| `DASHBOARD_KEY` | The frame's key for every API call (unset = no check, dev only). |
-| `AGENT_TOKEN` | Agents posting messages and saving recipes; reads nothing. |
-| `CALENDAR_URLS` | iCal links (iCloud public `webcal://`, Google secret address/holidays). |
-| `TODOIST_TOKEN` | Todoist API. |
-| `ALBUM_URL` | iCloud shared album link with Public Website on. |
-| `WEATHER_LAT`, `WEATHER_LON` | Weather location (optional `WEATHER_UNIT`). |
-| `DISPLAY_TZ` (optional) | Fallback zone for floating calendar times. |
-| `TODOIST_GROCERY_PROJECT`, `TODOIST_TODO_PROJECT` | Todoist project names for groceries and tasks (default "Groceries" / "To-do"). |
+| `DASHBOARD_KEY` | The frame's key for every API call. Unset = no check (dev only). |
+| `AGENT_TOKEN` | Agents posting messages and saving recipes; reads nothing. Optional. |
+| `CALENDAR_URLS` | iCal links (Google secret address, iCloud public `webcal://`, holidays). Space/comma/newline separated. |
+| `TODOIST_TOKEN` | Todoist API. Optional; without it the lists API returns 503. |
+| `ALBUM_URL` | iCloud shared album link with Public Website on. Optional; without it the slideshow gets an empty list. |
+| `WEATHER_LAT`, `WEATHER_LON` | Weather location (optional `WEATHER_UNIT`). Optional; weather returns an error object when unset. |
+| `DISPLAY_TZ` (optional) | Fallback IANA zone for floating calendar times. |
+| `TODOIST_GROCERY_PROJECT`, `TODOIST_TODO_PROJECT` | Todoist project names for groceries and tasks. `wrangler.jsonc` sets them to "Grocery List" / "Household"; `worker/todoist.js` falls back to "Groceries" / "To-do" if the vars are absent. |
 
-Home Assistant credentials are deliberately **not** Worker secrets: they live only in the frame's localStorage, pushed from the gitignored `.frame.vars` (see [Home Assistant](../integrations/home-assistant-music-and-speech.md)). Agent tooling on the developer's machine uses `KITCHEN_FRAME_URL` / `KITCHEN_FRAME_TOKEN` from `~/.zshenv`.
+Home Assistant credentials are deliberately **not** Worker secrets: they live only in the frame's localStorage, pushed from the gitignored `.frame.vars` (see [Home Assistant](../integrations/home-assistant-music-and-speech.md)).
 
 ## Getting a new build onto the frame
 
@@ -89,6 +101,27 @@ The account is on Workers Paid. Steady use is roughly 1,500–2,000 Worker reque
 
 The Free plan's 10 ms cron CPU limit is why the calendar parser pre-filters feeds. The Worker remains on the Paid plan so the cron has enough headroom for a large calendar and for Durable Object WebSocket hibernation.
 
+### Graceful degradation when optional features are unconfigured
+
+Several features are optional and degrade cleanly if their secret or binding is missing:
+
+- No `ALBUM_URL`: `/api/photos` returns `{ photos: [], error: 'Add ALBUM_URL to show photos' }`.
+- No `TODOIST_TOKEN`: list routes return 503 with `error: 'Add TODOIST_TOKEN to connect Todoist'`.
+- No `WEATHER_LAT`/`WEATHER_LON`: `/api/weather` returns `{ error: 'Set WEATHER_LAT and WEATHER_LON' }`.
+- No `AGENT_TOKEN`: agents cannot post messages or save recipes; the frame still uses `DASHBOARD_KEY` for its own saves.
+- No `IMAGES` binding, an image smaller than the threshold, or a failed resize: `worker/images.js` keeps the original bytes instead of transforming them.
+
 ## Keeping this wiki current
 
-`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily (and on demand): it installs OpenWiki, runs `openwiki code --update`, removes transient run state, and opens a "docs: update OpenWiki" pull request with the `openwiki/` changes (preserving partial progress if the run fails). Inference runs on **Ollama Cloud** through OpenWiki's OpenAI-compatible provider (`https://ollama.com/v1`). It needs an `OLLAMA_API_KEY` repository secret; until that exists every step is skipped with a notice instead of failing. The model is the `OPENWIKI_MODEL_ID` repository variable, defaulting to `kimi-k2.7-code`. Pull requests opened by the workflow's `GITHUB_TOKEN` don't trigger CI, so the admin merges them by bypassing the required checks (they only touch `openwiki/`).
+`AGENTS.md` carries the OpenWiki usage block. `.github/workflows/openwiki-update.yml` runs daily at 08:00 UTC (and on demand), installs OpenWiki 0.7.2 (plus Mermaid and jsdom for diagram validation), and runs `openwiki code --update --print`. Inference uses **Ollama Cloud** through OpenWiki's OpenAI-compatible provider at `https://ollama.com/v1`, authenticated with the `OLLAMA_API_KEY` repository secret; the model comes from the `OPENWIKI_MODEL_ID` repository variable and defaults to `kimi-k2.7-code`. Until `OLLAMA_API_KEY` is set, the workflow skips the remaining steps with a notice rather than failing.
+
+After OpenWiki runs, `.github/scripts/prepare-openwiki-update.sh` is called with the step outcome:
+
+- It removes the transient `openwiki/.run.json` queue file.
+- It stages `openwiki/`, `AGENTS.md`, `.github/workflows/openwiki-update.yml`, and `CLAUDE.md` if it exists.
+- It reads `openwiki/.last-update.json` status. If the run did not end as a successful `complete` run and the only staged change is `.last-update.json`, it restores everything and reports no changes, preserving the prior wiki and any open update PR.
+- A successful no-op (only `.last-update.json` changed with status `complete`) is still publishable.
+
+If there are staged changes, the workflow opens (or updates) a pull request on the `openwiki/update` branch with the title `docs: update OpenWiki`. Because the PR is opened by `GITHUB_TOKEN`, it does not trigger CI; an admin merges it by bypassing the required checks. If the OpenWiki step failed, the workflow still creates or updates the PR when there is durable output, then exits with code 1 so the run is marked failed.
+
+A separate CI job named `openwiki-guards` validates the script with `bash -n .github/scripts/prepare-openwiki-update.sh` and runs `python3 .github/scripts/test-prepare-openwiki-update.py`, which exercises the publication decisions in disposable Git repositories without inference.

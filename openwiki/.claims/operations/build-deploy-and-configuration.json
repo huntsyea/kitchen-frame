@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d48aa6627314b23e3febaaf2af659cf8bbd800f6e093004339899d8f3c814be9",
+  "pageVersion": "sha256:4e4ed9ed23f2a7d1590cccfbdac40cf568af8c2c88c322d260c4779066c5966a",
   "claims": [
     {
       "id": "claim_ef1b1fedf37544eba6ce52d3bce5fcbe",
@@ -66,21 +66,25 @@
     },
     {
       "id": "claim_a57406e6bd1541ca8c16c54b94ebe112",
-      "statement": "A scheduled GitHub Actions workflow runs OpenWiki daily (and on demand), removes transient run state, and opens a pull request with the wiki changes, failing the job if OpenWiki failed.",
+      "statement": "A scheduled GitHub Actions workflow runs OpenWiki daily at 08:00 UTC (and on demand), installs OpenWiki with optional Mermaid/jsdom validation, runs `openwiki code --update --print`, and opens (or updates) a pull request on the `openwiki/update` branch; the workflow exits with code 1 when OpenWiki failed, so the run is marked failed even if a PR with durable output was created.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L94",
-          "version": "repo-lines-v1:sha256:c845cbc0d5a61ab3f5819d9040cc7bc27c85c03a86b1cfc82eafb7cddf6a0a3e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/scripts/prepare-openwiki-update.sh#L1-L41",
+          "version": "repo-lines-v1:sha256:1ed97be979a107c6acfb5ad315365e8ccb43bf8e41bde63de7407311b7eb3e5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L95",
+          "version": "repo-lines-v1:sha256:e83da4a5159ab59c5ac4e5c26422a3f34dc3161bcb94e555ed8c00d73a23ccc7:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_b2f299c51e0b497daf6fd5943b577cb4",
-      "statement": "The OpenWiki workflow uses Ollama Cloud through the OpenAI-compatible provider with the OLLAMA_API_KEY secret and an OPENWIKI_MODEL_ID repository variable defaulting to kimi-k2.7-code, and skips every step with a notice when the key is not set.",
+      "statement": "The OpenWiki workflow uses Ollama Cloud through OpenWiki's OpenAI-compatible provider with the `OLLAMA_API_KEY` repository secret and an `OPENWIKI_MODEL_ID` repository variable defaulting to `kimi-k2.7-code`, and skips every substantive step with a notice when the key is not set.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L12-L57",
-          "version": "repo-lines-v1:sha256:6cec92ddff0d60ddd8429329c7992ccd9def9258d1e2cf537b16276e6b40e975:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2ZmMGQ0OGMxODNlMmNjZmM0NjVhYjcxYTU0NDVjNTdmOTIyZTRlZGE0NTI1OWMxZTFjMzhmZWY0ZGExMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYjA2NzUzNmJhYTc4YWQwMWNmYjFlYWM1MWU2OWZlNmM1ZjRkZTVhYzI2M2NlOGIwNDM0NGQ2N2IxYWIxNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjdkMzdmYjI5NzM5OWZlYTJhNWNlZjFjYzQwMjhjODk5NzlhOTA1MGE5Mjg1NmYwZDk2ZTFjMThiYTE5YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MTQ3YTkzYWIxMzA1ZDEzN2E0MjdjZTNjNzM4MWZlM2NhY2VmYzkyYzFkOGJmNmVhZWVlOThiMDc5Y2U5MTcifQ"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L17-L59",
+          "version": "repo-lines-v1:sha256:4d661fcdcf15bf86e8e19d9dd9e40370215ff9c01c47d79ce7e959b0a8e2d8bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2ZmMGQ0OGMxODNlMmNjZmM0NjVhYjcxYTU0NDVjNTdmOTIyZTRlZGE0NTI1OWMxZTFjMzhmZWY0ZGExMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYjhiYzEzOWY5MDM0NjIzYzI4N2JmZjE1ZWNiNjFmZDAwYmZjODdiYjIzNjAwZWQxODJiODc2NGQwYTA2MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjdkMzdmYjI5NzM5OWZlYTJhNWNlZjFjYzQwMjhjODk5NzlhOTA1MGE5Mjg1NmYwZDk2ZTFjMThiYTE5YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1NmU4YmI2OWNkNWQ5OWI2MTg5Yzk0NmJhNjQwNmFmYTE5ZTljZDAwN2UwMWZiOTMwYzFiYzVkYTYyNTFkNTcifQ"
         }
       ]
     },
@@ -135,10 +139,50 @@
           "version": "repo-lines-v1:sha256:9c0a8eb3d54e0d31c7bf665949cf6703014110821b266ea68817b38f18c60e2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA1YzUyMjRiNmE0YjMyMDk2MDRlNzU4MjU0YWFlZGMwYjNmZWQzNWFkMGZlNjg2ZGVlM2IyODlhZDBlMGJhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ1N2I4ZWE4Y2FhOTBlODczNmJlNzkzNGI4ZTVhMzhmYzk3NTNkOWQ4OWE3ZmM5YTIzZWE2ZWI4NmQ2YTFmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhhMmYxYmM0MjIwNjk5YTdhMDg5NGQ3MTcxNDQ4NjYwZGU2NGQ1NmRjOTRmMjU2ODU4MDA1NTc2ZjkxNGU5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY3NzcwNDAzZmQ0ZTk2YmNiNWJlNjc5M2E3M2E1OTU1YWI2N2E2NjRjOTBmMmY1YTgwMzI1NzRhZWZhMjUxYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_642eda5978814d81aa10932c407226f2",
+      "statement": "The OpenWiki publication script removes the transient `openwiki/.run.json` queue, stages `openwiki/`, `AGENTS.md`, `.github/workflows/openwiki-update.yml`, and optional `CLAUDE.md`, discards unsuccessful runs whose only change is `openwiki/.last-update.json`, and reports `has-changes=true` for any other staged changes including successful metadata-only updates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/prepare-openwiki-update.sh#L11-L41",
+          "version": "repo-lines-v1:sha256:0114e722ca93c71ae3ed1927d913596e6425ed4410789a88a985119d4a68395e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMWFjNGE2YmM4OTBjNTBhMGEwOTAyOWNmZmNjOTY3OTdlYmViZTMxNGFiMDAyNDc5ZDE0ZjQxNDU1OWI0YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiM2E1YjIzMDA2Y2I2NzgxOWQ2NWQxYjVmMWM5Njg2NzE0MGQzOWE0ZDgzM2RiZGJiODc4MGU0ODA2YjBiNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/scripts/test-prepare-openwiki-update.py#L1-L135",
+          "version": "repo-lines-v1:sha256:a188de8b7a3e9633fff34bdf21ac38338f2847817103fdbe17857546e24a3ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhODAzZTcwMzI1MTUwNmEyYmE4OTZlOGJmZDE3MjVlYmY5NGEzZjg5M2NiMGZjYjZhZDkxMzU3MDIzZjU0MGRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkZTkzZDg5MzkwNmVlYWYyY2FkY2M2NTU4NTk3YmQ5MzMwZTJlYjY5ZGZiNjBhOWM4MTc1MjE4NTI3ZTcyNjgxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L16-L22",
+          "version": "repo-lines-v1:sha256:af508db3c980a3f770b70fe21fb6b8508cc40ee8fb6f83e8ba70b32edd85dd43:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ3MDA2N2FhOWExMWZhYWZkMzdiODQxMTYxMGI5ZTg2YWY0NjY4M2E1ZGM0OTNkM2NiNTk2ZjllZWNmODU1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVmZWZlOTg4OTU5MDYzMDk2OTQ1MTc0ZjM5NWVjMzk0NGIwODJmYzFmYWE3OTZlNzVmZDZjOWM3ZmU3ZGQyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDljMWI0N2U1NzQyYThjYzA2MTBmZWVjYmVmOTBjMWY2MGI3ZjNiYzg3NDhhZmIzM2Q2MjQ4OWQ0MTNjMjhlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdiOWQxN2JmODYxYTcxMDE4NDk5Nzk5NWI1MDVhNmFlNGE3YzRkNGI3M2QwZjNlZWIxOTA5MmZiZTlmMjEzNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c09d12cb189b4c8197713e8bd2c1eaaa",
+      "statement": "Several dashboard features degrade cleanly when their secret or binding is missing: no `ALBUM_URL` returns an empty photos list, no `TODOIST_TOKEN` returns 503, missing weather coordinates return an error object, missing `AGENT_TOKEN` disables agent writes, and a missing or failing `IMAGES` binding keeps original image bytes.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/images.js#L5-L15",
+          "version": "repo-lines-v1:sha256:f6f6251f153d52aa7b598d6d6f16f51fa2680b5dd290496bfd60ebecc96e629f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiODc4NjQyN2ZlNzM3OTQxMzE0YjEzMDJmNTI0MzVmMDE2Mjc3Njc5Mjg5MzYwN2FjY2YyZjJlY2IxZDY4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmMWU0ZDJkZjM2N2RhYzI5MjQ0NjM4YjBmYjM3ODdmMjVhNmI3MGZlNTNjMGYzYWNkZWQwYTBmNmEyYWFiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L72-L76",
+          "version": "repo-lines-v1:sha256:2f6b0ff1f2b2b5b5804a1247311494781a837f6d235d8a9642354749fd5fef7a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYyNzU4MzdjNzJiMTk2ZjA5MThjNjg4YjYyZGNjMDA0ODI3ZjRmY2YyNmYzYjZhOTAyMmExODNhNWFlYWY0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM4ZDI0NDg3OWYwZjg0Y2U5NGU4OTZiMmRlMDQ4ZDZiMjc5ZDIzY2Y3NWE5MTk2ZWNkMGZhNjdkMzgyZGRiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVhODRjNWYzZTMwNTdiZWJhOTQzZmVjOTMwOWNjNmIxODkyOGMwNmNlYTVlNTFmODA1MDk5YmQ3MDA3OWU1YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L99-L100",
+          "version": "repo-lines-v1:sha256:290e214aef6f065e1c59faf41d779a81947fbf3c42a3e61fccd1ff9e77407c26:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhjNjFiZjZiZWVmYWY5MDliYWQ2ZDcwMjhlMzYxYzE4ODUxNGMwYjI0MDVjM2QyOTk2NDIzZmUwNDZkZjM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg5ZDU4ZmIzNmU1ODk5ZWZlODgzMmY3ZTJhNWJjYzZjNzAzOThkMTY0YTQ3YmY4MGM1OTJjZDg3MDg4NTIxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNhMWQ4Y2Q5Y2NhOGFlZjQzMjEyYmFhZjFkZmU2NmNjYWZmNTU1N2E2MWJkNTk0NDQ0NTA5N2VhNDdlZmM0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMxNzExMTA2N2Q1NzFkM2NkNTU2NTQ2MzRlMTRiNWMzZDJhOThkMmIxOGMxYzQwOTZkYWE4N2E1ZTUxOTE5YyJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/weather.js#L3-L4",
+          "version": "repo-lines-v1:sha256:7639b2f5ae74593225721e4635d752bf20e37935e60b36c119246664154bb480:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWQ0MjBjZTM0ZWEyY2VhOGQ0Zjk0YTMzOWJlZGY5NzU5MTkxNWZjNGUxNzJjZmU2Njk0MTVmMThmOTY4MGJmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE3OTc2NWFmOTllNjgyNjA0NzVkZTQwNWMxYTlmM2M3MmY3ZjdkYjI2N2RkMDU3YTZjN2I2NWQyMjgyYjg5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjM5NmRkY2MzMWQ1NTU2ZTcyZjk2YTZlNzFjMmJjMWVhOGIzNTU5M2FhYWRjMjJlOTA0NmJmYjllZjY2NzgzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRlZmMwZTNhZmY2NDE4ZTkzMzBiMzI3Y2NiMjc2NGVmNzMyZjFhMjQzNDllYzdiMGMwMTExODkxYjE3YWNiOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T16:22:36.755Z"
   }
 }

@@ -5,7 +5,7 @@ description: The Pastigio FRAME156 photo frame the dashboard runs on, and the sm
 tags: [kiosk, android, webview, device, adb, frame156]
 verified:
   - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+    at: 2026-12-29T16:22:36.755Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -19,7 +19,7 @@ sources:
     resource: repo://kiosk/build.sh
   - id: openwiki-source-b73a7f32e78736cbd3e31ddc
     resource: repo://kiosk/src/com/huntsyea/frame/MainActivity.java
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
+generated: { by: "openwiki/0.7.2", at: "2026-12-29T16:22:36.755Z" }
 ---
 
 # Kiosk app and the frame device
@@ -77,8 +77,8 @@ The script runs the plain SDK toolchain in order:
 5. `apksigner sign` signs it with `~/.android/debug.keystore`, creating `kiosk/build/frame.apk`.
 
 The resulting APK targets SDK 27 with min SDK 23, version name 1.3, version code 4. CI builds the
-same APK on every pull request and every push to `main` and uploads it as an artifact
-(`frame-apk`).
+same APK on every pull request and every push to `main`, uploads it as an artifact named
+`frame-apk`, and keeps the artifact for 14 days.
 
 ### Install
 

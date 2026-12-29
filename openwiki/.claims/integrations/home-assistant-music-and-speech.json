@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f6eb9494e35c508323272b11d9657e80d215eee3211f51a269c40aef5c405036",
+  "pageVersion": "sha256:5d7226765b6c20aee9c92af960cae566eaa3308176054adac5bb8ba043eb2b73",
   "claims": [
     {
       "id": "claim_1d7e34ea93714b0699a47409f307060f",
@@ -89,10 +89,78 @@
           "version": "repo-lines-v1:sha256:3e4cecffb22f9e6bc976f1e35dbf1e176428fc4c23ad9e36b5385d7298482ac3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYjAxYjZkN2Y3ZDJmOWQ0YmJlODkzMmY5MTEwZTU5OTdmZjc4Zjg3MDg0MjUyMmQ2ZjgwNGM0ODExNWY0YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMjg2MTkxOTExZDBhMjEyYjZlZTA0ZTg0ZGVmYzk3OWVlNWUyYjAxYWE0YWRmOTVhMjg0OWRmYThjOGM1Y2EifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7e95156510fe45deb58f6dc43a3aa60f",
+      "statement": "The TV WGT build carries Home Assistant settings only when both HA_URL and HA_TOKEN are set in the gitignored tizen/.tv.vars: tizen/build.mjs writes haUrl/haToken into the packaged frame-config.js, which platform/tv/config.js copies into the shared frame-ha-url/frame-ha-token localStorage keys before app modules load, so the dashboard code is unchanged on TV.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L16-L18",
+          "version": "repo-lines-v1:sha256:71b7c54eb0504c2886e607a4626c6b74830ac462631c5824f0ff78b43de9bdb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhYWExNmMxOTQwNjk4ZmEyMjQzMGEzNjRiZTBmZjMwNTVjZjVmYTc0ZjI4NjQwMmZhMzlmZWE4ZjY4MWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIwMGFlNWU4MmVkMGYxYTg4MGY4MWU2NDJlZTU1MDBmNzFhMDBkZmIwYmQ2NGU0Yjc2ZWI4MjgyMjA2YjY2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I2NmQ2OTBmNWQzOTcwZjg3NWIyZmY2MWZjNzhkMjk2MjlhZjZhZTFlYjlkZDJiMDVkOWMwMjljYjQ2OTljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1M2UyZmVhNzQyODlkMzYxMTlhZWY0MGFjNjc2NGU4YmE1NDhiZDliMWZhMDVmNTJmYzZiMTljYjJlNDZiZiJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L45-L76",
+          "version": "repo-lines-v1:sha256:0fc4288aa5fac463f9c60a6f7e9ad8e424e222e6f5c8ebfbd2cbb63776fa3a1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYzliM2FmNDU1NDBhYzM2MDU1MDM0NmMxYjg3MDE2NjEyYmU2ZWI5MzkyOTM1OGUwNGY2NDE3ZTY5MDkwMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNzNkMjJlZDE1MDJmODNlYWYxZGZkMGQ1MTJmMmYxNTMzMzU3OGQ3YTJiM2NlYWYzZWVkOWQ2MmFjMTU5ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ODg4ZWU5ZTkzMzg4OTliN2I3ZTQzYWVlNGJkZGZjYTNhZTM0YmM3NDQ5NGVhZTNmY2QwZGRlMmNiNGU4ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMmJjMTUxNzYyZDI3NmE4NTZjNWUwMjcxNTdkMWZmOGZmZTdhMTVlZWU4MzNkYjkwMDlkZDE3YjZmMmFmN2QifQ"
+        },
+        {
+          "resource": "repo://tizen/tv.vars.example#L6-L8",
+          "version": "repo-lines-v1:sha256:086361fe0befc2da691eea964e4123f0446b3a8fff51c0b13a7406aa35d46842:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q1NWM3Mjg3NDBmMWIxZDY5NjJhMjI3MDFkMTFkNmE4Njk5YTkxYWJlN2YzNDE5YmEzMTdiMjgwOWFkMmQ1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRhZTMwNjFlZjIxYjU2MThlNDE2YTk1MzBjMzljZGNkNzg3NzFmNzc4NGEwNWFjYzNmZDYwOTEwMTFlNTcwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE2YjhhMGM5OTk4MGI5NzdkMzc0Y2YzN2MwM2RkNzdhMWM1M2I0MzZlMWIyMTg4Yzc4ZWRlYjMwNjJmOWZjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWU3YzYzNWZhZGM5MmQxZjBjNmEwOWVlOTk4YTRmMzhjNTk0OTQzYWM2ZGJkNWEzNDIyOTc0ODlmNzM0MjYxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1cce9d183ee04187878778f5c5298794",
+      "statement": "Without HA settings the Music tab is hidden and the integration degrades cleanly: App.svelte omits the tab when haConfigured() is false, connectHA() leaves ha.status at 'off', the Settings read-aloud row renders only when HA is configured and a speaker exists, and Music.svelte shows setup/error/connecting sheets driven by ha.status.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/App.svelte#L23-L24",
+          "version": "repo-lines-v1:sha256:93252e4b9d22793aeefb9c14b5ab2d676fbc9274ce2f1dd2976efd0b2918d064:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU3Y2E2ZWJlZWNiY2Y3ZTlkNDc4NTBjOGEwMjkxMGQ1NmJlMDljYTM1M2QzOGQ1MDg1MTQxMjk4YzcwN2ZjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlOGQyZTQxYmM1MWNlMTBkM2I0MmYxODk0MmM3OTg3NGFmMjdjZGE3ZDUxZWI0NTU1YWVmNjZjN2FiMWZmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODhiOGY1OWNlNWY0YzA0ZjZiYTY4OGM4ZGQxMmM3NjVhZGFmM2VhZTZlNmFhMDRlYTg4NjFmMDFlMjkzOGE5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdlNWZjNDhjNjM3MTI0MDRhOGRkZjYwODVjYmMyNWIzYjM2ZDlkOWM2MzhjOTBlOWM0NTQ0MWFmOTRmNTYyYyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/components/Settings.svelte#L85-L93",
+          "version": "repo-lines-v1:sha256:63a072eae2b31c08944b275f6cebc61d07f6336e5cbcb3b99542b08a5b0766ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjOGM5ODNkZDQ2ZjBjYTU2ZWRhNTEyN2EwYWY2MWMyMTY4NGIxMDBhZWY5ODQ1MjA4Y2IzMDcxYzc5ZWRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmM2EwOTY1MmM5NDVlNjI0YTg4NTE0Nzg3OGY5NzE0N2YxOTQ1MGZjNDY0YWUyMWNjMTgzMTJjOWIwOTZjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNzgxZmNhNDExNDQyNTU1NjA1MDJmMzFjNWFlMWQyYzk3OTYxZGQ2NDk0YmMwODg4ODBhZDJiMWJkZTU1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM2YTkwMGJiMzI2YzNiMmM3NzMwNDhjYWRiMTcyMjRlZmIwMjVmOGEyMTczMjZhNTM5ZDQyNzVmZjE4MTcxMyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/ha.svelte.js#L20-L20",
+          "version": "repo-lines-v1:sha256:6cca8fed54c246d9fee8b342c11ae2c27786ffb31ad39fcf7ae2877aa5483104:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNjYThmZWQ1NGMyNDZkOWZlZThiMzQyYzExYWUyYzI3Nzg2ZmZiMzFhZDM5ZmNmN2FlMjg3N2FhNTQ4MzEwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNjYThmZWQ1NGMyNDZkOWZlZThiMzQyYzExYWUyYzI3Nzg2ZmZiMzFhZDM5ZmNmN2FlMjg3N2FhNTQ4MzEwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2FiYmU0ZDRlYzkwODY5ODNkOWMxMGFlZjczMGY3N2M4YjIzZGMwMTU1N2Y4YWUxODk3ZWFiOWU3NTgwYWUzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGJjYWY0ZjJkYjNmNTI2YTIyMDU2MTUyOGM2NGRmYTJhMDJjYmNhYzcxNmYwNGI2NDdhZjQ4MDBlMzM3NWNmNSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/ha.svelte.js#L25-L26",
+          "version": "repo-lines-v1:sha256:43e59c146015e52c342e178a22e91f189447b1721ae3f38b6a33b6a39b2a4bc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBjMTZjZWVmNTZjYjVmNGI3YzM2Y2M5OTRjOGJmZThiNjM0MmQ3ZTJlMjljNzE5MmMzZDYzZjMyNDEwYmQ5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWI2MmViOGUzYmJmYmNmMTZkOGFjN2JkZDk4ZTY3MTcxNTMyMjAwYmY3NmFmYjNjNzEwODY1MDZkM2ZmNGI1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzNkZTU5NzBlMzNhMTBmMmYwMGQ3N2U0YTUzYzBhMTdiNTEyZDEzZjY3YzMwNjlkZjA2ODI3MDVlNjc5NDE5ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc4ZGQ4YmUxMjkwZWMxYmQyNmM3MjViMmNjZTU3MGVkMDEwNGJlNjA1YWE4YWMzMDIwZGY3ODQzZTM3ZWFjMyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Music.svelte#L47-L54",
+          "version": "repo-lines-v1:sha256:56f7210cd38517c6558ff832e956bd6381b84122e232a1f38a8a9e40c2f1439a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRhNmFhNGMxMjRiMmFhMGU0YzU0OWU5NmEwYWU4NDA0MDUyMDVjYzIxODQxOGRmYTQyZDcyZGM0NTA1MWE3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkzZTQyZDEzYTg1NDk5MjkyZWQzNmE2NjQ2NmE5ZjFkMDliYTRlNTllMTFkZWM4YzE4MmIzZDM1MmM3NjFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU5N2FkY2E2MTRiZGRlZWM5OTFkYmU2NmI2YjYzN2QwNDhiMWY0ZTkxOWM1NWE3NTJkOWVmZmI5N2ZjNDljOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA0ODY4NjQ5NDU2NWFmZTMwYjRjNTdiYjhiNDRhZTk3ZTQ3NTQ5YmIyMDNhZGZjYzg2NDRkZGU3MTY3ZjY5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_38390b5d04614f4a8bc3e9277789797e",
+      "statement": "The TV app defaults read-aloud to off (because the kitchen frame already announces messages), and restoring a saved tab refuses the music tab when no HA token is stored.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L20-L24",
+          "version": "repo-lines-v1:sha256:b9a162ab6d1feb2e964ca6c0b59dc6cf6be8e0d926a758e0528795e032aa9331:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZhNjQ3ODI4ZTM5ZGViYWMyZDNjN2YwMDI3MTQyNWNkMzJkMTJmZDZjMTUzOTEzZTUzZjc3OGI0OWY2NWJlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliM2U2Y2YxOWZkNGIyNDMxZTM1MWQxYjM4NjMzMGFjYmIxNTc1ODgxYzc0OWI0ZDg4NTg2MWVmY2RlNzQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM4NTUzOTA2NDQzNGIxNzAxMWQyMmMwMTU5NmJlOGZiMGI3MDRmNmIyOGNhNDNhMjg5ZWM3MzhjNTE0MjZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQyNjkxMWIzOWE5MzUyNmExMWM4ZThiNWZmZjBlODliMWQ2MDc0NGFiYjRjODk5ZjYyMjJiYmY0YWQyNjM1MiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/lifecycle.svelte.js#L7-L15",
+          "version": "repo-lines-v1:sha256:ccae395b6987ae7f03174ebfb92ce9ba7dc780ca6aacda7b62ee4d2c4366416f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzljOTUwYWY1MDBiYjkzZTE2M2M2OThiYzQxYmMyMjlhNDY3MTMyOGRiNjRjMTk0NmUxMzJiZGNkMDkxZjAwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EwMGE2ZGMxMjAxYjNlYjNmZWNjMmQ5NDkzMTA5OWI1NjUwYjlhOTAzNTQ3NzFmYmVmODUwOTBlZTRmOWZkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q2MWY3YWVlNDg1NTU5OTM0YzY0YzI4YmY2NzI4OGQxNGJiYmViMjQ2ZWY2Yjg3ZmU0NzgwYmJkYzU5MDM2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76a4ca8cc2774c89906a4dcbfb2f38f3",
+      "statement": "When the TV package is built with Home Assistant, tizen/build.mjs widens the package's config.xml access list and CSP so the HA origin and its ws/wss form are allowed for connections and artwork images.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L90-L98",
+          "version": "repo-lines-v1:sha256:0b5d3d5d25294acaa5708814f81c6d3d977e9f85b3226e9dfcf335c635cd61ca:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBhMWY0Njg4OWVkNjg2ZDc1MDU0NzkxMzBiMmRiMDljYTc1ZDg4MTRlYzIwNDk1NDU2N2VlYWM3MDZjMjJhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllOTQwNDFjN2I4MzA5ODNhNmNmNmZmYjgwY2E5NWIyZmRjOGIzNzMwMWIwMzk0NGQ2NmE4OTRhYjQyZWNmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWMzMzE5NWJiN2IwZWUwMmVlZjQ5MDZiNjQ4NjZiYzZiZjY1OGY3N2M3YWMyZmJjZGRlMDBiMzg2NzFlMjZjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFhYTA0OWFkM2ZmOWE0ZGNjNDEzYWRjOTU2YjcyOGU3Mzc2NGU3MTg3ZTIwODAyNWQxMmQ1ZTUyNjM5ZjI4ZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

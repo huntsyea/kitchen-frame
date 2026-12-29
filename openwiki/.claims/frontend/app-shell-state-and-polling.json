@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a3e1d7dfdbb76ae76af44b712b65eece7cab86d8ea34d4f3c054dac7a77e21e4",
+  "pageVersion": "sha256:47ca19213077446f1916ce6d7a8f43b4545d934260587f15152c6f96d5f05bc1",
   "claims": [
     {
       "id": "claim_233e19405da34f6da52a9a13d4d9379d",
@@ -18,25 +18,25 @@
     },
     {
       "id": "claim_3dccfccf9536451682468bc1aa641cf8",
-      "statement": "The frame key is taken from ?key= once and stored in localStorage; API calls send it as a bearer token and withKey() appends it for image and WebSocket URLs.",
+      "statement": "The Worker base URL is resolved once from window.FRAME_API (empty string = same origin, null = no requests at all) and the frame key is taken from ?key= once and stored in localStorage; API calls send it as a bearer token, withKey() appends it for image URLs and socketUrl() for WebSocket URLs.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/api.js#L1-L21",
-          "version": "repo-lines-v1:sha256:1edd0c5b459ee9364109a6a2418c1c3c21bd32d5b6727c73230db488bc23ac08:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZTcxYWU5N2NhZTRkNTg4OGVmYzAxOWY3ZjU3NzNhNWFlZjlhMTg2YjRlY2U3ZTg0N2Y5N2QyNjA5M2JhYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNjQ0YWRjZDZlNjQzMWI4MTRhZGZjMGU2ZTIzMDk2MDEyNTNhMzhmNTFhNTIzYjQwOTRmOGY1YzdlNGY4NzkifQ"
+          "resource": "repo://dashboard/src/lib/api.js#L1-L33",
+          "version": "repo-lines-v1:sha256:7ffe262bf66c20da06b84f38c6a7bc9ff018127d8e793657813d9e63c78cd9db:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjZTcxYWU5N2NhZTRkNTg4OGVmYzAxOWY3ZjU3NzNhNWFlZjlhMTg2YjRlY2U3ZTg0N2Y5N2QyNjA5M2JhYjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNjQ0YWRjZDZlNjQzMWI4MTRhZGZjMGU2ZTIzMDk2MDEyNTNhMzhmNTFhNTIzYjQwOTRmOGY1YzdlNGY4NzkifQ"
         }
       ]
     },
     {
       "id": "claim_2861b0822d1c4728879c86c84a828228",
-      "statement": "every() schedules each next run only after the previous run finishes and skips runs while its condition is false; single() shares one in-flight request per feed.",
+      "statement": "every() schedules each next run only after the previous run finishes and skips runs while its condition is false or the shell is hidden (ui.hidden), accepting a fixed or varying interval; single() shares one in-flight request per feed key.",
       "evidence": [
         {
           "resource": "repo://dashboard/src/lib/state.svelte.js#L12-L17",
-          "version": "repo-lines-v1:sha256:9667ae80572981411eb6469945729bfc9ba9c777b0f1cf67b47ce3f396376669:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkMjA5ZGU5NTNiN2I1ZDNmMmU0NTk3MDI5NTZlYzVlYmJhMTAzZjQxMjIzNjY1ZWM3Y2UzN2I0MTM2YjE0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIyZDc3MDQ5NDUwY2IwOWUyODRiZGIxOTNhOWRkZDRlOGM3MjRhNWRlMjhkNzI1ZTk3M2IxZTJkNTQzODgwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg0MzIxMGIwM2MxMmU2YmU0NTYxOTkwZmMzZWE2NDY4MGFjZDU5MDg1MWM5NGQ0ZjgyNTJhZDgyMTNkZmJkNyJ9"
+          "version": "repo-lines-v1:sha256:9667ae80572981411eb6469945729bfc9ba9c777b0f1cf67b47ce3f396376669:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkMjA5ZGU5NTNiN2I1ZDNmMmU0NTk3MDI5NTZlYzVlYmJhMTAzZjQxMjIzNjY1ZWM3Y2UzN2I0MTM2YjE0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzIyZDc3MDQ5NDUwY2IwOWUyODRiZGIxOTNhOWRkZDRlOGM3MjRhNWRlMjhkNzI1ZTk3M2IxZTJkNTQzODgwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWY2NzQ5MDNkZTFiOTc3YzIwODY3MzkwYWUxM2U5YjIyZDBkYTAwOGM5ZTEwZmNjYmQyZTgxMThhZDM3MTA2MSJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L257-L265",
-          "version": "repo-lines-v1:sha256:449fff19e4b4ec5ef1a053359d4cba8c28d97c8d03c29399885b0ada266e027f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5YTZhNjVhMWE5Mjg4ZjQ3ZWY4NGMzZmViOTA0OWIwOGMwOTQyNjc0ZjExNWNjM2JlNGU2OTA4ODRmNGFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTliODdjZTc0YTdjNTU1OTAzN2MyM2Q3Mjk1NzlkMjk3YjhmNzQ2ZmMzYjZkNzQxMTQ2ODJjZjkyYzJmM2FhMiJ9"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L262-L270",
+          "version": "repo-lines-v1:sha256:252ec4b18656a9b1a962b154d58b4c76924013bcf392fd2961082c8a8ed51c67:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5YTZhNjVhMWE5Mjg4ZjQ3ZWY4NGMzZmViOTA0OWIwOGMwOTQyNjc0ZjExNWNjM2JlNGU2OTA4ODRmNGFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTliODdjZTc0YTdjNTU1OTAzN2MyM2Q3Mjk1NzlkMjk3YjhmNzQ2ZmMzYjZkNzQxMTQ2ODJjZjkyYzJmM2FhMiJ9"
         }
       ]
     },
@@ -45,28 +45,32 @@
       "statement": "changed() compares new feed JSON against the last stored copy (seeded from localStorage) and only then writes localStorage and reports a change, so unchanged polls neither re-render nor write; forget() forces the next comparison to report a change.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/api.js#L23-L47",
+          "resource": "repo://dashboard/src/lib/api.js#L35-L59",
           "version": "repo-lines-v1:sha256:8420a1a4f534ffa76a61259e2b0b5c791aecb76aecdf8381ce316ba7cf03e0ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGZjNjM0ZWNjNmZmYjYyMDBhZjZhZTgzMzhjYzhhZDYwYjgyZDdiZjQxNWU1Yzk0NDY3MDU5YjI2MzUyMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3OTJmNWE5MzQ2N2M4YjMzZTZmYTNiNTdjNmViM2U5NjIyZTNjNDM1YTAwNDI0YmIxMTBjZGUyY2M3ZTVkNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_9524a710dc8043fb9389c0c9fe5be613",
-      "statement": "Polling is conditional: calendar every 5 minutes, weather every 15, tasks every minute while not idle, groceries every minute only on its tab, the photo list every 5 minutes only while idle with photos visible (after one initial load), and messages over HTTP only while the WebSocket is down.",
+      "statement": "Polling is conditional: the clock and theme tick every minute on the minute boundary, calendar every 5 minutes, weather every 15, tasks every minute while not idle, groceries every minute only on its tab, the photo list every 5 minutes only while idle with photos visible after one startup load, and messages over HTTP only while the WebSocket is down.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L288-L310",
-          "version": "repo-lines-v1:sha256:f186c5ebbdf7fc90df1c618ed962df6dca4e8f7b8e040436f2aa60a1b098d1ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYmNkYTVkNGVjYzczYmI0NGY1Y2FmMTllYzM2OTA4MzRhZWVhYmNlMzdiZDJmMjU4MWQxMTNjZDk1MzA5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZjI0YzhhODMwMjNhMTRhOWY3YWFjYjUyMmMzN2ZlYjY1NGFhMTQwNzAyMGRlOTA4MTgyOTNkYjdhMmM2MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L293-L316",
+          "version": "repo-lines-v1:sha256:37890db8b1fc5c5ba73ad46adf294918dad24bbf327e3a0f9291042cd1cabb14:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYmNkYTVkNGVjYzczYmI0NGY1Y2FmMTllYzM2OTA4MzRhZWVhYmNlMzdiZDJmMjU4MWQxMTNjZDk1MzA5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZjI0YzhhODMwMjNhMTRhOWY3YWFjYjUyMmMzN2ZlYjY1NGFhMTQwNzAyMGRlOTA4MTgyOTNkYjdhMmM2MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkOGYxZDA1OTA4ZTUzMDJiNjEyMzRkYTU4MDlkYjA4OTQyNTUwYjIxY2Y3ZjljYWQ1M2JiYzFkNTMyMDBiYzkifQ"
         }
       ]
     },
     {
       "id": "claim_8effc16234344f708b9a348f65afb74c",
-      "statement": "Settings persist in localStorage under frame-* keys and are changed only through setSetting(); feed state is seeded from the last good localStorage copy so the frame shows data offline.",
+      "statement": "Settings persist in localStorage under frame-* keys, are read once at module load, and are changed through setSetting() (plus the ?theme= query override at load); feed state objects are seeded from the last good localStorage copy via cached() so the frame shows data offline, with demo mode substituting invented data.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L21-L51",
-          "version": "repo-lines-v1:sha256:595a29d3f7357e6ed700a0395cf4bf3169921ab5010003dc41c81d4b6d3f5ea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NmI3YWMyZDc4YWMyNzJkNDJkYzc1Mjc2N2MyZTNmMWViZDQxZDYyY2ViODQzYjJhMGQxZmVhNTczYzViNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MTM2MTgzODhmODIyZjU1ZDY1YmEwNjBkZTZhZTViYWFkMWNiZWRlMjdjYWM4YjU5ZWI4MDBkNmU1NzE4YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNjc0OTAzZGUxYjk3N2MyMDg2NzM5MGFlMTNlOWIyMmQwZGEwMDhjOWUxMGZjY2JkMmU4MTE4YWQzNzEwNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmMzJlYTc0MjhiYWZjM2FhZmE0M2IxNjA5M2Y5NTE3MzBlOWQ0MzMxNjRiNDFkYmU4ZDZkN2IwNjczZTUzZmIifQ"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L21-L58",
+          "version": "repo-lines-v1:sha256:ee1362e331a7f91c14af25ff5fb02edd6cce6995d76f602bbcd18cf5160a47a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NmI3YWMyZDc4YWMyNzJkNDJkYzc1Mjc2N2MyZTNmMWViZDQxZDYyY2ViODQzYjJhMGQxZmVhNTczYzViNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMjg4NzQwYzk1ODM5MjUxNTE2ZDZjNjJjNTk0MTE0ODBmZDc4NDQ1MDc5MzE4NmVkMDIwMTY2ZjdjMzY4OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNjc0OTAzZGUxYjk3N2MyMDg2NzM5MGFlMTNlOWIyMmQwZGEwMDhjOWUxMGZjY2JkMmU4MTE4YWQzNzEwNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNDY4MTMwMTg5MDNkYjVhMTA5Y2YyMTEzZjc0YmJmZTExNTNjOTgwMDIwYmMwOTkwNGRjNTFiNThhZDQxNTcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L274-L275",
+          "version": "repo-lines-v1:sha256:90bc8e2da91f802994546a7d5295f4328fed31fa334b0a66acf70580a62bf64a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE3MDA0N2I4M2U3OTQyZDA4ODA0NGM2YzNkYjI3MGRhYWQ5YjA2ZDBjMDUwZGNlMTZhYmFlYzU4Mjg1YWRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU5OGJhODJkMzcyNjQ0NmIyNzU1NDAzNjM2MGI0ODQ4MmY5YzQ3NWQ3YzY0NzAwNWU0ZTE5Y2U5MjBmYTk5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTliODdjZTc0YTdjNTU1OTAzN2MyM2Q3Mjk1NzlkMjk3YjhmNzQ2ZmMzYjZkNzQxMTQ2ODJjZjkyYzJmM2FhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg3MTcwMzAzZmY2MTQwZTg1MTAwNDA4N2I2NDBkMTYzN2M5ZTIzM2EyMGUxMmNhNGFlMDcxMGJmNDMwYzJlYiJ9"
         }
       ]
     },
@@ -92,11 +96,11 @@
     },
     {
       "id": "claim_4500f21d05dc47daa17d45c47d7cfada",
-      "statement": "After the configured idle minutes without a touch (default 5, 0 disables) or on the play button, the app returns to Home, closes Settings, loads photos and enters the idle clock screen; leaving idle refreshes tasks.",
+      "statement": "After the configured idle minutes without a pointerdown or keydown (default 5, 0 disables) or on the play button, the app returns to Home, closes Settings, loads photos and enters the idle clock screen; leaving idle refreshes Tasks.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L307-L330",
-          "version": "repo-lines-v1:sha256:a7dbefb3a2a16f9ef2e69f6fa4aac2ff102f446bfd6464c4595e89b91663235a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjM3YTY5ZjJkZDIxOGMxZjg0Y2I5YTgwOWNmMGI2YmJhZWE3OTE5ZDM2M2QzMjljNzhmZGMwODE0MTQ4NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1ZDU4ZTE4MzI4Mjk0ZDMyYTM2MjY4NDIwYTFmZjViNjM0ZjU3MDY5Y2RlMDc5Y2QzMDY2OTQ2ZjU4ZWZiODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L312-L360",
+          "version": "repo-lines-v1:sha256:bea40bfee3d69f82a23f6b98389d4ae6d190f9b2d403d754a99ce26cd8d75370:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjM3YTY5ZjJkZDIxOGMxZjg0Y2I5YTgwOWNmMGI2YmJhZWE3OTE5ZDM2M2QzMjljNzhmZGMwODE0MTQ4NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1ZDU4ZTE4MzI4Mjk0ZDMyYTM2MjY4NDIwYTFmZjViNjM0ZjU3MDY5Y2RlMDc5Y2QzMDY2OTQ2ZjU4ZWZiODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -105,7 +109,7 @@
       "statement": "Turning demo mode on or off rebuilds demo lists, forgets cached comparisons so real data redraws, and reloads the calendar, lists and photos.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L39-L46",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L40-L47",
           "version": "repo-lines-v1:sha256:84e3862eea78c4f10fb206ce833b6170afb0adaa403510f93a056bdd158f8c25:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDE3ZTU3YjE1NmE4ZTc3YTFlZjdhYWExMDI2MjE5M2U5ZWI3MmJlMmIxNmQ3YmVhNzdmZWNhODE0NmRlZTUyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2MxYjAzMWM3NzZmZDA0MDI5N2VlYTk0MDA2ODExMDY3MGE1MTc0NjY1YjQ3MWJiMTZkNGNkNWZkNmFjZWYwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjA1ZTljZmFlOGNlNmQwMGQ2Yzg5YzMxY2FjZDk1OGQwYmM5NzY1MmMyMWFjMmU4YWQ1ZTIzMDBlNWMwYWVkOSJ9"
         }
       ]
@@ -119,10 +123,132 @@
           "version": "repo-lines-v1:sha256:b0fbc29d6083d79412ae309d7a2c1be3fec7115c19eb1c90563cfe434fda0551:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE4OGQzZDliMTdlOWY0MzZmMWYxMTU4NGYxNWRmNmZkZDk3M2YxZDQxMTJmZmIyOGMyNzE4YjkxYTAzMjM5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEwNTBkZGJjMzg4OGQwNjBlMTRiMmYwMjk2ZDkwODY0YzY3ZWI0Y2JkMjNjYjVkOTFjNTg5ZjkwMzhmNWRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU4YzJiNjBiZDc0YTQ5Nzc0MDkzMTczYjZjOTExOTMwYzkzZWJiMThlZTA3NzlhZjA1ODA2MzA4ODcyOTJkNyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_304d1e6ca4b542838bf905c5d5483a51",
+      "statement": "pause() marks the shell hidden, clearing the idle timer and closing the message socket so nothing polls and the clock screen cannot arm (Ambient also drops its photo layers); resume() refreshes clock, theme, socket, messages, calendar, the current list and idle photos, and re-arms idle. Both are idempotent and the TV shell drives them from a visibilitychange listener.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L318-L340",
+          "version": "repo-lines-v1:sha256:75a18db63655d96e1335ad542b847b0d6fb9992a84e5293dead6e1c5d1e8c16b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2Y4NzI0NTM0NzNlZWM5NTE5MzVkYjgzOGY2ZDg3OTdkMTZlN2E2NDVlMmY4YmJlZWRiZjkwMTk5ZjljZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/lifecycle.svelte.js#L17-L25",
+          "version": "repo-lines-v1:sha256:b28bb50ab440861c43a5597572da7bb2b52226b61c1bcee7e837f16a2c629a56:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM5Yzk3NzZkNjIxNzJjOTkzYmQ3ZGJiOTRhMGUyODc2NjYzMTBhMjU2ODY3MjMwY2MzZDYyMTZhYzgzZWY0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY2N2Q3MDZmOThjNTc5NDE4MDM5MDExMTgwYTMyNTg5YTBkMjE2MTZmZWQwNmYwNWUyMjg0YWEyZWU3NDljMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTllODZiNmYwNzliMjBhMDA0YTMxZGI2Y2QxYzQzM2M4NDUyMDNmM2VkOGNiZTBlMjBiYjNiNDNiZTU1YjhiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L19-L43",
+          "version": "repo-lines-v1:sha256:e194b05c5b9d99efc24fea88973100950614c8ea33940c74799885ed577bc49e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhM2RkOWJmZGUxNGU4MDA1NzRhYWRiOWY3YWMzOTY2OGZmYjI1NGViZTM1ZWFmZTIyNDRjMWU2MzBjN2I4YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmY2ZjZDc0Y2ZlMGRlYjM0MzdmM2Y3MGU3NDM2N2RiN2ZiYjBkZjdlYjIxMTQ5YjVhZTgxZTI1NjMzMTUyMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjA2MGQyNmU0YjNmYWU5MjhiOTIzM2M1MGZkYjg0ZGJhZmUzMzM0MDA3MTYwNjA5ZGQ4NmJkYTQ1NTVlOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4db89f03f72d42c6b4b95e3e8a93ab04",
+      "statement": "slides.js exposes limits.maxPixels as the decoded-size budget a preloaded photo must not exceed, defaulting to Infinity on the frame and lowered to 3.2e6 by the TV entry so oversized originals are skipped.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L43-L54",
+          "version": "repo-lines-v1:sha256:e950ad8826383d50c454df7e8832e18075e68e3d6668f7bd1a9ba8d5f13999bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTJiNzFjNTZhOTQ3MmIyNjk1NmMxMWZhYmIyNmUyZmIwMjAzOTk0ZjZmYjQyYTk1MGJmZjExM2YxZjNjMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NWZkZWM1MjdjZjM4YjI0ZjQ5ZGQ5ZWVjMDI5YWI4OWI0OTBjNjQ3YjAzODgzZjRkYmFmNTIzNjgxMmVmMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMzdjMDkzZTUwMDQxMjY1ZWFkMGE3ZjUxNmEyNjgyMWQ5NTEyZGZhNWJkZjlhYjQ4NDNkYjE0NTg2ODkyOTgifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L8-L11",
+          "version": "repo-lines-v1:sha256:a58286c9356bab04b3a28f9c22c7c5730e181378d8a31041de9e2d1524fd663d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwOTExNGY1MzExNGJiY2NhMjdkMzdiZmY3MzcwYjk0YjRhNThkZjcyZWYwNzIyN2JkY2QwMjZmOTNmYzIwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5M2M4ZTlkMDI4NGJjZWRlYjQ2MmU1YzQxZWMzZTZmMzYwNGYwNzI0MzRkNmEwNjMwNjZjYzc4Zjc0M2NlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUyODYzODRjYjFmZjc5MTUwMDQ3M2RkYzY0YzM5YTQ5M2MxYzlhNWVlNmQ2NjU4YjA1ZDQ1YjU2OTAxOGQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIwNTBkYWQ3OTgwODgyYmFlM2JlYTc5Y2EyZTdkM2QwMjQ0ZDkyMzRiMDU2MDA4N2UyZmVlZGQwMGQwOGI3YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L29-L31",
+          "version": "repo-lines-v1:sha256:c21eceb1c39def25436d44f7be2384adfbecefd0d36b9142b02968d46ff2ed12:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNiYjk4OTA2NTlkNjBmYzE2MWVkOGRkZjZjMzkxZGE1ZmUxYjQ5ZWQ0YjU5ZWMwZWNjNWFiOTM2MDRiODJmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUwMmI4NDYyZGM0Yzk4NTU4MGY0YzAxYjY1NjEzZjJjODVlNzM2OTBlOTgwNDdhMDYwN2RkZGE5NDIyNDFiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjczYmNkYTZmNGZjOWExNTgyMmFkNjY1NzM5NDUxYTYxNTI4ZThkYTZmMTc5YzI1YzIyYTdhYjkwMTc3YWQ1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhkZGU2MmYzODM0ZTY2M2FlOTE3ZDMyM2QxOGIyNmJjM2FmNzVmMzBiMDZlZjVhMDg4MTEzMThmMzRmOGI3OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f688ac7c2a04b3086f5738314203fa5",
+      "statement": "The diag overlay is toggled by ?diag or ?diag=0 and remembered in localStorage as frame-diag; startDiag() accepts an extra function supplying platform-specific lines, which the TV entry uses for Tizen probes, last key code and resume count.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/diag.js#L1-L11",
+          "version": "repo-lines-v1:sha256:6717353d9cd428bd540a07076bba334d7915f9851ffa809d81b04b107bd7de78:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YjNjNGRjM2FkNzYxY2E3YTM1MGU5ZDM5OWIwNWFjOTliMTI1ZTVhYzhlNzQ0ZDZjM2FlNzA4OGRlZmQzNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjYWRmMzhjMjU3NTA2NzlmMmU0YTgwZTgwYWIwMzNlZTdmOTk0ZjRiZjdlNDU4N2JjMzE4NzRiNTNmYzNiNmUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/main.js#L1-L9",
+          "version": "repo-lines-v1:sha256:234aa80eac5f1e8f2e5e2da541ca1f344c606ff0f5e53dc74286abb15fe764be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdhMDFiNDU2MmM5MjMyNjJkOWVjNjc4YmRhMzMxODAzMDZkZGE4NzMyODQxNjU4YjI3Zjc3MzhmMzQ5MTA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3NmVmZTY3YTMxZjFjY2UwNTU5ZTRhOTJkYjE0OGRhNzZmMjIxOTlhZmI5MDQ4YzNlMTVlOGZkYWQ0ZDdkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L43-L61",
+          "version": "repo-lines-v1:sha256:42cd67cba0f3cf21bb367be3696f6a4f5c90f560b65e4b246d1acda8139103a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZDA5NGFkMjA4YjNhMWU0YTc0ZTYzOWJhNDU3MDgxMjhhZjE3NmE4NGVhNzhlNDE1YWY0MmU3ODVmMTZkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMjJlNzJhN2FkMTdiNzczNzRlMmEzNDcwYzBkMjNkNjFkN2ViNWExMDI2OWY2MmYyNjNmNjc4MWEzMGNkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_012065f9c38e4b84a4d24fd82a2814a0",
+      "statement": "Agent messages arrive over a WebSocket (30 s ping keepalive, exponential reconnect backoff capped at 60 s) that reloads over HTTP once on close; a one-minute HTTP poll runs only while the socket is down, and messages dismissed on the frame are remembered in memory so a stale server copy cannot restore them.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L133-L176",
+          "version": "repo-lines-v1:sha256:71892b984427eb7a376453905310a4293d8d49d606e7964342a9d29e66481e38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzEyYmQwZTM0MWQ2NmU5MzJlNjNlMWRlYzA0NGZlMzNhM2JkMDNhMzc4ZDhiYzJkYWE1YTZhYTczNzQ5NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NDI2NzRhYWM4Y2ZiODNiZDU5MDRmZTQyOGZlYjIyNjEwODEzY2Y2OGY1NjQzNTJiNDM3OTg4ZGMyMTlhY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0Y2QyMjQ4ZmIxYWU2NGZkOTA1ZTkzMzc2ODQ5YTUwMDk1ZGVkMjE1Yzc3YWI1ZDM0MmFjM2M5ODRlNmM3YTgifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L207-L212",
+          "version": "repo-lines-v1:sha256:2dfde1fcd6baf6708b58310f214ee34e027ca0b9bf70067124b8f52bab207188:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4M2VkZWVlM2Q2YzhhMzE1MDJhYzdmZTQxZmQyOWFjZDZlODAyZWIxZjE5NTc5NWUyZmZhODU2NDgyODMwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMzMTk2MTJmNjU1ZGYwODJiN2VkOGU2YTA4ZDM3OWYwZjJiOGM4NjI2ZjZkODJkNjEyOTY3YzJjNDhjOWI5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQwODZhZmM2Zjg5ODk5OTQ3ZTk5YjQyY2FhYmIyZWVlOTI5ZTE2MGVmNzdmMWYwOWQ5MmU2ODRkMTU5MWU2MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0526feadc81e4828b4bdf211f6c47129",
+      "statement": "Demo mode never shows family photos, holds agent messages back, short-circuits every Todoist write (completeItem, addItem, addToGroceries), and never caches demo data as real feed state; the TV build enables demo mode by default when no Worker is configured.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L120-L128",
+          "version": "repo-lines-v1:sha256:f47b20642573679f5cc320d5f41bf50fe6497f356f40acfeaf22946d4087d3f4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTcwYTA0MGZkYjgzYTM0YzliZmExMzdiNzM2ZjAzNGZiNDYyOTExYWI4ZGEzMmVlZjU3NjFjYmMzYWU5OTMzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwZjJkM2EzYWFkYTI3NTg2NDU3OGQwYTQzOTE1NjM4ZDU0M2ZlY2EyYzk0ODU4ZGI5NDEyMTFlODZjZWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGEzNTc4NjMxOTRhMWQzZTc1NTJhM2M2ZWMzNWFkYjY3MzA5MDNiZTkzNjExNjU1YjU5YzgwNmZkMzg5ZjY5MyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L234-L260",
+          "version": "repo-lines-v1:sha256:8db3289119020f55202a834a2dbecc95fef752cb1c9f54fb7d0313495c365ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YTYzMmRhOWE4ZWMxYzYyYzM5ZGFiN2VmMGM1NjJmNDlkZDdkNmJlMjEzODBhODg3MGY5NTg5ZjkxYjQ4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2M2FmYjg2MWU5M2UzMDdkN2E2ZmI4NGVkN2YyNGE5Mzc1YmM3NDRlYzcxOWE2MDE3MzkxNmIyNWRkN2RhZDcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L48-L52",
+          "version": "repo-lines-v1:sha256:4c6e0dbcdfb23b021306c027e453f10bd960fec9abf4c69c32b2e9f87e82d3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODcxM2FiMzkyZjk2MTM4ZDg5N2ZlYmZhMGNjYjE4OTViNDJlOTcxZmYyNzI4ZDkxMzBmODNiZjBjYTIyOTNlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgxMzYxODM4OGY4MjJmNTVkNjViYTA2MGRlNmFlNWJhYWQxY2JlZGUyN2NhYzhiNTllYjgwMGQ2ZTU3MThhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkxZjA5NTk5ZmZkN2ZmODViN2YyZjk5NTQyNjc2M2UwNDkyMWQ1OTA5NmJiOTU4YzUzYjA0NGYwODY0OGQ2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWYzMmVhNzQyOGJhZmMzYWFmYTQzYjE2MDkzZjk1MTczMGU5ZDQzMzE2NGI0MWRiZThkNmQ3YjA2NzNlNTNmYiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L75-L84",
+          "version": "repo-lines-v1:sha256:31b929043d35e428ead9da46821e1bb6825b3563f852247d3a4d5218f94d11bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YTA2MGIzM2EwYTFhODI5NGY4YjA2YWNiYzIxZjgxMTcxMDI5OGYxYzg0Y2ZlZjA3YjRmMzRmZWE1Y2Y0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNzE1OTQ2ZTI3YmU1YTk3YzZhMzUzMjdmZGQ1ODIyMzkzZjU5MjE4NjBhODFjMGViMjBmMWViNDFlNzMwNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTY0YmYxMDNjYWM5NTBiZjdmNWQwZmIwM2Y2MTYyYzdjYWFjOTEyNTkwYjM3ZTM5ZTdhNGVmZmEzNmRhMjUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L20-L24",
+          "version": "repo-lines-v1:sha256:b9a162ab6d1feb2e964ca6c0b59dc6cf6be8e0d926a758e0528795e032aa9331:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZhNjQ3ODI4ZTM5ZGViYWMyZDNjN2YwMDI3MTQyNWNkMzJkMTJmZDZjMTUzOTEzZTUzZjc3OGI0OWY2NWJlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliM2U2Y2YxOWZkNGIyNDMxZTM1MWQxYjM4NjMzMGFjYmIxNTc1ODgxYzc0OWI0ZDg4NTg2MWVmY2RlNzQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM4NTUzOTA2NDQzNGIxNzAxMWQyMmMwMTU5NmJlOGZiMGI3MDRmNmIyOGNhNDNhMjg5ZWM3MzhjNTE0MjZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQyNjkxMWIzOWE5MzUyNmExMWM4ZThiNWZmZjBlODliMWQ2MDc0NGFiYjRjODk5ZjYyMjJiYmY0YWQyNjM1MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47164022c91d48609b38f88fb2c52b55",
+      "statement": "App.svelte starts polling and Home Assistant on mount, enables photo preloading only 15 s after boot and only when not in demo mode and photos would be visible, and loads a list whenever the groceries or todo tab is opened.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/App.svelte#L29-L40",
+          "version": "repo-lines-v1:sha256:2f8b8b7f7ae16620694343b0e87d55249e4c1366327f66e5176742373b0a0eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MzkxMTg2ZTM4ZTE0NzA3MDMyZmJjMmVkNzk4YjI4NDM5YzlkNjA5ZjY3YWU5YTJmNDVlYWZjZDZiYTI0OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZmNjZDYwOGQ3ZTFkOGI2MTBjMzdiYTRjYjg1YTU3MWI5ZWNhN2I1YTdjMGYzOGE4NmYwNWMxMzAxNDIyNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZWJiYmUzNjE1MWFjYTFkMTYwYmY2MDNhMzgyNjIyYjE4OGJkZDkwMzNhZGRkYjE4Y2E4MGRhYzUyYzk3ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiYjQzMTJmNjk4Njg4ZThiOWE4MzRlOTE0MGJhZmVlZDYyYWM1MTY2MGRjNTcxMmJhMWE1MWNhZjQ5ZTVmNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db91a79353c843ae925e5a87b1bddb7d",
+      "statement": "The shell stays platform-neutral: shared modules import nothing from platform/, and host-specific behaviour enters through window.FRAME_API, limits.maxPixels, startDiag(extra), the pause()/resume() pair, window.FrameKiosk and the shared ui store.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/components/Settings.svelte#L17-L21",
+          "version": "repo-lines-v1:sha256:87ae41bb46908ff04fea38e88edfa4d8c944e14fb9b884c6fd374fe5abcd7c2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFkMmY4ZjQwMDk0M2ExY2M2ODhiZmZiZjllZTgyYWYwOGNkNWJlY2ZmZjBiZWM3MDc2YjI1NzYwNWNkNGExMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMxMDQ4YjQxYWMzNTFlZjlkNzg3YWIxOTg3N2M0MjZjZjcwNWU4NmU2NTFhNWU5NzFmN2E2NDRlM2YxODU1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg3ZjU2ZGM5ODI3NGRhZDRiYjBmOTU4MTQ1ZWU4YjA1YjM2YTdiNTA0NGIwOTRhMDQyMTdmNTA2ZTIwYjAyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY3MTMwY2VlODFiNzIxYmZhODFmZmM0YmY1NjBmN2ZkMDVlNjk4MDMxODI1ZTVjMGU2YWQ0OTkwNTA3M2Y2YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L1-L18",
+          "version": "repo-lines-v1:sha256:3adf7b28178dc76f30ed8a3e51e3b85c8df2e612864c82a2cf967ee60b54d974:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNmU0NjlhODE2MzVjZmJiYWEzYTdkMTA1YzIxNzZkM2JjODA3ODBlYTMzNjAyZjIwNTY2N2M5YzVkMzRmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMDBhZTVlODJlZDBmMWE4ODBmODFlNjQyZWU1NTAwZjcxYTAwZGZiMGJkNjRlNGI3NmViODI4MjIwNmI2NjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNTNlMmZlYTc0Mjg5ZDM2MTE5YWVmNDBhYzY3NjRlOGJhNTQ4YmQ5YjFmYTA1ZjUyZmM2YjE5Y2IyZTQ2YmYifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L1-L46",
+          "version": "repo-lines-v1:sha256:15de749993245d2aec355dbec468ed688a1fd7966f7cdd511aeee3476d346c98:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMWQ2YmRkNWNjNGViNTYxZWRlMWZlMDYzYzk3ZGI5M2FiZGJhYjlhODYyODBmZWIyNWZjYmQ4N2IyODI4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzZlZmU2N2EzMWYxY2NlMDU1OWU0YTkyZGIxNDhkYTc2ZjIyMTk5YWZiOTA0OGMzZTE1ZThmZGFkNGQ3ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MjAzZjg4NzdlMmRjOTg0NzA1NzY4NjYzNjZjZWZiZjI4NzAzNWVjNDI4NTcwZGRlYTk1OWM5OWU5MjUwZmYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:71847c2379c1a95b86abf17fcf6f8a815beae0aca949b2a363b65968ba725cc6",
+  "pageVersion": "sha256:21b343d10aed28bf4abea6512b8de7196970c6ed9017a5bab9f11783423c4a18",
   "claims": [
     {
       "id": "claim_4b6b62327cc6498e90cf731ab42bfeb1",
@@ -145,7 +145,7 @@
       "statement": "Tapping ingredients marks them as already on hand; Add to Groceries sends the remaining ones in one bulk request as 'name (measure)' tasks with the description 'For: <recipe title>', appends the returned items locally with that note, and in demo mode never reaches Todoist.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L73-L83",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L74-L84",
           "version": "repo-lines-v1:sha256:5868653ca228631fcf510449e619d3bdf30dbefb1d9a7f799e18012e705eca47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZDY5YzlhNTMwZGEzOWQyNmRkMzA5MWJkNjdjNDRlM2NjMWI2YjU3YmUxOTM0YWFmZjlmNzBkNGFjZDljMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YzYwYzg3ZTM4YTNmMjBiNDA1ZmQ0M2ZhNjUyZDhiMzc4MmZiZmZlNWFlZDZhMWM5NWI1ZTVmY2Q2OWI0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTY0YmYxMDNjYWM5NTBiZjdmNWQwZmIwM2Y2MTYyYzdjYWFjOTEyNTkwYjM3ZTM5ZTdhNGVmZmEzNmRhMjUifQ"
         },
         {
@@ -160,21 +160,93 @@
     },
     {
       "id": "claim_6ac040996a3c44fea342e63d455cd82a",
-      "statement": "Recipe titles are displayed without parenthesised asides via recipeTitle().",
+      "statement": "recipeTitle() strips parenthesised asides from recipe titles for cards and the recipe page, and is also applied when composing the 'For: <recipe>' description sent with grocery items.",
       "evidence": [
         {
           "resource": "repo://dashboard/src/lib/format.js#L85-L89",
           "version": "repo-lines-v1:sha256:a703a1f46282f5beb0e368c2e50cec12e6eadc72a3778d1047d41f15e7a8b00c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzY4Yzg3N2M1YjdhY2M5ODY2ODJkYTQyNjliNmI0M2ZmNmUwNGMzN2M5NTgxMDAyZTg1NGU1Mzk5NjQxNGNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjY4YjI5ZmE0MjkyNGY5NTBhNWM3MGY3NThkYjJmMmQ5ZDQzODRlZGQ5ZGQzMGE5NWUzNTE0NTA4ZmU5NzYyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://dashboard/src/views/RecipePage.svelte#L1-L5",
-          "version": "repo-lines-v1:sha256:7c07e7d1346b7ff1d01de8dc7ab4a4336dad8ed3897d083d619f1760eabd293b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YxNGEzMjEyMGMwMzRlYWZjNzZkNDEzODE2NmJlYjhjN2E5NjhhMzYzM2EwMDA4ZTc0ZjQwNmRkOWQyMTI2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZkNDM0NjQyNGVlOWIxY2QwODk3YzgwYWViYWQ5MmQ1NDA0M2NkZGIxM2VmZDViMjdiYTQ4YTBlMGFmOTc5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5NjFmNzg0ZTg3ZDBkZTMzYWI0MThkMGE5MDA0ZTVlNjg4YTliZDg2YTJiNDM5ZTYwNWEwZDEyYjQ2ZDQ3MyJ9"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L76-L76",
+          "version": "repo-lines-v1:sha256:5e42c65050d048da2486cc9fb252b9ca259df37fccca7077b35a4bcd515bcbd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU0MmM2NTA1MGQwNDhkYTI0ODZjYzlmYjI1MmI5Y2EyNTlkZjM3ZmNjY2E3MDc3YjM1YTRiY2Q1MTViY2JkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWU0MmM2NTA1MGQwNDhkYTI0ODZjYzlmYjI1MmI5Y2EyNTlkZjM3ZmNjY2E3MDc3YjM1YTRiY2Q1MTViY2JkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGIxYjI3M2FiYmY0ZGUwYjRhZmFmNWM1NjRhMjA3OWUxMGQzZDQwYzE5YTI2YWE5ZDgwNjBlZmRlOGY1NzNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZiMjQxYmM1MDgzOGJiNWM5M2U3MjQxYjhhMzRlM2U0YjFjMjAyNDczYzU2OGVmZjdjMjE2NTkwMDdhMTFkMiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/RecipePage.svelte#L51-L51",
+          "version": "repo-lines-v1:sha256:6eb2d3f6e23b194631a5b0b93f49673d1d4a9bffc9afd9bf1fab2227d5274cac:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViMmQzZjZlMjNiMTk0NjMxYTViMGI5M2Y0OTY3M2QxZDRhOWJmZmM5YWZkOWJmMWZhYjIyMjdkNTI3NGNhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmViMmQzZjZlMjNiMTk0NjMxYTViMGI5M2Y0OTY3M2QxZDRhOWJmZmM5YWZkOWJmMWZhYjIyMjdkNTI3NGNhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjI5MTFjYjJkOWFiN2MzZDJiN2NhODgyNjhkMTliMTI5YjY0MDEwODIyNDdkOGZiZDRhNTUyYTA0NGRjOGQ2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODM5YWQyMGU3Y2FiMGMxYjk4NmNkMTBkYzc4Mzk3N2VkNzNhNzBmODI5N2JkMzg3ZmY2NjJiMjUyZDJhNmU1YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_779850f116ef4e57a41e4482a14930b5",
+      "statement": "cleanRecipe normalises posted recipes into a fixed field set — dropping anything else such as an Explore recipe's thumb, area or video — with per-field caps (title 120, ingredient name 200, measure 80, step 1500, up to 60 ingredients and 60 steps).",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/recipes.js#L84-L102",
+          "version": "repo-lines-v1:sha256:60016766c02a66109b0dc1bb1ece5e755bbfe3cec2f52df04b96252191876188:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NzIzOTVkZmU5OGZlNjI1MDE0YjU0NGI5MjYxNGM0MThjZDhlODdkYzI0NzY3OWEwM2U0Mzc2NzkzNzUwMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjZjAxOWRkNzRiYzg1MDNjNWYzYzliMzA5YWI4MGVjZjFhY2JiNTMzNWNkMDRkMzhjMTA4NjQzMThhNDdhYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NjdjZGJiODgxMGRlYzFkZWNkNTQzYzllYjNlMTUxYmI5NDYzZjVkODNhMzJmZjUyNGQyMjU3OWRiNTE5MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eff1de4c8568453fbf7d4c34961814c2",
+      "statement": "GET /api/recipes answers the saved list with the Worker's default no-store header rather than a day-long cache, so the frame refetches saved recipes instead of receiving a stale copy from its own HTTP cache.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L173-L178",
+          "version": "repo-lines-v1:sha256:8cf23d8d267ccbfc75c5d3444af84fd107984a59632b80701b39b5332bfb8d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwMDk3YjU3OTE4OWJjMDExY2Q1ZmI5OWYwMzEyZGEzZGM5ODU1ZGIyNTI4MjJjOGI0YWEwYTc0NzViM2E2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAyM2ZmYWYzN2UyNGRhNzY0ZDM4YzI5M2Q2ZjIxMTVhMDZiMzc5N2E4ZTBkMjk3OTBjZDRkMTEwZTRhYTc0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L80-L85",
+          "version": "repo-lines-v1:sha256:b75138578a9e4657e3e9e467bd1e19385e79d694e46c0ebb54029174d30cbeec:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk3ODRhNzYxNmE0YTliMmZmZmRkZTExOTEzYmRkYTMzMDA2ZGIzMDk3YjVjZmEwODJlYjRhOWU1NzNhOGUyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVhODRjNWYzZTMwNTdiZWJhOTQzZmVjOTMwOWNjNmIxODkyOGMwNmNlYTVlNTFmODA1MDk5YmQ3MDA3OWU1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VlZGExZDU4NDY3ZTEzZTQ2NjVhZjNjZGI4N2FlMDJmM2Y1NzIzMzdhYzMwMjAxNmYxMTk4MjMzMTU0NjYyZCJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L86-L86",
+          "version": "repo-lines-v1:sha256:afaa62f9908cd7acff12efa4d006a39e514dff9b3b36d5f95255bfd16c9c3ebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZhYTYyZjk5MDhjZDdhY2ZmMTJlZmE0ZDAwNmEzOWU1MTRkZmY5YjNiMzZkNWY5NTI1NWJmZDE2YzljM2ViZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWZhYTYyZjk5MDhjZDdhY2ZmMTJlZmE0ZDAwNmEzOWU1MTRkZmY5YjNiMzZkNWY5NTI1NWJmZDE2YzljM2ViZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTgyZTBkZGIyMGM5N2ZiODNlZTQ0MzgwOTFlMzg2YzIwMDBhZjJiZWFiMzU4YjhjZDdlNjhmMDNlMGFiZGNiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZkZjQ1OWI3NzY5ZTFmODJkZTUzMWExMmE0NjViY2U5YTUzNGUxMjk1NjhkMjcxMTJhNjJiNTkwYzcyN2MzZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e86a59fd6cb45aeaa5cbbb9cce2da2b",
+      "statement": "The Saved pane's loader is single-flight and change-gated: the frame fetches /api/recipes when the tab mounts and when the Saved pane is switched on, shares one request in flight, only assigns the list when the payload differs, keeps the last good list in localStorage (frame-recipes) for offline boots, and never polls.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/api.js#L35-L55",
+          "version": "repo-lines-v1:sha256:40f470efe8dad356036a3f7534f8d0f0c919533da07c1c75625e21f66c81a3a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGZjNjM0ZWNjNmZmYjYyMDBhZjZhZTgzMzhjYzhhZDYwYjgyZDdiZjQxNWU1Yzk0NDY3MDU5YjI2MzUyMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5N2UxZDlkMGE1YjhmMzI1YjM0Y2IxYWY0N2ZiYzg2ZTBjYzM0YTFhYTkwYWI2MGMzNjA1ZWQ5MjRiMzdlNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmY2NjMzU4ZGJmMWFhNTJkMWQ0NGQyNzIxNzUzZmQxZWQ4YmI3ZDUwNTA2MDA0YjYxYjRhYzAxMGE4Y2RiYjkifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L53-L63",
+          "version": "repo-lines-v1:sha256:d51e5563105b8067e571f2cf43b21f06b41d1d598bc16a705984a6c731029660:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkZWU5ZjZhOTcxODE1MmM5ZTQzZThlYTdmNzNmZmNlNWY0ZTczZWJjN2E5ZGQyNjhjNGIyNDI2MDRlMDM0ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1MDQ3YTk2ZDY5NzQyNThkNDdkZWE2ZjcyZjQ1YjEzZmJhOWM4ZmQyZDZjYzBhYTc1MmE0ZDI1YzU4M2MwMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4YjBiMzdmZDhmMDI0MTE4ZTQ2OGExYTZhMGZhOGE5ZTcwOGEyODFkOTE1YmQyZDUzNzBjMmY0ZTJhOTEyNmYifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Recipes.svelte#L33-L38",
+          "version": "repo-lines-v1:sha256:728eb9c175868fbe7711aad87939f65936654bfcfb5fecb6ae037d6f80e2ce5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVjNzNlMzA4MTQ0NmVkMTVmMTczMGNmOTExZTI3NWQ0MzYxOWRlMjM5ZmVhNDQyYmU2ZTI2MDE4NGUzNGQ0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzE3ZTc4NzQzNmUzYWVjZDAwMWVjMGRhZDNjZmI2NjMzOTUxMzllMjQ2OTYyMWMzN2VlMjU2YzhiNTM3MDY2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUyYzc3YzJiZWZmNTkwZjI3MTY3ODg3OGYzNjk2YWU2NmFiYjcyOTZmODlkYjc5N2I0NDAzZmEzNmNjYThiNyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Recipes.svelte#L72-L73",
+          "version": "repo-lines-v1:sha256:d5a0988f5e1ea918a3af398a3ff793c2b091ad6a53b06e2fa556360e999c1ead:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRjODczNTRhODk0OGZiYzNiODRiNjdlNTU5ZGMzZDNmZDU3YjY3NWJiZGQzZDUyMTM5NmUzYzAwYTFhMWMzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYTdmZjI0YmQ2MjRhNjVmOGUyOTZmZDc4NDc2ODU3OWNjMDkxODEwNzQ2OWVmZDQ4OWNlMzlkZjZjNDFjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTllNzhiZjE4YmU3ZDAxNDVkZjMxN2JiYTVhNDdjNzkzMWEyNjRjOGYwMGU2YTg0ZmE3MDVhMTZhOGQ2ZjljMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzdhOWNiZTk3ZDMzNWJiYTc1MGY2OWRiODZiMTFhZTJmNjg2MDJhZTQ4MDcxNmZlZDcxNTczYTg4MWI1ZGUwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cde4ddb0a51a4319870acd9760cf14d0",
+      "statement": "The recipe page distinguishes saved recipes by savedAt and Explore recipes by an mdb: id: an Explore recipe with an already saved copy (matched by id or ref) shows a Saved indicator, otherwise Save posts the recipe with ref set to that id and reloads the saved list, while Remove drops the entry from local state, sends DELETE, and reloads.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L64-L73",
+          "version": "repo-lines-v1:sha256:f79574cd9e2cff0017df0118a33e13bdb9f6bb6b467a9c6a70a208da8ebe8d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNTY1NTY0MDUyMzIxNDVhMDc1ZDM2OWQzMTEzZGE3Mzc2NDJjNDFkOWEzZmU2YzJiMzFmYWMxNjkzYzlmNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMWZkNTc3YTA5ZTc4MmJlM2Q4NGRlYjEyYTVlMzc5NmZmMTU1ZTMxMGE0OGMwZDRiMGU3NGM4OWUzYjYyMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4ZWU3OGQ2MWE4NjNiNjAxMzhlMzg4NGU0Nzc2MmM2NjNjMjYwNmIyMDA0YWYxMTZlMDQ4NDQ2ZjY1ZGE5ZTYifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/RecipePage.svelte#L34-L40",
+          "version": "repo-lines-v1:sha256:c28b57fe4fa050758b97213825c1bae5b1d0f9dac1713fdd7b284a321cb2d765:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQwZTZiMjQyY2ZhNDY5ZjA5ZTZjMjIyY2UwZTEwOTI2ZGIwYTkzYzdkODY1Mzc1ZWFkYzkyY2UxYjFkODg5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFmM2EwOTY1MmM5NDVlNjI0YTg4NTE0Nzg3OGY5NzE0N2YxOTQ1MGZjNDY0YWUyMWNjMTgzMTJjOWIwOTZjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzRiMDA3OTk5YTVlMmFiZDg3OTQzMDQwOTY0YWUyYTU5NmFjOTNiMjY5MGQxYmZkNmM0MTJiY2Y5NGExMjQwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM1ZDFiMTAyZmFhZmMyNWFiYjVmYzQzMTlhOGEzNjZmOTc0MGQ5ZTQwOWExOWYwOTkwODNiMjNiNWMxNzU5MCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/RecipePage.svelte#L8-L11",
+          "version": "repo-lines-v1:sha256:115aef730a91b946bf090355af3e47ce9fb6dd2864a13c21078edb92c27cedbf:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE2OGUzZjdjMzk3Njg5Njc4ZTA3OWY2ODBiMDA3NjM0NGM1OTAzNDE2ZDg3ZGIxNzI4NTM4YzhiODNhOGZjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWY2Mjc4ZGM3OWY3ZDRkNWYzNTdlYjU3OTY3ZWVjMjE2NzY0YjZmMDQyZThmMzE3YTI0ODUzMGZkZDE0ZTJlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM5YjMwMGQ1OTE0NmY3OWI4ZTUyOTlmZGQ2MWRjODQ1ZTViYTdhZDg5ZjVhNmJlMDNmYjQ0ODg3MmI2MGVkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzAxYWYxYjgwN2E4YTAzZTU2Zjk2OGNlOTc3MzEzNzhiNzhlNDEzNGU0NjQwMTRhODY5OTYyNDg0NzA0MGM3ZCJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

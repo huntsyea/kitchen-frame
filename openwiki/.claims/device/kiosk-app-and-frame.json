@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9d868c32f37dbac908c178d8ee4a2e762b3bf23ebe40953242ec0c6d5df54d14",
+  "pageVersion": "sha256:dfa560c58d07235b1e1a1f8232b8b4642cd7d68db30dc52e3bab6202356d63cf",
   "claims": [
     {
       "id": "claim_abd5dc23e14b4102a7964b7e81071730",
@@ -11,18 +11,18 @@
           "version": "repo-lines-v1:sha256:5676b918cfe181b2104c2c25b8a3c12b96c0c157b78c5dd4c8a7abce3aca41c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWJhNzI3ODY5MDVjZTczM2IxMTJhYjc0MmUxYmIyODA3YWQ2ODRhNjljMTcyM2IyZTUzZWFiZGRjNThkYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTQ5NTY2NjhmOTMxYjQ4MzExODY5ZDZiOTQ0ZjExNTFhZmY1Y2ZjZDcyZjUyMjkyM2VkZTNlYTA4NDc0YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNTkzNWVhMWM3ZGI0ZTg4MDg0ZTJjMmQ3NGQ5NGZjYWZhN2E4ZDc5OGIzNDlhM2E2ZmZhMDQ5YzA3NGFlZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5ODNiNzUzZjk0ZTRmMjA1YjMwY2RlN2RkYTY5YmMxZDdmZTczMTA4MDQxNGQ2MmRkM2U1NDg4NGI3MmQ1YjAifQ"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L238-L241",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L274-L277",
           "version": "repo-lines-v1:sha256:01db9096cd14b36581915034f1aed96f4267c075a3075086e5a0900fbd5214ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBkMDNlZmJjMjUzMDcwZmRhMWVkNDI0Y2U5YzkwODFjM2FiMzJiODQ0Yzc5NDIwMzRiYzRlN2MxYTMwMzQ3NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2MjczYWUwZmIyZDdkNWZhZDFhMWI4MjkwMzk2ZTIzZjhiMWQ0ZjZjNDJjZjk0NWU2YTJjMTYzMzgwYzM2OSJ9"
         }
       ]
     },
     {
       "id": "claim_3064e7b37ee642b78cab1e3bcd4a2854",
-      "statement": "The dashboard URL arrives as intent data over ADB and is persisted in the kiosk SharedPreferences so it survives reboots; a newly sent URL is loaded immediately.",
+      "statement": "The dashboard URL arrives as intent data over ADB, is persisted in the kiosk SharedPreferences so it survives reboots, resets the load state (cancels a pending retry, clears loadedOnce, restarts the watchdog) and is loaded immediately when a new intent arrives via onNewIntent.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L136-L163",
-          "version": "repo-lines-v1:sha256:713d891272d1d6e86a4489dd07da075944a650a82e6a2e1ae43df33d97db9d33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5N2U5NDFkMmQ5NDg4ZDY4N2RkZTRiMzYzYzMyMjk0NzE1OTNlY2VmOGFiMjE4MGY5MWMwMDI1MTUxNmI2OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwYWZkOTgzNDIxYTRhNTVmNDEyMTJmYmMxMTY4MmY3Y2EzNTQ1OTUzZjA5YWVkY2M5ZDliZDUzNWQ4MWVmMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNjIwYTA5YjE4OWIxYTA5YzMxZGQxZDRkZmMxMGFhMDUzMzQzMjZjZjlhNTIzZjhiN2NjZDkwOGZhY2U3NGYifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L180-L199",
+          "version": "repo-lines-v1:sha256:00cb99b2562f97463c9ac69f20ff98e72d611cf86447b040393ed341d77b73bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNjIwYTA5YjE4OWIxYTA5YzMxZGQxZDRkZmMxMGFhMDUzMzQzMjZjZjlhNTIzZjhiN2NjZDkwOGZhY2U3NGYifQ"
         }
       ]
     },
@@ -35,11 +35,11 @@
           "version": "repo-lines-v1:sha256:3ca37d677b408290a383c024f2e6cee2f24350aacccdf2208fedb0e65a644ec0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NhMzdkNjc3YjQwODI5MGEzODNjMDI0ZjJlNmNlZTJmMjQzNTBhYWNjY2RmMjIwOGZlZGIwZTY1YTY0NGVjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NhMzdkNjc3YjQwODI5MGEzODNjMDI0ZjJlNmNlZTJmMjQzNTBhYWNjY2RmMjIwOGZlZGIwZTY1YTY0NGVjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGM0MzE4MTMxNjcxYWJiNmE1M2EyYzAwM2I3YzlhMDQzMmRiMzU1NTJlMzQxMTBlYTQyMzk0MmRhNmMzY2ZkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJjOGJkNzYzZTAzZDI1NTI5MzM3ZjhiMWQ4MDdhZDg1ZDRmNTJkYmZmZGEzNDUwMmUwYjY4Y2NhMTZiZjcyMSJ9"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L116-L131",
-          "version": "repo-lines-v1:sha256:0539287d4b0d21d6d8f70376730a304a2c273bb5728c7fc35ddbc0978af56ea9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZlZWQ4OTIxNGJmMmU5Y2QzNWM4OWFlODBjMjdlNDdiNWEzMDIyNmQ1YmM3ZTcwYjQ0ODE0MDk4Yjk4MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxMzQxZDBjNTg4MmU5MWE2NmM2MGNiODYwMjBiMjQ3ZjBhZmMzMzZjZGY3NmMwYWUxOGJjZDIwYWM4ZmUxZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZWZkMWQxZjU4YjkzYmEwNmI3ODUzNmMzYTEzNjJkZDY5NTdiYTkzY2FhMjU5YWViYzUyYWI5YmM0Y2QyZWQifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L136-L149",
+          "version": "repo-lines-v1:sha256:87bdb50f339f51387969cbc1330050125c6c143fb56734a953e3c5ed3c0400de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzY1M2MwMWJjY2Y1N2Y3NmI3ZTg2NDFlNmM3ZDdmZDdlM2IzOTdhOGM2Yzc5NjY2ZmM4ZjQ1ODAyODM1NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNjJmNjBkODU5MGE1NzljZjQ2ZjhkNjczNzhjNGM1NzJiOTYyY2VjY2RiOTBjN2E1ZjdiNDJiOTYwNzgyYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMjg0ZTkyMzBkNTg1NGNlNmNlNTBmNGFmMTdjODJjNzNiNjRmOGZlODBlNjVkYTM5ZjQwYTgxYjBlNTNiMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNjQyMjNjZjhiYjAzZjU4NTYzZjIyMWE5NDE0MzNmM2Y2OTM5YzE2NmEzMzhmYTY3MGQwYjE1YTllMTkwMGUifQ"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L186-L189",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L222-L225",
           "version": "repo-lines-v1:sha256:6f817ece5764e9dba8e4baa40095fadfec6737280c6a0d5282f993eca6045ae4:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzhmOTcwNWNiMmMyNTlhOWI4Mzc3YzViNDFlOTE4OGQxNGNmMTI4Zjk5Njc2NTc3YTQ1NTNmMjVhMzNmN2RiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdkODYzMmU1NGU5Mjk4YWJiOTU4NzI3ZTJkNTE0MDhhYmFmMTM2NjAzNTM3OTEwMTQwYWJmNjViMzBhYjYxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTcxYWNlYTQ4ZjU0YzFiZThkZGVlNDQzMGE3OTY5NDYwNDliYmU4MjdhZTQxYTAzNmVlZTYxY2NmMzFlNzI0ZiJ9"
         }
       ]
@@ -49,11 +49,11 @@
       "statement": "A 30-second watchdog reloads the dashboard until a real page (one with a title that is not WebView's error page) has finished loading once.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L106-L114",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L125-L133",
           "version": "repo-lines-v1:sha256:8feb18ade6d16a7203603a81f85cbbb89d28535df33b8719b914557eb6395115:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRmNmVlZDg5MjE0YmYyZTljZDM1Yzg5YWU4MGMyN2U0N2I1YTMwMjI2ZDViYzdlNzBiNDQ4MTQwOThiOTgzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGJhZTI5MTgwMzI3NTE4NTIxZTYzY2E0NjdmZjhlZWE0Nzg5MmEzMWU3ZmE0YmNjYjExNmU4NWE1ODA1ZWVlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjhmMDFhZWI1NTk4ODc1MDQyNTY0NDc4ZGNiOTBkMDY3YzdiOTRjNDA2ZDk5NTQxYTdiZDYzYzIzYjYxNDJjNSJ9"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L62-L68",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L67-L73",
           "version": "repo-lines-v1:sha256:c5f8fdcd03a23eb1a7ee94c3f4e19ccf1ee9981ce62526116253eeff503966e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ5YjE0YWQ0YTljODQwZjA4M2MzMjRhMjhhZDFhMzNjMGIyOTgwNjA0NTU0MGM4YWZiMzM2NGJkNmRkM2QzYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjUyMWEyY2U1MTJmNDc1YzQ2ZmJkNjYwMzNiMzJiMTc1NGIyYzdhMjY3OGQxNjdhZmRjMGZhNGZjNTFjOTBjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRjNGQwZjU1MWQ0YzBiYmYzZGMyZDdlYTg1ZWY1MWFlYThmYWNiMTc3MjlmMTM0MTJjMWVmM2FkYWQyYjE4NiJ9"
         }
       ]
@@ -63,26 +63,30 @@
       "statement": "The WebView allows mixed content so the https dashboard can reach Home Assistant on the LAN over plain http/ws, and enables DOM storage because the dashboard keeps its key and last data in localStorage.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L91-L99",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L110-L118",
           "version": "repo-lines-v1:sha256:7cdb0449f10d9aa389ae00c581ea2fc4bf244cd6803c00b8fe4f73e5a45c8d29:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2VhY2E0N2QzYzA3MmY1MTM0MDQxNWI5MzY2OWIwNzVmMjA4NDBjNGIwYTJlZWVlNjMxNWQyNmNiMDIwMTU3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFmYWFkNGRkZWRlMTdkY2ZhYTc2ZTQyZjU1NjJiNzJiNmRhMzYzMTY2NjJmNTRhM2QxZTA4ZThjYjUzNmFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI4ZmZjOWM4NjQxMGEyMzhkYzVmOTgyNTIzZTQ1OWNmYzc4OWI2ZTk2ZThkYjJhNDVmZTgyMDdkODEwMzJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmIwOGRkNTA1YjU0NjZiNzg3YzZjMTQ4NmFhOGYyNjFlNzgwNjc1MjhkY2U1OTIxNjk0MWYwMzEwMWEwOTdkMCJ9"
         }
       ]
     },
     {
       "id": "claim_6a2b372d3ee84f7b8c43d0b0b0f424ed",
-      "statement": "window.FrameKiosk lets the page set and read screen brightness; the value is saved in SharedPreferences, applied at app start before the page loads, clamped to 0.02–1, and a negative value returns control to the system setting. The Settings sheet only shows the control when the bridge exists.",
+      "statement": "window.FrameKiosk is the kiosk WebView's only JavaScript interface: setBrightness stores the level in SharedPreferences and applies it to the window (clamped to 0.02-1, negative values follow the system setting) and getBrightness returns the saved value or -1. The saved level is re-applied in onCreate before the page loads, and the dashboard's Settings sheet renders the brightness row only when the bridge exists.",
       "evidence": [
         {
           "resource": "repo://dashboard/src/components/Settings.svelte#L17-L21",
           "version": "repo-lines-v1:sha256:87ae41bb46908ff04fea38e88edfa4d8c944e14fb9b884c6fd374fe5abcd7c2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFkMmY4ZjQwMDk0M2ExY2M2ODhiZmZiZjllZTgyYWYwOGNkNWJlY2ZmZjBiZWM3MDc2YjI1NzYwNWNkNGExMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMxMDQ4YjQxYWMzNTFlZjlkNzg3YWIxOTg3N2M0MjZjZjcwNWU4NmU2NTFhNWU5NzFmN2E2NDRlM2YxODU1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg3ZjU2ZGM5ODI3NGRhZDRiYjBmOTU4MTQ1ZWU4YjA1YjM2YTdiNTA0NGIwOTRhMDQyMTdmNTA2ZTIwYjAyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGY3MTMwY2VlODFiNzIxYmZhODFmZmM0YmY1NjBmN2ZkMDVlNjk4MDMxODI1ZTVjMGU2YWQ0OTkwNTA3M2Y2YiJ9"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L132-L133",
-          "version": "repo-lines-v1:sha256:c64d3c65f07c4eedbbcafa3446d68e7e2dbf12bf303d19a8b8fe02f4ad035509:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBjMjI2NTE3ODUzOGEzMWVkMDk2NTAxNmNhZDdkNzAyMTliYjU5NDhhMDRkNGZlNzYzZTQyYmQ4MDg5OWI1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJkOTc0OWZjMWY5MmY0ZmEzMjIxNGFmMGEyMDgzYTJjYjM1MmY4MjkwMDliNzNmY2NiZTM1YjVjNzNkYjM3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVlZmYwNjJjYzFmNjBlYWRkZjZiM2MyN2M5ZjlhZWUxZWFlMTNlMmY3OTg1MGUyNjAyMjMyZTM2ODc1N2I3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU5NWI1NDE5OGY4ODc3NTBlNWY5OTkyMTU0YTQwYWRiNThlOTBhMjY1OTljOGJlMjdmZmI0OTViMmM1NzY0MiJ9"
+          "resource": "repo://dashboard/src/components/Settings.svelte#L74-L83",
+          "version": "repo-lines-v1:sha256:ce5677b47a0f7b638a9c851669d807986dd5aaf3d45cdaaf3390adff76727166:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjOGViMDJjOWFhNTNkN2VlMzJiOTA4YWRiNjVhYjBjYzc2M2Q0M2I2YjY1MGUxZTUyMjg0M2Q4MWUzZjY4YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZjNhMDk2NTJjOTQ1ZTYyNGE4ODUxNDc4NzhmOTcxNDdmMTk0NTBmYzQ2NGFlMjFjYzE4MzEyYzliMDk2Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMGVmNmViNDJmZjZiYjdhNTE5OWMxNzg2YTA4Yjc3YzA2Njc0ZDQzMTkwN2QzNTU4YjE5NDk0M2YwMWNkZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxODNjOTI5YTI2ZmJiOWE0ODdjNmU1ZmNiYjc1YmU4NDhjMWU0MjY0NzliMDYxNGVhZmVlODdiZDJiOWZmOWEifQ"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L165-L184",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L201-L220",
           "version": "repo-lines-v1:sha256:e7c174e1afc86089bee4be128cae827628cf446efabbb49ca3956ae3c643d441:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4NDFjZWU4MGZiMzBiNjg3YzE3MjMxM2M5N2EyMTVlNTBmMDFkMjMzMTI5MmEyOWRjYjc2MjllY2U5OTk5YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjYwNTg5Y2Y1NGJiZTYxNWY3MDliNjllMjk5MzFkNDFjZmJiN2Q4ODM5MGE3ZjdmODQ3OTQ3ZGIwOTMwMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ODIyNmY5NzcwODYxOGM5YzAxYmQyZTc3YmUzMmFlMzBjZmQ5ZGNkYjZhNmM2ZGQyZGMzNjA5M2RiMDlkMGMifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L95-L96",
+          "version": "repo-lines-v1:sha256:7d026e48a7e47995cb0404d8ff11321767a868d5e30f1c6c60516bd87d1f2500:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJkOTc0OWZjMWY5MmY0ZmEzMjIxNGFmMGEyMDgzYTJjYjM1MmY4MjkwMDliNzNmY2NiZTM1YjVjNzNkYjM3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYxMjljMGMwODA3MTQzNTc1NjVhZmRmY2I4YWRjMDIxZWQzNGFlMDZkN2M0NDBmOTAyNDJjNzc2Yzk3ZWQ4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFkNDAzZTgwNjQ1OWRjYzJjYWRjZmI0YmFkYjYxMzhiNWU2ZjgzZWQxYWM0NzRkNGQ3MGE4YmJhNzc5N2E1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU3NzEyOTUyOWM3ZTBmYjY5OTg4OTNlNTY4MDI0YmQ2NmU0YzE4MzZjN2Q1MTIwMmRmNmZhMmJiZTQzZjRlMSJ9"
         }
       ]
     },
@@ -91,7 +95,7 @@
       "statement": "WebView remote debugging is enabled only when the activity is launched with the debug extra set to true; any other launch disables it.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L151-L153",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L187-L189",
           "version": "repo-lines-v1:sha256:66038d84266252e735157856559e54566823ef52d9a0fa9e2081b58daf747056:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWIyZTM0YzU3YjAxYTNiNjQ2OGNmOThkNDJmNDAyNzI2NDY0MWIwYjA1M2QzOGZiNjNkYzgwYjRjNmVjOTM2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA3NjY5NjE5Mzc2MmRkNDZiYWQzYWQ4OWM4MGQyYzZhNTRhMzAzZDNiOGFlZWRkYWU0ZDQzYWFiOTJmNTRiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZiYjIyOWM1ZDQzZDhjODFkNjEzN2ZkZGViMDYxNjQ0NzExZGFkZGU5NDMyNWRlOWNkYjZkNmM3NWJlYmIyMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTM0NDViYjNkM2VmMzBkY2NmMGY1MWQ3Nzc0NGE5ODMxYzNkY2Y0OTk3MWUwODFhYmFkNWEyNGM4NjM5YWRmYyJ9"
         }
       ]
@@ -101,58 +105,76 @@
       "statement": "Holding two fingers still for two seconds opens an escape dialog offering Reload dashboard or Android settings, while all touches still reach the page.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L191-L220",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L227-L256",
           "version": "repo-lines-v1:sha256:536a6d3356727a1579dc260eb1e5bf6574ba13d7dcd7cd31f733f0cafcec5e39:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDU4NTVkOTAxZTY3MTQ2YWI5MGFkYTRmZGM1ZjA3ZDJmNTAzNmNmNzE5ZjY0NmFjMzIwNjQ1NTZkYjliZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMjNhZDU3YjdhMmE2YzAxNjYyNzFiNWYwYmQ3YjA0NTgzZGU5ZTVkOWEwYWNiYTliMTI2YjQyMWVlMDA5MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwZTk5Y2ExZjNjMDA4YTdlY2MzZGRjMzZlYjg4YWRhNzY5MjEzY2QzNTZhNGM0NjlmNzE5MTA0NjkzNDdiNTkifQ"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L70-L82",
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L75-L87",
           "version": "repo-lines-v1:sha256:c9b0482f87f09ae868c4b4808ff65f92a91c074a56af669fb12360a206f23f44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlY2JlNWZkMWU2ODM5ZTZhN2EwNDVmYjU0NzViNTg2MzRhMWI3YTU2MWNhMWZlNDNmM2Q0YTczYzAwNDc3ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNTI1MjY0YzdlZjE2NzhjMTNmMzU1NGEwYjNkZDAyYjI1YTk4YmJjZmIzZjJkOWE4ZTE0NzBhNDg1MDYxZjMifQ"
         }
       ]
     },
     {
       "id": "claim_f211a8440c4145e9bdcc26db99f14150",
-      "statement": "The APK is built without Gradle by build.sh using aapt2, javac, d8, zipalign and apksigner with a debug keystore, targeting SDK 27 with min SDK 23, after checking the required SDK tools exist.",
+      "statement": "The APK is built without Gradle by build.sh using aapt2, javac, d8 (with classes.dex zipped into the APK), zipalign and apksigner with a debug keystore, after checking the required SDK tools exist; it sets version name 1.4, version code 5, min SDK 23 and target SDK 27.",
       "evidence": [
         {
           "resource": "repo://kiosk/build.sh#L1-L54",
-          "version": "repo-lines-v1:sha256:15f66e3849a1deb8bec4a8eb03c00e25a1354cc08d4f813b11b922aea2729a0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2FmYTA3OTIxNTE3ODU5MTYxMmE1NDgzNGQ2YWZiZjA3YTI1MzQ4NDc4NzA2ZGNjNzI4MDJhOGNkYTU4ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_07fa106b99bd45bc9f5a5ae8e1c9d94c",
-      "statement": "Changes made to the frame are recorded with undo commands: vendor and Rockchip updaters disabled, Frameo disabled, and the kiosk installed and set as the Home activity; nothing under /system was written.",
-      "evidence": [
-        {
-          "resource": "repo://docs/frame.md#L30-L40",
-          "version": "repo-lines-v1:sha256:211166309ec2f9cec659ed815ba40c1f71d64d4e78480afdbf1c2355aa9b9e6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzOGJkMjc0MGUwNjQ4ZjhhZmM1ZmNhZTA1OGZlZjgxMTBhNjZkYjk4N2MxYzMyZTZmYTNmMTI2MzYxY2Y4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NzkxMzkyMTQwMjc5MWJmYzYwNzViMmViY2FlNDlhZTMxNmRiYTI3NTYzODA3ODk3NjBkZWZmMzZkNDU2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMGIzNGYyNTViMDFhYjMzZTFlZmI1YjBiMzVjY2U4YTQ5MmVhNzFiZGNhN2Q2MTY1MTM0NWRmYjgzYjI0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMDNkNTE5ZmYxZDZmZGNmZTIxMWM2ODI5NjIwOWM1NTEyM2IxM2YzM2VhYWY1ZDIxODFlNGFjNjc0YjAzNTcifQ"
+          "version": "repo-lines-v1:sha256:4ee318f937b3d9918924bcd9d2a12b36b480883de4c7db20211d3bc998195da2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2FmYTA3OTIxNTE3ODU5MTYxMmE1NDgzNGQ2YWZiZjA3YTI1MzQ4NDc4NzA2ZGNjNzI4MDJhOGNkYTU4ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_a41129cab3d24ebf8d9416542dd7890d",
-      "statement": "Continuous integration builds the kiosk APK on every pull request and push to main and uploads it as an artifact.",
+      "statement": "A CI kiosk job runs on every pull request, push to main and workflow_dispatch, installs JDK 17 and the Android SDK build-tools 34.0.0 and platform android-34, runs kiosk/build.sh, and uploads the APK as the frame-apk artifact with 14-day retention.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L1-L49",
-          "version": "repo-lines-v1:sha256:3330166a489243657bae1eab88fbea485453bc63c3d495568311819fe12a3747:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmQwNGZhNzkyMDQxYWEwNGMxY2ZmYjZkN2IxNWFkYTc1N2UxZGU4OTFlNDY2MzFmYmZmYzU2YTFhZThmNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/ci.yml#L43-L59",
+          "version": "repo-lines-v1:sha256:3ba240342e3e8bdd677907015bb8347f3a5fbf91e8096b8293678dceb1aecea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMWYzYTBhMmM0ZTU2YzExNmRhYzAxOGY4ZmZmZmI2MWZkNjU2MWIzNjIzYTI0ZTY3MTcxOTZhODc0NTA4MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmQwNGZhNzkyMDQxYWEwNGMxY2ZmYjZkN2IxNWFkYTc1N2UxZGU4OTFlNDY2MzFmYmZmYzU2YTFhZThmNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMzM5ODk1YTU0MjI1ZDhmMjdmYTcyZDgxNzI0OWYwZDAxOTYxN2I4NDAzNzcyYzA5MTg5M2RmYTJmYzUzNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
-      "id": "claim_b55f1e8f7a6c45a4b5681477923e0f84",
-      "statement": "Changes made to the frame are recorded with exact undo commands: vendor and Rockchip updaters disabled, Frameo disabled, and the kiosk installed and set as the Home activity; nothing under /system was written.",
+      "id": "claim_593560a70f3c4368ba1b9e42bc1ef76c",
+      "statement": "When the WebView renderer process dies, onRenderProcessGone returns true instead of letting Android kill the app, and after 3 seconds the kiosk replaces the WebView with a fresh one, destroys the dead view, clears loadedOnce and reloads the dashboard; this is version 1.4, recorded in docs/frame.md as built but not yet installed on the frame.",
+      "evidence": [
+        {
+          "resource": "repo://docs/frame.md#L36-L36",
+          "version": "repo-lines-v1:sha256:19c884978194fcf1db7dd6e5c1b7c4322c4ae0a4c56a38c9c29d6e33c66ce4d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljODg0OTc4MTk0ZmNmMWRiN2RkNmU1YzFiN2M0MzIyYzRhZTBhNGM1NmEzOGM5YzI5ZDZlMzNjNjZjZTRkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTljODg0OTc4MTk0ZmNmMWRiN2RkNmU1YzFiN2M0MzIyYzRhZTBhNGM1NmEzOGM5YzI5ZDZlMzNjNjZjZTRkMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUxMDY3MzdiYTcxMGZkMzNiOGRmNGQzY2RiYzMwZjk0YWRkOTg5Y2QzMGFlODk3NDE3M2MyZTM5YmVkOTdjYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWRkZmY2NjNkNjkxNDAyYTljNGRkZDhlMDIzMDgyMjY1MGM4ODA2MWQ2MWVhNmUwOTg0NGMzYTA5ZTIwOGI2NyJ9"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L151-L178",
+          "version": "repo-lines-v1:sha256:608ef4899f7aa21bda43f0f9c65cd6f818051450aa09db6e24dc2ff4ec54a082:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZlZWQ4OTIxNGJmMmU5Y2QzNWM4OWFlODBjMjdlNDdiNWEzMDIyNmQ1YmM3ZTcwYjQ0ODE0MDk4Yjk4MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZTQ4YmZmMDJkYzMwMGQ3ZWQzOTY5YTZjOGNkYjE4OGVhYjU3MGIwOTM2Y2UxMjgxNzk1MTc0NjhlYzU3MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3M2EzZmRjMmVkNDZhODc0M2U3M2VlMDJiMjhiODE5MzBjODAzODE0YzY2MjUxNDg2NmRlODc2YWEyYzMzYTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_94e3d98a5b7948d8bb1b8d11634d7871",
+      "statement": "docs/frame.md is the authoritative device change log: it records each change to the frame (vendor and Rockchip updaters disabled, Frameo disabled, kiosk installed and set as the Home activity) with the exact command and undo command, and notes that nothing under /system was written and no backup was taken.",
       "evidence": [
         {
           "resource": "repo://docs/frame.md#L30-L40",
-          "version": "repo-lines-v1:sha256:211166309ec2f9cec659ed815ba40c1f71d64d4e78480afdbf1c2355aa9b9e6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzOGJkMjc0MGUwNjQ4ZjhhZmM1ZmNhZTA1OGZlZjgxMTBhNjZkYjk4N2MxYzMyZTZmYTNmMTI2MzYxY2Y4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NzkxMzkyMTQwMjc5MWJmYzYwNzViMmViY2FlNDlhZTMxNmRiYTI3NTYzODA3ODk3NjBkZWZmMzZkNDU2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMGIzNGYyNTViMDFhYjMzZTFlZmI1YjBiMzVjY2U4YTQ5MmVhNzFiZGNhN2Q2MTY1MTM0NWRmYjgzYjI0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMDNkNTE5ZmYxZDZmZGNmZTIxMWM2ODI5NjIwOWM1NTEyM2IxM2YzM2VhYWY1ZDIxODFlNGFjNjc0YjAzNTcifQ"
+          "version": "repo-lines-v1:sha256:02d5710056200a9539c00d5cdafb9a0ab52677f2c930a1e1c428e2a58b0d4b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzOGJkMjc0MGUwNjQ4ZjhhZmM1ZmNhZTA1OGZlZjgxMTBhNjZkYjk4N2MxYzMyZTZmYTNmMTI2MzYxY2Y4MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NzkxMzkyMTQwMjc5MWJmYzYwNzViMmViY2FlNDlhZTMxNmRiYTI3NTYzODA3ODk3NjBkZWZmMzZkNDU2ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMGIzNGYyNTViMDFhYjMzZTFlZmI1YjBiMzVjY2U4YTQ5MmVhNzFiZGNhN2Q2MTY1MTM0NWRmYjgzYjI0MDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMDNkNTE5ZmYxZDZmZGNmZTIxMWM2ODI5NjIwOWM1NTEyM2IxM2YzM2VhYWY1ZDIxODFlNGFjNjc0YjAzNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_51527ce1e44747ae9ab52b1e5c04b294",
+      "statement": "The kiosk loads the saved or intent URL in onCreate and, if no URL is known, shows a black page explaining the ADB command instead of an empty WebView; the web page provides a second line of defence by reloading itself after 10 seconds unless the app has booted.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/index.html#L13-L23",
+          "version": "repo-lines-v1:sha256:89599debd7911919b7d4459be692b73e16a43c581fb156a7a818821c6a1dec89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOWNjZThmNjEzMzkwZDI3NzhmZGVkNWY5YTVlYzE1NTVhYmI0OTAzNzdhNjEwYzE3MTMxZDQzZmU3ZjRiYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmZTM0MWJmODlkYTMyZmQ5MjZlNTRjNGFiY2RiZDhjODUxNjFkM2QyNGM0ZmZiMjY5N2RjYmNlMjEyYjM3ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZjYyZTlkZTNiYWI0MWNjMGNkMDJmZmM2YzMxYjVjNWEyMDljZDRlMmUzNDIzODU2MTE1MWU2NTc1YWNlNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0Y2I1OWExOGM2ZjRiMWZlYTIxOGVmZGYwMTk3MTBkNTY5N2MyNjI3YjRkM2M1NTIxZmExM2Q2YzQ5YzBmNTkifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L88-L104",
+          "version": "repo-lines-v1:sha256:dbc2c20e20690b5c81cd2a6d461ee5c655520c4234afeb7febc16ec14b44adc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MzA4Y2MwNTFmNWY5MjBhYzM0MTdjMGY1ZmE1ZDI4OTVlNmRjOTBkZWEzMTFhNjI4YjdjNTVlODM2YmYzOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNWNjMmM2NmI0YTkxYWFmMjIyZDNmYTg4MzFhYWU3MmU4YWUxYzkyNDA1MjcwZDk3ZGFiN2ExMjIzMWRhNWEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

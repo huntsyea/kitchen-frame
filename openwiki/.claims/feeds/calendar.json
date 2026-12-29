@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1fd1bc19484f78121dfa4f529992b9431c4b3bc61edc7e7a6d9177e3e2a036d9",
+  "pageVersion": "sha256:c7f20fa64274a410ccf833f7f47cdfbb9d16753986389cbf3f84db72607dc1ba",
   "claims": [
     {
       "id": "claim_96d5fb6c2867484e8533d85b4bc6907d",
@@ -149,10 +149,116 @@
           "version": "repo-lines-v1:sha256:14b901e6a684500c7685c5bd4684d378f11572878855a124951cc49a97e437cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDNiMzFmNzNhY2RmNGQyYmJlZmI1YjE1YTQ0OWIyYTQ4ZTZkZmVlNzQzNTg3ZjRiM2IwZjE1NGUwMGUxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZmJhNTQwZThmMzA1ZGNlODNlMzg4ZDg3ZDJiOTgwMjk0MDVhNDMwM2Q0ZTYxYzZmZDI4ZDU4NDFkZjQzOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwZmE1NDQzYzcwYTY5MjVhNTEwYjkwOTlmMDRjYWZjMzZmNmFkMjg3YWE3YWRhNTE2MWIzZDY0ODdkZGMzYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlMDM5MDIzNmQxZmMwZGFiYzJhYzE0MGE4NmY1ZGYzM2Q1ZmU5YTBkMmM2ZjAyODU0YTg1YmVkYzI2NDEzNmMifQ"
         }
       ]
+    },
+    {
+      "id": "claim_f17bd5b8b21d4ea6b8c4ee37932806ce",
+      "statement": "The frame polls /api/calendar every 5 minutes through a shared in-flight request and replaces state only when the response differs; a failed request sets calendar.offline and keeps the last cached copy, so Home and Week show an Offline banner with the copy's updated time, or a Try again button when nothing is cached.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L293-L301",
+          "version": "repo-lines-v1:sha256:e30ff3801b9ec39ad344ea822e8618b47931f27ce6db4f9685dbe2f86b3a5bd1:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNiY2RhNWQ0ZWNjNzNiYjQ0ZjVjYWYxOWVjMzY5MDgzNGFlZWFiY2UzN2JkMmYyNTgxZDExM2NkOTUzMDk0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRkZjBmMmZlZTRmNzllMTkwOGE5OGNjNTRiNjU3NTkwYjdkZjU4YmZiOGQ3ZGM3Mzc4YTEyYWQyNzkxYTllOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmMjRjOGE4MzAyM2ExNGE5ZjdhYWNiNTIyYzM3ZmViNjU0YWExNDA3MDIwZGU5MDgxODI5M2RiN2EyYzYyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY4YWQ5MWMyNTVjODQ1NzdmZWEwNTNhNDU1YzE5YTdiNTUwMjk3YmViZTFmNjg2MDhkODcwNDgxM2U1NjNjMCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L94-L105",
+          "version": "repo-lines-v1:sha256:9cfd4e5efb9805d662fe008b6352bd8f45b68130e006e0c5f283de823ef4e359:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiODQxODVkNDkyM2E1N2MxOTkxODFiZWY4ODgwMjQ0MDMwNmM5NWU5NmY4YmI3MzU1MTFjNWQwOWI2NzYwMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YjEyMTE4MTYwNmY1YzNmMGM4YmMwNDNhNmE5YTIxMjM0YmRlZGRhMmRiOWNkMmMxYmEwNjQ1MzM3ZTBkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMjJmMjdiZTY1NTAyYzdjODQzOGEzNjI0MTkwODM4YzFkZTZlMjJlNTM4ZmQzYzVlZTE2ZGJjYjI4M2I5MTMifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L67-L90",
+          "version": "repo-lines-v1:sha256:256bf60d5c9d9e2625f538bde6df37cf7d3aa767eb4406c7ad4cb48e4ee9e629:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMjExMjdhNGM5OGJkMWM1NzE4ZjQ5OGJkNTQzMTVkZTc3ODliZWViZGNhNGNkNWUwZGIwNzU1N2Y0NDIxYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MDczZGI5Y2NjNzIxNmQ0NmU4OThkNTA5NzQ0OWRmYzZkYjhjNjA3ZmFhNGU2MDBiOThhZjUzYjdhMGY2YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyNjJhZjc0NDY0OWMzZjc1NDU2OWI3MTZkNThmOGUxNGUyYzY4MmI2MGIzMzJjMzhlM2M5ODYxN2YxOWU3ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZGFjZmZkMTY5NWEyNWRkNTM5ODkzZWNhZjcwNzhmNWM4OTcyZDMwMzJkYTZjNjdkNmUwMTc5ODJlMTQ3ZTEifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Week.svelte#L53-L82",
+          "version": "repo-lines-v1:sha256:03f6228fa31f154e8569f55e811c8339a12dbd1a7ea723da7fd8f0eb843f0a75:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOGE2OTIxMDAwYjdjOWZlMWVhODFlZmM4MTc4ZjBkOGJlOGNlNDczMDI1YTY0NjY1ZGIxYzc4MzFlNzkyZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjUxNjU4YzRmZjAzNWZlY2RlYjRjMjY5ZWZiMmQzM2E2N2FjOTkyOGEyYTZjMmQyZDlhMTQ2MzBhMGVjMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3OTExYzQ0ZGY3ZTA0NzA4NGVmMGJkY2QwZDQ3N2UzZjgyYjVjNzFlMTcyMzc2MTBiNWE2OTA0MmU5NGU1ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxZTg4NjQ1MWEzYjAxNDAwZWI2MTAyMDE0ODIwNGQ4MTUwMGI5YWRiNTgxMDk3Y2Q1YWVhNzZmNDBlMGYxNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8fe3b6ef93944d1b886aa5a9c241630",
+      "statement": "A feed's position in CALENDAR_URLS is simultaneously the event's cal field, its colour bucket (cal % 4) and the key used to recover that feed's last good events from the previous stored copy, so reordering the list changes colours and can misattribute cached events.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/format.js#L17-L21",
+          "version": "repo-lines-v1:sha256:e824e14d17e672c70472e366b452e499cdc1d91775aac4433a94f96afeddf29f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk3NjQxNDdhZTQ2Y2U4NWIzYzkxZmJjMDkzYWNmMzk1NDFjNzk4NjFhMWMxMjZhYWQyMWU2ZGRhNmIzYmRhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVhNmVmYzc0ODNkYzE3MjdiOGIxMjQyY2I0MWRkZDY2NWVmMjQ0YTljNzg4N2Y4MDVmN2Y2ZjI4YjE2NDczOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDViNGM2NGJmMWZjOWE5ZDkxODhkMmQ2MzhhMzU5NjE5NTA5YWQyOTYwNGE5Y2YyZjlmMThkYmRkNzJhMTllYSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L137-L158",
+          "version": "repo-lines-v1:sha256:4446d6d3acd17fded97de1f7625182eaac3f036376c8551d0b8519504c45f487:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDhhOTBjNTkxOGRlY2M2NjNlZWYwY2YzMDJkZDU4MzgyZDE3MTgzZTczMTBhNjc1Y2Q2YTBkNmM1NDNmYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1NDU4ZjMwNjQ4MzRmOGYzNjhmZWU4YjdhOGEzYzBjMmZjNTI2ZDZhNWZjZmM5NDIwYzBkMWIwOGUyMTY1MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YTdhYTkxNTBlNDBlOGY5Mzg5NmJiODQ5NWFhY2FkYTljMTYwYTgwZjg0MzRmMzRkMmIzNDljMjVlY2E5ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_17fe3d1595074ed782b53137b2ba2ec7",
+      "statement": "A failed feed's last good events are recovered from the previous payload by matching cal and re-hydrated with a recomputed startMs so merge can still sort them; with no previous copy the feed contributes nothing while its error is still recorded.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L143-L161",
+          "version": "repo-lines-v1:sha256:0efb82a7f3edbf9f68797c6e3e844b844a3ac9be2f28c58930f79f7760611331:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjYjk4NDkwNThjN2FjMTBlMzViYWU3N2ZmOThhZjgzODE5ZjljOWRiZDU1MDk0Y2ZiY2IxYmEzMjA1MmIyNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OTA1ZjY1YTRkMjhkMDkyYTE5OGQ0YmQ1ZmMxYWI5ODcxZmM0Mzk3OTI5OTZlZDM2MWFmZjk5MzQ2MjY5MjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwODdkZmQwNzAzOWQ5YzkwNjZhNTliZGJmNjliZGUxNGVjMTU0OWRmY2RjNzM1ZDRiNGZkNzAyYTg2NjI5ZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlNjJiYmI1NTRkY2Y2Y2FiOTM5MGM5MWM1MmFiNjk4ZmUzM2I0ODVmZTAyNjc5NWZlZDdjOTY3OWQ3NTYzNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fe98c00645844a5b2dc8bd1354504d6",
+      "statement": "The errors array is part of the API payload but no frame component reads it; feed failures surface only in the cron's log line reporting event and error counts.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L94-L105",
+          "version": "repo-lines-v1:sha256:9cfd4e5efb9805d662fe008b6352bd8f45b68130e006e0c5f283de823ef4e359:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiODQxODVkNDkyM2E1N2MxOTkxODFiZWY4ODgwMjQ0MDMwNmM5NWU5NmY4YmI3MzU1MTFjNWQwOWI2NzYwMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YjEyMTE4MTYwNmY1YzNmMGM4YmMwNDNhNmE5YTIxMjM0YmRlZGRhMmRiOWNkMmMxYmEwNjQ1MzM3ZTBkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMjJmMjdiZTY1NTAyYzdjODQzOGEzNjI0MTkwODM4YzFkZTZlMjJlNTM4ZmQzYzVlZTE2ZGJjYjI4M2I5MTMifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L123-L126",
+          "version": "repo-lines-v1:sha256:a127668f771a3e6163996563a0ae73361e566a9ebbfe42b66c3362812e97f191:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2I3MWMyM2UwMTVlNDVlYWE5NTMwYmM3YmQ5Yjg4OGI3NTE4Y2NhMjc3MTYxZjNjNjZjOTVkZTIwZTMyN2RkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmI4OWFkMDlkNDBjM2RlNDAxZjdiODdkY2Y2OTQ4NDc2NzQ5YTkyYzNiMjE2ZGEwMDY5NDAwMmZlY2Y0YTBkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTA1NDRiODc4N2ZjOTNhMGJhYTFiNWE4YzE3NmU2YTZhM2ZmZjgwMDg0MDMxYzQ4ZDY4MDk2OWRkYzAzNzliNCJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L153-L158",
+          "version": "repo-lines-v1:sha256:c0fb617376a4bdd423931d31fbe3cf12f1d79cb4497119b19d503b5a9147b1fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFiOWE2NmY1ZTQwOWJiZWRkMWNjZDVkN2M0MDdjMjI2NTk0M2NmMDA1ZjZkOGVlN2FmN2IxOWQyNWY2NzhhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlNTAwYmE5MWQxYTg1NWI5NzYzODFlNDU4ZWE2MzZlN2NkYWY3MjkxMjhmM2Y0ZmZhZjEyOTA4MzZjN2Y3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlhN2FhOTE1MGU0MGU4ZjkzODk2YmI4NDk1YWFjYWRhOWMxNjBhODBmODQzNGYzNGQyYjM0OWMyNWVjYTlmYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f13b3e348a3d4c418a04ff32d257073e",
+      "statement": "Settings' Reload awaits GET /api/calendar?refresh before reloading the page, which is the synchronous refresh path that bypasses the stored KV copy.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/components/Settings.svelte#L22-L27",
+          "version": "repo-lines-v1:sha256:b0fbc29d6083d79412ae309d7a2c1be3fec7115c19eb1c90563cfe434fda0551:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE4OGQzZDliMTdlOWY0MzZmMWYxMTU4NGYxNWRmNmZkZDk3M2YxZDQxMTJmZmIyOGMyNzE4YjkxYTAzMjM5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGEwNTBkZGJjMzg4OGQwNjBlMTRiMmYwMjk2ZDkwODY0YzY3ZWI0Y2JkMjNjYjVkOTFjNTg5ZjkwMzhmNWRkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU4YzJiNjBiZDc0YTQ5Nzc0MDkzMTczYjZjOTExOTMwYzkzZWJiMThlZTA3NzlhZjA1ODA2MzA4ODcyOTJkNyJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L65-L70",
+          "version": "repo-lines-v1:sha256:c65e776340196f823c46ca6fcf96e4f7f4b6c3ff21418a5dd0f303cf386548dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ0NzYxYTQwYzI5Y2MzMTIwNWRjNzBkY2UwMmJhNzQ1Y2M5ZDlmMWQwMjY2ZDg3ODE0MTgxNDA2ODY2M2YyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M4ZGNjYTU1YjcyMTZlMGE2ZTllYWZmYzJlYWQ2ZWNlMGExZWRmZDMxNjU2ZmIyNDhkMWVlMTljNDBmY2Q0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDk4NGY5NTUzNGMzNjM5MzZmYWJjNWFjN2NiNzFkNzg4ZGYzYmI0MTY5MTRkNmNkN2VmYTk0N2I0OWEyNmZiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM1M2Q1ZDVmNGQ2MmEyZTZiZmVhNTllNTcwZGEwNDcwNzlmM2E2ZTRlNWYxZDgzMWJiZTZiZGI1ZmE1NDA4ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fe468b2bb6c43fca6aa3744a4752b51",
+      "statement": "The parser test suite fixes the clock at 2026-10-12T12:00:00Z and expands a one-day-back to fourteen-days-ahead window over two fixtures: google.ics (America/Chicago, weekly rule with EXDATE, moved and cancelled instances, out-of-window 2019 event, multi-day all-day event, daily rule since 1995, shared invite) and icloud.ics (America/New_York, folded SUMMARY line, floating DTSTART, one-day all-day event, the same shared invite).",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/calendar.test.js#L6-L10",
+          "version": "repo-lines-v1:sha256:7e30039f78a96f28315a144b4d322f4a2680107ff0cc9c9cd663eec6e4412e6a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU1NTA0ZWUwOTY5YmNmN2Q2NWQ2YWFjYTFhYzE4Y2NlMDcwMGZkZTg4ZWZjNTNlZmRkZjE0OTMyOTQ2ZDBmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y1YTkzMTlhZDdmYjNjM2ExN2QxYWJhYjYzMDM3YmYyY2I4ZmVlZWEzMjYxNWZlODM3NTMxODEwMzY4ZTIwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY4ZjNlMDBhODRjNDY4Zjk5MzRiZjI0ZDEzMDIxNjgyN2Y2OWNhYjM5ZjcwYTIwYzI3MjE3ZGUyYjlhMGY4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI0MmIyMzI3ZDM1YjA0OTM1NWE0YzE3Y2Q5ZmViY2U1MGVlMjQ5NTlhNjZjZDNkNmNhN2FhODQxOTVhYjc5ZSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/fixtures/google.ics#L1-L75",
+          "version": "repo-lines-v1:sha256:e449d0536aea7a1bd7f8479d69e0222e10513ca379f9c47edcb4e19af0d9de43:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyY2VhNmJmM2E5ZDk0MTg3Nzg1YjZiNzk1N2IyNjlkMmM4N2QyNTY0MTlhMDI1NTM4ZWFmYTE1MzU5YjdlMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMzg5ZmFmNDRlMTQ4OTA1ODdhYzg4YjY3ZTdmZDBkNTNkNGNmYWQyYjBmMGI1OTM1NmVlYzAxYzJmNGJmOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/fixtures/icloud.ics#L1-L51",
+          "version": "repo-lines-v1:sha256:6b2ab27070b3e98d0c98350c346548f799d8ab2711878405c3c62b13486e4c8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTNlODQ2OGI1NjU5ZTE2NzUxYjczOGIxN2E1YTFhMGUxM2IyZTE5ZWY2ZTE0ODUwZWU1ODc5YjI2NjExYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MzNkOGY1NWZjNjM5ZDliNDAyYzZjMzk0OThjMWFkNDMzZjQ5MzUyODIzNTlkMjkwNjk3ZTA2NmQyODk1ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3284afd26b24361a5bfd23e401d2b73",
+      "statement": "The fast-forward tests take the same RRULE with an added COUNT=100000 as the reference full ical.js walk, because COUNT disables fastForward.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/calendar.test.js#L70-L87",
+          "version": "repo-lines-v1:sha256:66b60836d0eee756527a903a2ec3d75c51fecd6fb07893dd9e6600501ced55e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Mzk2NWU2MzY4NzkwNDRjMDZiNTA0MTlkMTk0MGZhNjY3Y2I5NGE1YjI2NDZhMjI1MDYzNWIxOWNlNDQ3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzOTdmNTNlNjMzNTQ3NTMxMzAyNjllMTEyOWM0YjlhMTI4ZmQzZjJjY2VmNGUzZWEyZmZmZjAyOWM5YThhNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-10-14T13:34:01.793Z",
+  "updatedAt": "2026-12-29T18:38:05.694Z",
   "command": "update",
-  "gitHead": "af02d992de4ae0277418efa8adc9bb72c27e7d22",
-  "model": "kimi-k2.7-code",
+  "gitHead": "67b47ccaaa968e06a217e9c4fa2bdf9038b2ce41",
+  "model": "deepseek-v4.1-flash:1214",
   "status": "complete",
   "language": "en"
 }

@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Quickstart](quickstart.md) - Entry point to this repository's wiki - what the photo-frame family dashboard is, how to run, test and deploy it, and which page to read for each kind of change.
+- [Quickstart](quickstart.md) - Entry point to this repository's wiki - what the kitchen-frame dashboard is, the two runtime targets and their commands, the rules that apply to every change, and which page to read for each kind of task.
 
 # Directories
 
@@ -15,5 +15,6 @@ okf_version: "0.2"
 - [integrations](integrations/)
 - [operations](operations/)
 - [overview](overview/)
+- [platform](platform/)
 - [testing](testing/)
 - [worker](worker/)

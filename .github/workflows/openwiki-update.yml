@@ -11,6 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
+  actions: write
   contents: write
   pull-requests: write
 
@@ -85,6 +86,12 @@ jobs:
             Review the diff and recorded status before merging. An `interrupted`
             status preserves unfinished-work semantics and must not be treated as
             a completed update. Failed status-only attempts are not published.
+
+      - name: Trigger CI on OpenWiki update PR
+        if: ${{ !cancelled() && (steps.create-pr.outputs.pull-request-operation == 'created' || steps.create-pr.outputs.pull-request-operation == 'updated') }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run ci.yml --ref openwiki/update
 
       - name: Annotate OpenWiki update pull request
         if: ${{ !cancelled() && steps.create-pr.outputs.pull-request-url != '' }}

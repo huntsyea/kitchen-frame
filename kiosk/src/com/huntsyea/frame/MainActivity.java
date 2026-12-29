@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebResourceError;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.SslErrorHandler;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -35,6 +36,9 @@ import android.webkit.WebViewClient;
  * so the first HTTPS load fails with a certificate error. Every failure, SSL included, schedules
  * a retry, and a watchdog reloads if the page has never finished loading.
  *
+ * If the page's renderer process dies (it can run out of the frame's ~1 GB), the WebView is left
+ * blank. The kiosk then replaces it with a fresh one and loads the dashboard again (Android 8+).
+ *
  * The page can set the screen brightness through window.FrameKiosk (see Bridge); the value is
  * kept here so it applies from the moment the app starts, before the page has loaded.
  */
@@ -45,6 +49,7 @@ public class MainActivity extends Activity {
   static final long WATCHDOG_MS = 30000;
   static final long ESCAPE_HOLD_MS = 2000;
   static final float ESCAPE_SLOP_PX = 60;
+  static final long RENDERER_RESTART_MS = 3000;
 
   private final Handler handler = new Handler(Looper.getMainLooper());
   private WebView web;
@@ -86,7 +91,21 @@ public class MainActivity extends Activity {
     super.onCreate(state);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-    web = new WebView(this);
+    web = createWebView();
+    applyBrightness(getSharedPreferences(PREFS, MODE_PRIVATE).getFloat("brightness", -1f));
+    setContentView(web);
+
+    handleIntent(getIntent());
+    if (url == null) url = getSharedPreferences(PREFS, MODE_PRIVATE).getString("url", null);
+    if (url != null) { web.loadUrl(url); handler.postDelayed(watchdog, WATCHDOG_MS); }
+    else web.loadData("<body style='background:#000;color:#999;font:24px sans-serif;padding:48px'>"
+        + "No dashboard URL set. Set one over ADB:<br><br><code>adb shell am start -n "
+        + "com.huntsyea.frame/.MainActivity -d &lt;url&gt;</code></body>", "text/html", "utf-8");
+  }
+
+  /** The dashboard's WebView, with its settings, error handling and the brightness bridge. */
+  private WebView createWebView() {
+    WebView web = new WebView(this);
     web.setBackgroundColor(Color.BLACK);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
@@ -128,18 +147,35 @@ public class MainActivity extends Activity {
         sslHandler.cancel();
         scheduleRetry();
       }
+
+      @Override
+      public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+        // Without this the app is killed (Android 8+), or the page just stays blank.
+        Log.w(TAG, "renderer gone (crashed: " + detail.didCrash() + "), replacing the WebView");
+        if (view == MainActivity.this.web) {
+          handler.removeCallbacks(restartRenderer);
+          handler.postDelayed(restartRenderer, RENDERER_RESTART_MS);
+        }
+        return true;
+      }
     });
     web.addJavascriptInterface(new Bridge(), "FrameKiosk");
-    applyBrightness(getSharedPreferences(PREFS, MODE_PRIVATE).getFloat("brightness", -1f));
-    setContentView(web);
-
-    handleIntent(getIntent());
-    if (url == null) url = getSharedPreferences(PREFS, MODE_PRIVATE).getString("url", null);
-    if (url != null) { web.loadUrl(url); handler.postDelayed(watchdog, WATCHDOG_MS); }
-    else web.loadData("<body style='background:#000;color:#999;font:24px sans-serif;padding:48px'>"
-        + "No dashboard URL set. Set one over ADB:<br><br><code>adb shell am start -n "
-        + "com.huntsyea.frame/.MainActivity -d &lt;url&gt;</code></body>", "text/html", "utf-8");
+    return web;
   }
+
+  // A dead renderer can't be reused: swap in a new WebView and load the dashboard again. The short
+  // delay lets memory settle, and keeps a renderer that dies straight away from spinning.
+  private final Runnable restartRenderer = new Runnable() {
+    @Override public void run() {
+      WebView dead = web;
+      web = createWebView();
+      setContentView(web);
+      dead.destroy();
+      loadedOnce = false;
+      handler.removeCallbacks(retry);
+      if (url != null) web.loadUrl(url);
+    }
+  };
 
   @Override
   protected void onNewIntent(Intent intent) {

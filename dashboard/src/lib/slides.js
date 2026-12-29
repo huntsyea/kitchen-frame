@@ -5,6 +5,10 @@ import { photos } from './state.svelte.js';
 import { withKey } from './api.js';
 
 export const src = (p) => withKey('/api/photos/' + p.id);
+// Decoded-size budget per photo (width × height). The Worker stores slideshow photos at screen size,
+// but older cached copies can still be full-size originals. The TV app sets a budget so one of
+// those is skipped rather than decoded into its limited memory; the frame keeps Infinity.
+export const limits = { maxPixels: Infinity };
 
 let queue = [];
 let known = null;
@@ -39,7 +43,11 @@ function pick() {
 export function prepare() {
   if (ready || preparing || !photos.items.length) return preparing;
   const items = pick();
-  preparing = Promise.all(items.map((p) => { const img = new Image(); img.src = src(p); return img.decode(); }))
+  preparing = Promise.all(items.map((p) => {
+    const img = new Image();
+    img.src = src(p);
+    return img.decode().then(() => { if (img.naturalWidth * img.naturalHeight > limits.maxPixels) throw new Error('too large'); });
+  }))
     .then(() => { ready = items; }, () => {}) // a failed photo is skipped; the next call picks another
     .finally(() => { preparing = null; });
   return preparing;

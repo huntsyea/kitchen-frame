@@ -13,6 +13,10 @@ A dashboard web app for a rooted Android photo frame. Read `docs/research.md` be
 - Keep `build.target: 'chrome106'` and `cssTarget: 'chrome61'` in `dashboard/vite.config.js`.
 - UI is Svelte 5 (no SvelteKit). Add a dependency only when it clearly earns its weight on this CPU.
 - Render only the active tab (`{#if}`), not hidden views.
+- The same views also ship to a Samsung TV (Chromium 76, see `tizen/README.md`). After changing
+  `dashboard/src/`, run `npm run build:tv` too; `scripts/legacy-css.js` lowers flex `gap` and
+  `:where()`, but other CSS or built-ins newer than Chromium 76 need a fallback in
+  `src/platform/tv/` (as `aspect-ratio` and `replaceAll` have).
 
 ## Performance rules
 

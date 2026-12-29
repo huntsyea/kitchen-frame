@@ -12,3 +12,8 @@ kiosk/build/
 .prod.vars
 .frame.vars
 .ollama.vars
+# Samsung TV app: build output, signing keys and the per-TV settings (Worker URL and key).
+dashboard/dist-tv/
+tizen/dist/
+tizen/.signing/
+tizen/.tv.vars

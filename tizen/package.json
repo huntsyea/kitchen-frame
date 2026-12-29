@@ -1,0 +1,12 @@
+{
+  "name": "kitchen-frame-tizen",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Samsung TV (Tizen) packaging for the kitchen frame dashboard",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:demo": "node build.mjs --demo",
+    "tizenbrew": "node tizenbrew.mjs"
+  }
+}

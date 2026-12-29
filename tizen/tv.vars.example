@@ -1,0 +1,12 @@
+# Copy to tizen/.tv.vars (gitignored). Values end up inside the .wgt, so keep that file private.
+# The Worker that serves the frame (same as the kiosk's URL, without ?key=).
+FRAME_URL=https://photo-frame-dashboard.<you>.workers.dev
+# The Worker's DASHBOARD_KEY. Anyone with it can read the calendar, lists and photos.
+FRAME_KEY=
+# Optional: Music tab and read-aloud. Use a Home Assistant token made for the TV, not the frame's.
+HA_URL=
+HA_TOKEN=
+# Optional: 1 shows the performance overlay (fps, DOM nodes, image megapixels, heap).
+FRAME_DIAG=
+# Optional: Samsung TV IP (or IP:port) for tizen/install.mjs (also accepted as TV=... env var).
+TV=

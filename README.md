@@ -130,6 +130,13 @@ To set up a different frame, start from the upstream device guides in
 app; some vendor apps accept root commands from the vendor's server), set its time zone (event
 times render in it), and measure it with `?diag`.
 
+## Samsung TV
+
+The same dashboard also runs as a Samsung TV app (Tizen 6+, driven with the remote): `tizen/` holds
+its packaging and signing, `dashboard/src/platform/tv/` the remote-control, background and scaling
+layer. Build with `node tizen/build.mjs`; details, gaps and install steps are in
+[tizen/README.md](tizen/README.md).
+
 ## Contributing
 
 Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Report security

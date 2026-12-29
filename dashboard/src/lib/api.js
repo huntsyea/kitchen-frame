@@ -2,8 +2,14 @@
 const q = new URLSearchParams(location.search);
 if (q.get('key')) localStorage.setItem('frame-key', q.get('key'));
 
+// The Worker's address. Empty (same origin) on the frame and in the browser; the TV app is a
+// packaged file, so its entry sets window.FRAME_API to the Worker's https URL before this loads,
+// or to null when it has no Worker yet (then nothing is requested).
+const BASE = typeof window !== 'undefined' && window.FRAME_API !== undefined ? window.FRAME_API : '';
+
 export async function api(path, init = {}) {
-  const res = await fetch(path, {
+  if (BASE === null) throw new Error('Not connected');
+  const res = await fetch(BASE + path, {
     ...init,
     headers: {
       Authorization: 'Bearer ' + (localStorage.getItem('frame-key') || ''),
@@ -17,7 +23,13 @@ export async function api(path, init = {}) {
 
 // <img> can't send headers, so image routes take the key in the URL.
 export function withKey(path) {
-  return path + (path.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(localStorage.getItem('frame-key') || '');
+  return (BASE || '') + path + (path.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(localStorage.getItem('frame-key') || '');
+}
+
+// WebSocket URL for an API path (key in the URL, like images).
+export function socketUrl(path) {
+  if (BASE === null) throw new Error('Not connected');
+  return (BASE || location.origin).replace(/^http/, 'ws') + withKey(path).slice(BASE.length);
 }
 
 // Last good copy of each feed, so the frame boots with something on screen when offline.

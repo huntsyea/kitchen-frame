@@ -17,7 +17,8 @@
   let night = $derived(ui.theme === 'dark');
   // Paused while an agent message covers the screen.
   let covered = $derived(messages.items.length > 0 && !ui.demo);
-  let showPhotos = $derived(photos.items.length > 0 && photosVisible() && !covered);
+  // Also stopped (and its images released) while the TV app is in the background.
+  let showPhotos = $derived(photos.items.length > 0 && photosVisible() && !covered && !ui.hidden);
 
   // Up to two slides exist at once: the one showing and the one fading in over it.
   let layers = $state([]);

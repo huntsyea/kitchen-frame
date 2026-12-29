@@ -1,6 +1,6 @@
 // Shared app state and the pollers that fill it. Each feed polls only while something on screen
 // needs it (see start()), one request at a time, and unchanged results don't touch the screen.
-import { api, cached, remember, changed, forget, withKey } from './api.js';
+import { api, cached, remember, changed, forget, socketUrl } from './api.js';
 import { dayKey, recipeTitle } from './format.js';
 import { demoCalendar, demoList, demoMeta } from './demo.js';
 import { ha, announce } from './ha.svelte.js';
@@ -23,6 +23,7 @@ const pref = (k, d) => { try { return localStorage.getItem('frame-' + k) || d; }
 // Settings live in localStorage so they survive reboots. ?theme= still works for ADB setup.
 export const ui = $state({
   tab: 'home', idle: false, theme: 'light', settingsOpen: false,
+  hidden: false, // set by pause()/resume(): a platform shell (the TV app) is in the background
   themePref: pref('theme', 'auto'),          // auto | light | dark
   idleMinutes: Number(pref('idle', '5')),    // 0 = never
   nightPhotos: pref('night-photos', 'on') === 'on', // slideshow after sunset (dimmed)
@@ -136,8 +137,11 @@ export const photosVisible = () => ui.theme !== 'dark' || ui.nightPhotos;
 const PING_MS = 30 * 1000;
 let socketUp = false;
 let retryMs = 1000;
+let socket = null;
 function connectMessages() {
-  const ws = new WebSocket(location.origin.replace(/^http/, 'ws') + withKey('/api/messages/live'));
+  let ws;
+  // No http origin (the TV app before a Worker is configured): no socket; the poll below covers it.
+  try { ws = socket = new WebSocket(socketUrl('/api/messages/live')); } catch { return; }
   let alive = true, beat;
   ws.onopen = () => {
     socketUp = true;
@@ -152,6 +156,7 @@ function connectMessages() {
     if (socketUp) loadMessages(); // catch anything sent while it was closing
     socketUp = false;
     clearInterval(beat);
+    if (socket !== ws) return; // closed by pause(); resume() opens a new one
     setTimeout(connectMessages, retryMs);
     retryMs = Math.min(retryMs * 2, 60 * 1000);
   };
@@ -258,7 +263,7 @@ export async function addItem(name, content) {
 // The next run is scheduled after the previous one finishes, so slow requests never stack up.
 function every(ms, fn, when = () => true) {
   const run = async () => {
-    try { if (when()) await fn(); } catch {}
+    try { if (!ui.hidden && when()) await fn(); } catch {}
     setTimeout(run, typeof ms === 'function' ? ms() : ms);
   };
   run();
@@ -306,6 +311,31 @@ export function start() {
 
   // Idle: no touch for the chosen time -> ambient screen. Any touch wakes it back to Home.
   addEventListener('pointerdown', rearmIdle, { passive: true });
+  addEventListener('keydown', rearmIdle, { passive: true }); // remote control or keyboard
+  rearmIdle();
+}
+
+// For a platform shell that can go to the background (the TV app; the frame's kiosk never does):
+// while hidden nothing polls, the message socket is closed, the slideshow stops and the clock
+// screen doesn't arm. resume() catches up at once and leaves the screen as it was.
+export function pause() {
+  if (ui.hidden) return;
+  ui.hidden = true;
+  clearTimeout(idleTimer);
+  const ws = socket;
+  socket = null;
+  if (ws) ws.close();
+}
+export function resume() {
+  if (!ui.hidden) return;
+  ui.hidden = false;
+  clock.now = new Date();
+  applyTheme();
+  connectMessages();
+  loadMessages();
+  loadCalendar();
+  if (!ui.idle) loadList(ui.tab === 'groceries' ? 'groceries' : 'todo');
+  if (ui.idle && photosVisible()) loadPhotos();
   rearmIdle();
 }
 

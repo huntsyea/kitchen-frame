@@ -1,0 +1,46 @@
+/* TV only. Remote-control focus, and fallbacks for the TV's Chromium 76 engine for the few things
+   the shared views use that it lacks. Flex `gap` is handled at build time (scripts/legacy-css.js). */
+:root { --focus: #007aff; }
+[data-theme="dark"] { --focus: #64d2ff; }
+
+/* Focus: a solid ring that follows rounded corners and isn't clipped by scrolling lists (inset),
+   readable across a room. No glow or blur: cheap to paint. */
+html.tv :focus { outline: none; }
+html.tv button:focus, html.tv input:focus, html.tv [data-tv-scroll]:focus { box-shadow: inset 0 0 0 4px var(--focus); }
+/* Controls that fill their own box (photo cards) get the ring drawn over the photo instead. */
+html.tv button.card:focus { box-shadow: none; }
+html.tv button.card:focus::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 2;
+  border: 5px solid var(--focus); border-radius: inherit; pointer-events: none;
+}
+/* A focused tab or chip that's also the selected one keeps its fill; the ring sits inside it. */
+html.tv .seg button:focus { box-shadow: inset 0 0 0 3px var(--focus); }
+/* Task rows and ingredients are wide; give the ring some room around the text. */
+html.tv .row:focus, html.tv .ing:focus { border-radius: 12px; }
+/* Text-only buttons (Done, Show week, Open list, Recipes ‹) get padding on both sides for the ring,
+   pulled back by a negative margin so the text stays where it was. */
+html.tv .done { padding: 8px 14px; margin-right: -14px; border-radius: 10px; }
+html.tv .more { padding: 6px 12px; margin: 4px -12px 0; border-radius: 10px; }
+html.tv .back { border-radius: 10px; }
+/* The top bar's play and settings buttons overlap a little on the frame; on TV each gets its own
+   space so the focus ring doesn't cover the other icon. */
+html.tv .gear { margin: 0; }
+html.tv .gear.play { margin-left: 6px; }
+/* Selected clock colour: a ring that follows the circle (outlines are square in this engine). */
+html.tv .swatch.on { outline: none; box-shadow: 0 0 0 3px var(--sheet), 0 0 0 5px var(--label); }
+html.tv .swatch:focus { box-shadow: 0 0 0 3px var(--sheet), 0 0 0 7px var(--focus); }
+
+/* 100vw/100vh would be zoomed twice by this engine; main.js provides the real size. */
+html.tv .stage { width: var(--tv-w, 100vw); height: var(--tv-h, 100vh); }
+html.tv .wrap > .top { grid-template-columns: calc(var(--tv-h, 100vh) - 224px) 1fr; }
+html.tv .wrap > .top > .art { height: calc(var(--tv-h, 100vh) - 224px); }
+
+/* aspect-ratio arrived in Chromium 88: recipe cards hold their square shape with padding. */
+html.tv button.card::before { content: ''; display: block; padding-top: 100%; }
+
+/* overflow-wrap: anywhere arrived in Chromium 80. */
+html.tv body { word-wrap: break-word; }
+
+/* An absolutely positioned <button> doesn't stretch between its offsets in this engine (it shrinks
+   to its content, which is all absolutely positioned: width 0). The clock screen is one. */
+html.tv .standby { width: 100%; height: 100%; }

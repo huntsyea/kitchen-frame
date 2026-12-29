@@ -3,7 +3,8 @@
 const STORE = 'frame-diag';
 const LONG_FRAME_MS = 50;
 
-export function startDiag() {
+// extra: optional function returning more lines (the TV app adds its platform checks).
+export function startDiag(extra = () => []) {
   const flag = new URLSearchParams(location.search).get('diag');
   if (flag !== null) localStorage.setItem(STORE, flag === '0' ? 'off' : 'on');
   if (localStorage.getItem(STORE) !== 'on') return;
@@ -24,7 +25,8 @@ export function startDiag() {
   box.className = 'diag';
   box.style.whiteSpace = 'pre';
 
-  const engine = /Chrome\/(\d+)/.exec(navigator.userAgent);
+  // Samsung TVs report the version without "Chrome/" ("… 76.0.3809.146/6.0 TV Safari …").
+  const engine = /Chrome\/(\d+)/.exec(navigator.userAgent) || /\) (\d+)\.\d+\.\d+\.\d+\//.exec(navigator.userAgent);
   const report = () => {
     const decoded = Array.from(document.images).filter((img) => img.complete && img.naturalWidth > 0);
     const pixels = decoded.reduce((sum, img) => sum + img.naturalWidth * img.naturalHeight, 0);
@@ -33,6 +35,7 @@ export function startDiag() {
       `Chrome ${engine ? engine[1] : '?'}  ${innerWidth}x${innerHeight} css  dpr ${devicePixelRatio}`,
       `${stamps.length} fps  ${longFrames} long frames (>${LONG_FRAME_MS} ms)`,
       `${document.getElementsByTagName('*').length} nodes  ${decoded.length} images ${(pixels / 1e6).toFixed(1)} MP  heap ${heap}`,
+      ...extra(),
     ].join('\n');
   };
   report();

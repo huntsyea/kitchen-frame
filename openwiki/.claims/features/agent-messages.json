@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0cc44e3715c5c3bc6d952a6af3208f991b392370482f375f04a1d1727d22c598",
+  "pageVersion": "sha256:abf13f7b0aa50c79410a189ba826aaf59022e49c0c34b741989cbb1760aa2b92",
   "claims": [
     {
       "id": "claim_7b3aa1b9227f4e02a4acd48f7780719c",
@@ -76,15 +76,15 @@
     },
     {
       "id": "claim_b7ca779da4934b42b172fda468722a87",
-      "statement": "The frame keeps a WebSocket open, pings every 30 seconds and closes it as dead if nothing arrived since the previous ping, reconnects with backoff from 1 s up to 60 s, does one HTTP refresh after a drop, and polls once a minute only while the socket is down.",
+      "statement": "The frame keeps a WebSocket open, resets backoff on open, pings every 30 seconds and closes the socket as dead if no frame arrived since the previous ping, reconnects with backoff from 1 s up to 60 s, does one HTTP refresh after a drop, and polls once a minute only while the socket is down.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L132-L163",
-          "version": "repo-lines-v1:sha256:488c727a399e76540dd91bb33cdf77bfcdc0198a4fa01e1795b6796bd1f49f56:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzEyYmQwZTM0MWQ2NmU5MzJlNjNlMWRlYzA0NGZlMzNhM2JkMDNhMzc4ZDhiYzJkYWE1YTZhYTczNzQ5NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5NDI2NzRhYWM4Y2ZiODNiZDU5MDRmZTQyOGZlYjIyNjEwODEzY2Y2OGY1NjQzNTJiNDM3OTg4ZGMyMTlhY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZGUyODdkYmMwNWM5MTIwOTAzMzY4OTRjMjA3MWFkYTdmNWE4Mzg5MmEzODhkMWQ5ZTc5OGI3OGNkODcxYWQifQ"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L137-L163",
+          "version": "repo-lines-v1:sha256:0da563906bd12d16546c54dd8d650849d353bcae49edd98c8972c9dcab385b9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NDUzNjg5NmU0YTZhZDBhOTVjZDFmMWMzMGZiYWNiOTY3MTI4ZWFmZWRiYmQ2MWIwNzZmMTJiNGMxMzU0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1MDZiYTExZjdkM2EwM2U0NWYxNWJmODQyMWYxMGY0MjIwOTFlYjhlZmE3NTJlNjVlNjdjZmI2MmYwZDk4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzODI1NTRjMzM4MWQ1MmVmOWY4ODEzZTBmYmE3OGViYzljN2JkMzZjNTA1NjJlMzc5OTQ3NTFjMmVhNjQxOTQifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L304-L305",
-          "version": "repo-lines-v1:sha256:81a22b3a98cad6d08db08d81584326bb0af4ff46fe0898cfa42a29d9089077f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIwNWUwMmY0MGNlNzYyN2E4YmM3NzRiMDhjMTM5ODhiZDIzNzkxZjc0M2VkY2M0MmM5NjA5OWZkZWVjYjEwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxMDdkMDFiZjY3ZjQzMmQ0YmU5OTllZTZmYzg1ZWQyYjhhOWFjOTVhZDZkMDZhMGI5YmI3ODMyOTU0NDk5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjI1MzkzNTJmMTY2ODk3MDFlYzI0MDQzNjliMWE2YzFlNTJkZDRiYjIwNWE0NjEzZDMyOTA3MTZkZmFhMjg0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRiNGUzY2ZhYWJlZmVhZWE3ZDA1NzQzOWRiODE4N2QzYjI1OWY3MDllODc3MWI5NTlmY2FmN2YyZjM4NzM2ZCJ9"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L308-L310",
+          "version": "repo-lines-v1:sha256:0acc1a3ccea917872e8cce3ba132501593f1b7bb1c25fa9f8ec39e31b603e8a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiN2UwNGY4M2Y2ZDJiNmZjZTIyNjA5ZGI1ZWNjMTc0ZTU3MzhhNDE5M2ZmZmFmNmZmN2M0MzRhNjM2MDc4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxMDdkMDFiZjY3ZjQzMmQ0YmU5OTllZTZmYzg1ZWQyYjhhOWFjOTVhZDZkMDZhMGI5YmI3ODMyOTU0NDk5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE5MWQyMGIwYThiZTVhYTlmZWFiMjBmOWE4YTBhOGIzMTgwMmVhMDVlMThiYzJkOGRhYjFlZjk1MTQ2ZDcxZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRiNGUzY2ZhYWJlZmVhZWE3ZDA1NzQzOWRiODE4N2QzYjI1OWY3MDllODc3MWI5NTlmY2FmN2YyZjM4NzM2ZCJ9"
         }
       ]
     },
@@ -97,26 +97,30 @@
           "version": "repo-lines-v1:sha256:6e7a3915c139a2fefb13cae2c25ed74b8528670f53cfc11612fa6c2ea9069202:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZWM4NzM1NTkwNzA0YmY0ZmZkZGRjM2MyNWYxZDA1ZjY4ZjdmMTk4MWFiN2ZhOGM4ZjAxNDM2Y2ExODVlNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjUxNjU4YzRmZjAzNWZlY2RlYjRjMjY5ZWZiMmQzM2E2N2FjOTkyOGEyYTZjMmQyZDlhMTQ2MzBhMGVjMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhY2NkNTkyOTdlZmQyMjJiYjZiMDQ3OTFlNmI0MDgyY2ZiOWYxZDBmZmJmZDMxYjllNDc5MzVkYjhiOTMwMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYzEyMWM4Yzk0ZDE5M2ViMTExZDgzNmUwNWJhMTgyMWNhNDJmMDg0YWU3OTJkN2RhMDliM2YzNzI1Yjc2YjIifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L166-L171",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L171-L176",
           "version": "repo-lines-v1:sha256:1da8a54f442bbd64165500959cbc957dba40e2a20a0a429325b0111fcac934c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmYxNWFkMDA4Y2U1YTExN2FiMmM3MWEwN2VmODQ3MWFlYTM1ODc0MDI1YmIxNjY1MjIyYjQzZTk1NmFiOTVjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwZjJkM2EzYWFkYTI3NTg2NDU3OGQwYTQzOTE1NjM4ZDU0M2ZlY2EyYzk0ODU4ZGI5NDEyMTFlODZjZWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODRjZDIyNDhmYjFhZTY0ZmQ5MDVlOTMzNzY4NDlhNTAwOTVkZWQyMTVjNzdhYjVkMzQyYWMzYzk4NGU2YzdhOCJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L202-L207",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L207-L212",
           "version": "repo-lines-v1:sha256:2dfde1fcd6baf6708b58310f214ee34e027ca0b9bf70067124b8f52bab207188:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4M2VkZWVlM2Q2YzhhMzE1MDJhYzdmZTQxZmQyOWFjZDZlODAyZWIxZjE5NTc5NWUyZmZhODU2NDgyODMwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmMzMTk2MTJmNjU1ZGYwODJiN2VkOGU2YTA4ZDM3OWYwZjJiOGM4NjI2ZjZkODJkNjEyOTY3YzJjNDhjOWI5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQwODZhZmM2Zjg5ODk5OTQ3ZTk5YjQyY2FhYmIyZWVlOTI5ZTE2MGVmNzdmMWYwOWQ5MmU2ODRkMTU5MWU2MiJ9"
         }
       ]
     },
     {
       "id": "claim_59a6182570ba40ddb32445c2972f6b5f",
-      "statement": "Messages are not shown in demo mode, and the idle slideshow pauses while a message covers the screen.",
+      "statement": "Messages are not shown in demo mode, and the idle slideshow treats itself as covered (clearing its slide layers) while a message is on screen.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/App.svelte#L74-L74",
-          "version": "repo-lines-v1:sha256:e7c4e838972ed4e7a4a50377a293767d815bc0f2327b906b77718b31f57e2b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjNGU4Mzg5NzJlZDRlN2E0YTUwMzc3YTI5Mzc2N2Q4MTViYzBmMjMyN2I5MDZiNzc3MThiMzFmNTdlMmI2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjNGU4Mzg5NzJlZDRlN2E0YTUwMzc3YTI5Mzc2N2Q4MTViYzBmMjMyN2I5MDZiNzc3MThiMzFmNTdlMmI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2JmMzcwYmRiYzNiZDFiY2VhM2FmYjJjYTE5NjMzNTA2Mzg4Y2JkN2IwZWZmN2JkMmE2ODA3NzQzMDM5YjIzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkxYTZhZjNkZWNiNWU4Mjg4NmE0YjVjNzAyYzdkMjU3NjIwYzk3OTBmZWZmNWRmZTM4NTZhM2ZjMjRmN2ZmYyJ9"
+          "resource": "repo://dashboard/src/App.svelte#L73-L74",
+          "version": "repo-lines-v1:sha256:1a2ddfaa17f8f1eeae482d69c35a7abd4b79ad279b800290d2910f6c53d4ee98:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjOWZlZDJkMjQwZDk3ZTAyZTQ2NDU5MzNhOTQ1NzY4NTkzMThiMGE3Njc4ODA2YjI0MjVlNWM1YmY1MzFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdjNGU4Mzg5NzJlZDRlN2E0YTUwMzc3YTI5Mzc2N2Q4MTViYzBmMjMyN2I5MDZiNzc3MThiMzFmNTdlMmI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTdlOTM2YWE5OTI2Y2FmYzExMmJlYzNjMjQ2Y2M2OTQyOWE5Njk3MDYwZDg4NzA5ODM3NWFiNzIzNjI1ODEyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkxYTZhZjNkZWNiNWU4Mjg4NmE0YjVjNzAyYzdkMjU3NjIwYzk3OTBmZWZmNWRmZTM4NTZhM2ZjMjRmN2ZmYyJ9"
         },
         {
-          "resource": "repo://dashboard/src/views/Ambient.svelte#L19-L20",
-          "version": "repo-lines-v1:sha256:6c4193a3de620d8ef59750eec63bb26a1e4b0f42c9a39f57cc3c865d102e8b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEzZGQ5YmZkZTE0ZTgwMDU3NGFhZGI5ZjdhYzM5NjY4ZmZiMjU0ZWJlMzVlYWZlMjI0NGMxZTYzMGM3YjhhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWUwZGM0NDI4MDU3MjcyMDdjZjY2ZmM5Y2UwMDdiYTcwYTcwMGY4MTJiY2IwZTVhZmZmOGVjY2Y5NDM2NWYzMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZjZmNkNzRjZmUwZGViMzQzN2YzZjcwZTc0MzY3ZGI3ZmJiMGRmN2ViMjExNDliNWFlODFlMjU2MzMxNTIzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThhODg3YjRhNWY5MjA5NWFmNDQ0Y2Q1ODAxM2E3YmQ5YTIyZGY3MzQyYTNmMDNlNjIyMDZhOTQ2MGUxNzU1NCJ9"
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L18-L21",
+          "version": "repo-lines-v1:sha256:fd775655adea5f524685660f624c84ea7f6d9f00c7ebf173b72ebcf05f2397c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3NjdjZTY1ODU0ZWU2ZDRiY2QyM2UyNWE0NDM2MGE2NmIzYWE0ODUyOTY1NmM2MDJlYzYyNDVlNWEwNDFmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5YzVlMTdiMjZhNmZhZDk0Mzg0YmIxZGNjZmQ4YmRjNWVjNjc5NDE3Nzg0MzIwM2M1MzdiNzcxOGNlNTM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTEyMDdjNzBlNmIzNDdlYWFiN2Y4MjdmZjlhMWUyNTc4M2Q3NzA4NzAyNjVhMmZmZGU4MmQ2MzIwZWZmYmU3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThhODg3YjRhNWY5MjA5NWFmNDQ0Y2Q1ODAxM2E3YmQ5YTIyZGY3MzQyYTNmMDNlNjIyMDZhOTQ2MGUxNzU1NCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L38-L43",
+          "version": "repo-lines-v1:sha256:e5786fa7ec3e18366e2826f7b0fd125604810e075497f74f8db53186a72e2dbd:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAyMTJiMjA4ZmVmZTAxOGJhOTVmMTEzYTU2NzE4ZGExYzE1MjliZWFiYTQyNjg3MDk4ZGViMmE4YmM0N2U3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE2NzAwZThiZDlhYzkyZDc4ZGJjY2JhYzI1NmRlZGJiYzViZDg4NWUzZTBhMjJhNmNiMTM3MmY5MmJmMjdiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VmMDYwZDI2ZTRiM2ZhZTkyOGI5MjMzYzUwZmRiODRkYmFmZTMzMzQwMDcxNjA2MDlkZDg2YmRhNDU1NWU4YiJ9"
         }
       ]
     },
@@ -125,7 +129,7 @@
       "statement": "New messages are read aloud once through Home Assistant, except in demo mode, when read-aloud is off, when Home Assistant is disconnected, during quiet hours 22:00-07:00, for speak:false, or when older than 10 minutes; spoken text is capped at 400 characters and announced ids persist in localStorage.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L176-L203",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L181-L208",
           "version": "repo-lines-v1:sha256:d94f0436e553a0de767dc3954bd26664df94c1dc73cde33fdeb14634be10ad93:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYzRlYThlNmU5M2M1NDFmMWRjYjBjZGVhOTI4OTgyZjRmMGJkZTFhZjZmZDc4YmRlY2Y1YWNlNWVhMTRmMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZDkwNzI1MzRhYzdhYjFjMjgxYjQzYjhmMzNhNmY3MTIzNDRiOGJhMTYxZjY1MTA2Y2ZjZjM2ZWEyOTQ5MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMjRkNzZjZjM1ZjBmZGE2OTg5YTM3ZTE2NmExZmRhNmRmOTJlODM5Yzg3ZjIzODU3ZjhjZmVhNDE1YTM3OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNGIzYjM3Nzc3NjM1MWM2YmY2YjJhOTRmNDBkMTA5Y2Y4Nzg2NGJiY2M2MzhjYThhZWQxNjM0ZDY0OTI2OTgifQ"
         },
         {
@@ -165,14 +169,82 @@
           "version": "repo-lines-v1:sha256:841168c81acd6ad6ab99d8d20428640a3eba52086589640ce4e0440afc90e3fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M3MGQyMGYyZGY4OTY0MDNlZjdjYmVjMTU4NjQyNTMwYTIwZTMyMmM4NjQ3OGU2ODRjN2U0YzFmODYzYzk2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVkOTA1NGE1OGU5NTI1Nzc0YjhiMzcwMjBiOWMzMzhlZDg5NzU4YjYzMGRmODlmYzdjMGY5NDE5OGQ3MjQxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzg0MzIxMGIwM2MxMmU2YmU0NTYxOTkwZmMzZWE2NDY4MGFjZDU5MDg1MWM5NGQ0ZjgyNTJhZDgyMTNkZmJkNyJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L193-L198",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L198-L203",
           "version": "repo-lines-v1:sha256:f0aa935c7b22f194fe04b3e45d8ca0798e9e35a5e7068c4f193734f8b94cdc80:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDlmMTA1NDIwNjEwODViYzI0YzFlZGNlNDFkZWI4ZGVjOTNjOGI1ZDk2MzcxMTY0OTFjZDg5ZDViZmQ4MjViNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmJjZGY1YjBhMzM2NjUzMTFmMDNmODcyMDRlMDg3MjM2YzhjNjI5ODE0YTkyM2MwNzBkNzg0NjA1MGVlYWFjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmMzMTk2MTJmNjU1ZGYwODJiN2VkOGU2YTA4ZDM3OWYwZjJiOGM4NjI2ZjZkODJkNjEyOTY3YzJjNDhjOWI5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_774ec19953cc4dd691c20b45f7d041b3",
+      "statement": "The message socket client is skipped entirely when no API base is configured, and pause()/resume() (used by the TV app entering the background) closes the socket without scheduling a reconnect, then reconnects and refreshes once on resume.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/api.js#L29-L33",
+          "version": "repo-lines-v1:sha256:afeebf6388bbd85cf732cdd802d21e2d559a3839fa0b135344fc18918772b662:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFjMDg0Nzc2ODczYThhYzhiMTZmNTRiOTUwZjQyMDhjMTYxYzQ1NmU4OTVkYzY1ODIyOTlhYjZiZTAwZjYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGE4NzMxNTQxOGYyYWQwODdlOWM1YjcwNmI3MDY2NTc3NjZiOTczZTc3MzcxMThmYTkxNjkwOTUwYjdmMzQ3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI2NDRhZGNkNmU2NDMxYjgxNGFkZmMwZTZlMjMwOTYwMTI1M2EzOGY1MWE1MjNiNDA5NGY4ZjVjN2U0Zjg3OSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L141-L144",
+          "version": "repo-lines-v1:sha256:14205cb3781ad1cef7a5b35e772b9d2b3c3bac46519aeb03f280ba3cf1d0833a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGZiODFkMWMwNjM5ZDI1NjZmOTc2OTZkN2M4ZGQ2MTQxYmViYmU0NWY4M2JlZjUyNzBjYjExMTc5OGE3MDExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdkYmZhYTZiNmZkYWY5NGIyN2M1NmY5NGJkMGVmYzk0NmFjMjY0ZGM0ODE3OGFhMGFlYWJmODJhZDE4N2FlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFmM2IyMzY5ZWExOWQ2ZjJlYTE3ZDE3MTNlNzY0Mjk1MzVlODE5YzI5NmM5MTM1M2Y3OTU5ZWY2N2RkZDRjZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI3OGQzMWQwYTg2ZGE0OTZkOTAwMDMzNjU2ZTQ5ZjRiOGE2NDkzNDBjODg2ZjI0YWQ3MTNmZjUzZWVlNWRiNiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L155-L162",
+          "version": "repo-lines-v1:sha256:b20cd1fbc90b8a2973361f96090d8cc04caf7f454c4503febc7b73421ec1a69a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0MmVkN2Q1OGRmNThhYjE5Zjc3MDk2NjNiNTg2NTRkOTA2MmVlNmExNDcxYWExZjk3OWI4ZjExNDNiZTk1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJhMmNiMjVhMTIyYjQ0MjIxYTYyMzRlYzY2MGE3YjVmYjdmOWJkZTdiM2I5ZTJiM2M1NTlhMGQ5NmZhYzczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA1ZmI4ODI0YTM0ZjAyMjZkZTQ1ODEyNTE3ODNmY2RlYmE3NDJiNTgzMjEwNTJiMzQyZTBiOTYzODMyOTdjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUyOTJjN2U4MTVlMjc3ZGI4OGU2M2VjZDUzMjY0ZGRhODgyMDVhNjJhMDRhZjM4YTI2YzhkYTNhM2VlODE0NyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L318-L340",
+          "version": "repo-lines-v1:sha256:75a18db63655d96e1335ad542b847b0d6fb9992a84e5293dead6e1c5d1e8c16b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2Y4NzI0NTM0NzNlZWM5NTE5MzVkYjgzOGY2ZDg3OTdkMTZlN2E2NDVlMmY4YmJlZWRiZjkwMTk5ZjljZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d7e6f65512c4f2d90696f44df3f3a8c",
+      "statement": "The TV build defaults read-aloud to off (storing frame-announce = off on first run only) because the kitchen frame already speaks each message, and it can be enabled in Settings when the TV build carries its own Home Assistant URL and token.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L16-L24",
+          "version": "repo-lines-v1:sha256:9deb05f72183c42545f8c70be4cb03f7336f2f4044af8ddeb7feeeae9cbcf8a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhYWExNmMxOTQwNjk4ZmEyMjQzMGEzNjRiZTBmZjMwNTVjZjVmYTc0ZjI4NjQwMmZhMzlmZWE4ZjY4MWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliM2U2Y2YxOWZkNGIyNDMxZTM1MWQxYjM4NjMzMGFjYmIxNTc1ODgxYzc0OWI0ZDg4NTg2MWVmY2RlNzQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I2NmQ2OTBmNWQzOTcwZjg3NWIyZmY2MWZjNzhkMjk2MjlhZjZhZTFlYjlkZDJiMDVkOWMwMjljYjQ2OTljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQyNjkxMWIzOWE5MzUyNmExMWM4ZThiNWZmZjBlODliMWQ2MDc0NGFiYjRjODk5ZjYyMjJiYmY0YWQyNjM1MiJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L23-L23",
+          "version": "repo-lines-v1:sha256:730d9ae788aed34b7c811b6f9243211ce0b12099805b2e0e69e776b7863c7d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwZDlhZTc4OGFlZDM0YjdjODExYjZmOTI0MzIxMWNlMGIxMjA5OTgwNWIyZTBlNjllNzc2Yjc4NjNjN2QyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwZDlhZTc4OGFlZDM0YjdjODExYjZmOTI0MzIxMWNlMGIxMjA5OTgwNWIyZTBlNjllNzc2Yjc4NjNjN2QyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjVlODgyZDY5MWI0OTAyNTg2NWIxMzk5OTUxOGMzNjM5MjFiMzgxZGQ0MTRhNWEzZmU0NTVmNGZlNTg4YzY5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMyYTJlZmY2MWNiOTA1YzdjNDYxYzlmMGQzZjUxYjMyNjliMmQ5NzhlYjUzM2ZkNThmMjg2YmYyNzdjYjlhZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4aeb9c802e424cefa5c347333052f21c",
+      "statement": "On the TV remote the message cover is the top focus layer: Back/Esc moves focus to its close button rather than dismissing it, Play does not start the slideshow while a message covers the screen, and an overflowing message body becomes an Up/Down scroll stop.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L110-L122",
+          "version": "repo-lines-v1:sha256:9898c37157b45a49289afb671d87969be0b0f27f94b273fb955a820cb6b66c02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTg0NTkyMmE2ZmJlNDMzMWIwOTkzYjY5Yjc5YTIxYzg2NWY2Yjg1OWFjNzA1MzVjYWRiNjMwNDJkYWRlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlODY2MzYxOWM4MTI5YjMxNGIxN2UzOTA3YWRmMTQyMmI4MTViNWE4ZjUwN2FiYmVkN2U5ZjM2OTRjOTE2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMjhjODkwZTk0ZTRjNmE0MGU0OTRlNDE0ZjcxYWRjMWYwOWJlMTZhNzc3MTYwNTU1NWZiYjAzOGY1ZTgzOGMifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L145-L150",
+          "version": "repo-lines-v1:sha256:87a8a1f5e5184810d91d994d1f998c6e0d07ecc02b1b6a7d6c27555abb75d950:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ3NzQyNGZhODljOGIwZTc3OTYwZDgyYmVlOGU1MDUxZDEyZmI5OWYwMzczMjhjYjUwZDI3NTdkNmY0YTYzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMyMGQyNWM5Y2M5OWU0MzhmYzk1MjdhNDgyNjA4ZWU2NTJmYmNkNWQ4ODQzY2ZlNmU4YmZhOWMxZjg3ZWEwYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVhODU5YzZjMjgzMDk4OWJmZmM3YmZjNjQ0OTcwYThhZDUzZGIzN2IzOTJkODE3YTU4YWFlNTJhNTgzNWY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzFmM2NmNmNhYTEwYTFiZTFhOGMzODU4YWQxOGYxNmZjYzRlOGY1OGE1MWI5ZDQyYzg0MzA2ZDZhZWQyNTk2NiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L16-L25",
+          "version": "repo-lines-v1:sha256:fbf433f59dc956965504c5769a60ed09248839e7e8070bee885cd1915c8cbda0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMGI0OGQ3ZmIyYjcyOTg1ZmNiOTJjNTUxNjU2M2JmOThlNDVkNGI2MDZjNDU1YzhhNzQzMDFiMDAzZTgwY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4MTAzZjM3MWQ4OTY3OTI0MjUyNTU3Mzg4MGIxNzMwZDJiZTU2ZmRjZTRlMjA0NzM2NDM4MWU2OThjZjVhZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlYzUzNjk2ZmZlYzE5OGQwNDI0MWRjNzNmNTcwZWVlNTlhNDRhNTkzMTg3ZWEyNTM3YTIzMzQ2ZDE3NGUwMWQifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L196-L199",
+          "version": "repo-lines-v1:sha256:f183fbff84d4f496a3d4919b997cbd8a2f5b2414a553cb66a4b044b6ed35da2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmMwYWNjMjljZGU5OGZhZDk1ZWYxZGIwYzU3OTRmOGZlOGNiOGQ5Njg1NWIyMTI1MzcyZWI0ZTA2NmI5ZjcxNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc5MmY4NDdiYjIxY2IyOTJkZDA5ZjdmYTZlN2NhYzRhOGMxNGQ5N2QzODk2MzNiM2QxNTIwZWExNGI1YjFkYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjRjZTYxNzQzNDc1NWJlN2U3ZTlkMzNiZDQzZGNiNTYxNmNlOWUwOGQxNDgwNmE3ODExNjlmY2U2ZTAxMjhjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzlmNDNlYmQ1MTNkNTRlY2Q4YTdjOTgwNmY1N2U2NTBjY2M5NzY2MjIyM2FmYTBjMjhjZjYwNzE1ZGYyNTQ4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_26d2c1fc5d1f48768be8dfb4cdf9ec42",
+      "statement": "docs/messages.md is the in-repo, human-readable contract for agents POSTing messages: curl example, AGENT_TOKEN handling, field limits, response codes, delivery timing, hibernation cost and read-aloud behavior.",
+      "evidence": [
+        {
+          "resource": "repo://docs/messages.md#L1-L35",
+          "version": "repo-lines-v1:sha256:957367bb37eaaed27ce2e498fb0fe41a69770c820a5dbc5f0f7aa817ab6d80aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1YzYyNzQ0ZDVmMjYxNjdhNWRhMTQyNDg4NGRmNjQyYTRjOWY0ZWQ1MTZkNjEzNDAyMzA5NzY4NDc5ODFkOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxODU2MWZjMDFlNWQzY2NjODNlZjE2NDFiZDVkOTUwMTU4YjNkNDQyOTU1NjA0YWE0NjFlMjY1MzQ0OTEyYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f0b6e52cfdfb10bab92d610173aee23f4d4b921a162efe6232aef384971fcb58",
+  "pageVersion": "sha256:09cad1876818df72944dcc51cce9fabbb987f41a4e29fd02cfb6331a40db7d3f",
   "claims": [
     {
       "id": "claim_cebf25a2b68a4f8ab14a7d7d100a7369",
@@ -65,22 +65,30 @@
           "version": "repo-lines-v1:sha256:2ee22eb40273802ff62ca5d756b664a1bfde143194c9042565662c812082ab5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzOGRmYjA5MGQ3YjE5MTgyNjY5OTA4YTg5MTE4NjM2OGQ0YWY1YjAxOWE5ZTcxNjhlNGMwOGM5MjgyN2I1NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyODY0MzNiZTcxNTdjZDZiNjIyOTdhZTdlM2JhZWI0ZDU2MjljZTRmZGI3NzMxYjg0YzY3MjcyMWFkOTViN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L26-L41",
-          "version": "repo-lines-v1:sha256:a465345dd6b5ea6d108ba89b81cbf290b7f5e973259d1faa0f2819e716b4f027:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZmFlYjBkNzNkOGVjMTljNzEzMTVhN2UwYjgzYzgzNGE0NGJmNGY1ZTE3ZDIwNzY3MmVjMDI3N2Y3NTM3ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YzkzODY3ZDE3YzRlOGQ4ODgzMDA3MDBjMzBhZDRjMzY2ZDc5OGNiMmNiZWY2NjY1NjkwNjg2ZGZjNTg2NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZjlmMThhNzZmMGQ0MDMwM2ZmYWU4Zjc4OTYyNTI0NzZhMjc4ODRlNDliMWQxM2MxYzMwNjc0YmMzMmY5MmEifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L27-L45",
+          "version": "repo-lines-v1:sha256:f2d5cbb6e7563800c68e77b4498f355564d992f89e7e35e3a11b26dfacfa1b7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZmFlYjBkNzNkOGVjMTljNzEzMTVhN2UwYjgzYzgzNGE0NGJmNGY1ZTE3ZDIwNzY3MmVjMDI3N2Y3NTM3ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YzkzODY3ZDE3YzRlOGQ4ODgzMDA3MDBjMzBhZDRjMzY2ZDc5OGNiMmNiZWY2NjY1NjkwNjg2ZGZjNTg2NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZjlmMThhNzZmMGQ0MDMwM2ZmYWU4Zjc4OTYyNTI0NzZhMjc4ODRlNDliMWQxM2MxYzMwNjc0YmMzMmY5MmEifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L89-L104",
+          "version": "repo-lines-v1:sha256:da6d47457eb7b200cf3c374d6d23b98fa8d9513e7ca9b83d1f7a0f16466fda82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNWNjMmM2NmI0YTkxYWFmMjIyZDNmYTg4MzFhYWU3MmU4YWUxYzkyNDA1MjcwZDk3ZGFiN2ExMjIzMWRhNWEifQ"
         }
       ]
     },
     {
       "id": "claim_ef2adfee004a4be3affb74eca1c225b7",
-      "statement": "Project guidance requires avoiding oklch(), color-mix(), nesting, :has() and 4/8-digit hex, keeping the chrome106/chrome61 build targets, rendering only the active tab, and serving images at display size.",
+      "statement": "Project guidance requires avoiding oklch(), color-mix(), nesting, :has() and 4/8-digit hex, keeping the chrome106/chrome61 build targets, rendering only the active tab, serving images at display size, and — because the same views ship to a Chromium 76 TV — running npm run build:tv after changing dashboard/src/ with any newer CSS or built-ins given a fallback in src/platform/tv/.",
       "evidence": [
         {
-          "resource": "repo://CLAUDE.md#L12-L23",
-          "version": "repo-lines-v1:sha256:b17e09a3df7c6cc044a286a37c5b0d0b6410a3180d5a3814b134ab808cf4f5c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZTIzYjc4MWM5MDQzZGE5ODhlOWViYjA0NWY0ODliZmQ1NDEwOTQ1ODNmZTk5YjZhYTdiZTMxMzU4NjhlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWEzOTdjNzViODI2NDk1MTI3ZDM2MDU4ZjUzZDBjMzUyNTcyZTUxNjNmZjdiM2M4ZWU0ODczNWYyZDk4MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ZmYwNTk3MDhmNTNmODllOGI2MWQwOTdhMzM3NzQwZGQxOTQzZTM5NjhjNGFlYjJlZjNmNGYwNzY5ZDcyNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3N2ZkMTNjNGE2NmRhZGJiNTM4NTk1MTkzNjY3NzFmMjViODQ0MzY1YmVjYzdhNjU0NGM4OTM5MGQ4YTE4YWIifQ"
+          "resource": "repo://CLAUDE.md#L12-L27",
+          "version": "repo-lines-v1:sha256:5d5ff238ead5a03cb5809969bc72d235075888f32c9beb9765237ab1d4efc3c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZTIzYjc4MWM5MDQzZGE5ODhlOWViYjA0NWY0ODliZmQ1NDEwOTQ1ODNmZTk5YjZhYTdiZTMxMzU4NjhlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWEzOTdjNzViODI2NDk1MTI3ZDM2MDU4ZjUzZDBjMzUyNTcyZTUxNjNmZjdiM2M4ZWU0ODczNWYyZDk4MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ZmYwNTk3MDhmNTNmODllOGI2MWQwOTdhMzM3NzQwZGQxOTQzZTM5NjhjNGFlYjJlZjNmNGYwNzY5ZDcyNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3N2ZkMTNjNGE2NmRhZGJiNTM4NTk1MTkzNjY3NzFmMjViODQ0MzY1YmVjYzdhNjU0NGM4OTM5MGQ4YTE4YWIifQ"
         },
         {
           "resource": "repo://dashboard/vite.config.js#L8-L13",
           "version": "repo-lines-v1:sha256:1392a74dc10137d7a21dbbdeee9f94fa7046ff3fd5c5c9e09dfb025820f06fab:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJjZWNiMTQ0YTQ2ZjVkY2YxMmE2MTY5ZmNlZWQ3Njk1ZTgyOTRiMDkwZGU3NmYzNjYxY2RkMDI0OTMwMDE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFiMjYxNmJhMmE0OGI4ODM4MTVlZWZjYWVkOTgwMmEwZGQxNzNlZjVlNTdmNmVhNGZhNGNkZjdlNjdlYzFjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzAzZmYwN2U0ZDFlNWYwNzBhOTJmYjU0M2M3NGVkMGNhNWRkOTE4YzljNjI4MGRlMzBiMjA0YzM3MDk4NTYwYiJ9"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L6-L8",
+          "version": "repo-lines-v1:sha256:3395dc7472ee78789eb1710b72f28690152766055e277d6910c237f4038cae99:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdhNzJmOGVkYjZkZjc2MzkwYTVkZjA5OWQzMGExYzY0YjAxMjBjZmZkMmZkNjVmYjcwZGIyMTBkMjE4NWY4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg0NWFkNjI3NmFiZTRhNDI2ODlhNGFjZmQyNWZiZDNkNWFlNDRiNWNhZDg4MzllODU5YzQ0M2FhZDY2M2ZhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZjODg2ZmRjOGJlN2IzZmUwMDE3MmJlZDVlY2U2OGM0ZWNkMzFlNDI5Yzc2MWIwOWFhOWU0NjUzNDQ0ZjgwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDczNDU1MWY3N2Q2ZWYwZmQ1YmYxMmNmNmQzMjE5NGNiZTU5OTAzYjU5YWY0NTZjZmUzZGYxN2NkMzAyNmE4YiJ9"
         }
       ]
     },
@@ -117,16 +125,24 @@
       "statement": "The kiosk app persists the dashboard URL in Android shared preferences, enables mixed content so the HTTPS page can reach plain-HTTP Home Assistant on the LAN, exposes brightness control through window.FrameKiosk, and retries page loads on SSL errors caused by the frame's lack of a battery-backed clock.",
       "evidence": [
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L150-L189",
-          "version": "repo-lines-v1:sha256:783a1629a52fb4dd76fb8b531dc9ffd9ca174020e626c17fbd104159f3c55a12:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MWNmNDQzOTVhNTIxNGFlNDQxZTEzMmZkZDEwNjg3NThhYjYxYTQ4YmI5N2YzYzkyYzk5N2I5ODBiMWQ3OTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MWFjZWE0OGY1NGMxYmU4ZGRlZTQ0MzBhNzk2OTQ2MDQ5YmJlODI3YWU0MWEwMzZlZWU2MWNjZjMxZTcyNGYifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L113-L118",
+          "version": "repo-lines-v1:sha256:55545ea1ec2d76051b30dc3d918824b08edf838c105a00a919a61048b7d9e80c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmZmY1NzYzZDgzMjMyMDUwMGMxZmRjZWI1YmUwMjFkNGEwNTI0MTEwMjA1N2YxNTI4MDgzOGNkMjQ3YjYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFmYWFkNGRkZWRlMTdkY2ZhYTc2ZTQyZjU1NjJiNzJiNmRhMzYzMTY2NjJmNTRhM2QxZTA4ZThjYjUzNmFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjg3ZmU0MmM0ZDdjZjU5MjRjYTQ4ZWEwMDU3YTU3Y2RjZDdkNzNmMTVmMzhkZDgwYmQ5YTEwYmU2YTNiN2Y3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmIwOGRkNTA1YjU0NjZiNzg3YzZjMTQ4NmFhOGYyNjFlNzgwNjc1MjhkY2U1OTIxNjk0MWYwMzEwMWEwOTdkMCJ9"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L26-L41",
-          "version": "repo-lines-v1:sha256:a465345dd6b5ea6d108ba89b81cbf290b7f5e973259d1faa0f2819e716b4f027:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZmFlYjBkNzNkOGVjMTljNzEzMTVhN2UwYjgzYzgzNGE0NGJmNGY1ZTE3ZDIwNzY3MmVjMDI3N2Y3NTM3ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YzkzODY3ZDE3YzRlOGQ4ODgzMDA3MDBjMzBhZDRjMzY2ZDc5OGNiMmNiZWY2NjY1NjkwNjg2ZGZjNTg2NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZjlmMThhNzZmMGQ0MDMwM2ZmYWU4Zjc4OTYyNTI0NzZhMjc4ODRlNDliMWQxM2MxYzMwNjc0YmMzMmY5MmEifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L143-L149",
+          "version": "repo-lines-v1:sha256:e50c9055757e98903308b3ac0b0098532576500e31fa7d41369d825ec166f0bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODRmNmVlZDg5MjE0YmYyZTljZDM1Yzg5YWU4MGMyN2U0N2I1YTMwMjI2ZDViYzdlNzBiNDQ4MTQwOThiOTgzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDEzNDFkMGM1ODgyZTkxYTY2YzYwY2I4NjAyMGIyNDdmMGFmYzMzNmNkZjc2YzBhZTE4YmNkMjBhYzhmZTFkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2E2NDIyM2NmOGJiMDNmNTg1NjNmMjIxYTk0MTQzM2YzZjY5MzljMTY2YTMzOGZhNjcwZDBiMTVhOWUxOTAwZSJ9"
         },
         {
-          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L91-L131",
-          "version": "repo-lines-v1:sha256:a8c21f4ef0f1ea38c95553c4649e9b0a5d118b1adc0fcabca2b2fd780abc00c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlYWNhNDdkM2MwNzJmNTEzNDA0MTViOTM2NjliMDc1ZjIwODQwYzRiMGEyZWVlZTYzMTVkMjZjYjAyMDE1NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZDExY2FmNDNlOTdlZjM2OWU2YmVlZDFhMjY4YmQwNTgzOGYyOWI5ZGQyNTRiZjY5YmE2NDg4NDE0NzIzNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyOGZmYzljODY0MTBhMjM4ZGM1Zjk4MjUyM2U0NTljZmM3ODliNmU5NmU4ZGIyYTQ1ZmU4MjA3ZDgxMDMyYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjZWZkMWQxZjU4YjkzYmEwNmI3ODUzNmMzYTEzNjJkZDY5NTdiYTkzY2FhMjU5YWViYzUyYWI5YmM0Y2QyZWQifQ"
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L187-L199",
+          "version": "repo-lines-v1:sha256:d99eec78964fd301e31997b30c8a9e18d6cce43b0fd5549714a6095801bca993:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMmUzNGM1N2IwMWEzYjY0NjhjZjk4ZDQyZjQwMjcyNjQ2NDFiMGIwNTNkMzhmYjYzZGM4MGI0YzZlYzkzNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmYmIyMjljNWQ0M2Q4YzgxZDYxMzdmZGRlYjA2MTY0NDcxMWRhZGRlOTQzMjVkZTljZGI2ZDZjNzViZWJiMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNjIwYTA5YjE4OWIxYTA5YzMxZGQxZDRkZmMxMGFhMDUzMzQzMjZjZjlhNTIzZjhiN2NjZDkwOGZhY2U3NGYifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L208-L220",
+          "version": "repo-lines-v1:sha256:46c8d7e8c3a5daca5e2466f56fa7a89419cac68f2c71b339838b05426fd07f9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTIyMTBkMjgzYmNiYjhhZjdlMTg2YWM0ZGU0OTE5MmIyNWRjY2E5YTBjZDU5NzAxOThjMTZlMzBiZDIxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMTQ1MDNmNzMzNjAwOWJlZmU2ZTM2ODU5ZDI2NDA0NzJmYTA5ZDdmZjAzZjU2MGQ5MTE1ZGZjZWJhMTFiMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2ODIyNmY5NzcwODYxOGM5YzAxYmQyZTc3YmUzMmFlMzBjZmQ5ZGNkYjZhNmM2ZGQyZGMzNjA5M2RiMDlkMGMifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L89-L104",
+          "version": "repo-lines-v1:sha256:da6d47457eb7b200cf3c374d6d23b98fa8d9513e7ca9b83d1f7a0f16466fda82:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZDAzZWZiYzI1MzA3MGZkYTFlZDQyNGNlOWM5MDgxYzNhYjMyYjg0NGM3OTQyMDM0YmM0ZTdjMWEzMDM0NzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTM3MjVkYTAwMmI0NmVkOGI0ZGU4ODAwM2FkOTcxMGRjYWYxOGQ1N2M0NzAxZGMzYmVmZjBiMmM1Y2IxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNWNjMmM2NmI0YTkxYWFmMjIyZDNmYTg4MzFhYWU3MmU4YWUxYzkyNDA1MjcwZDk3ZGFiN2ExMjIzMWRhNWEifQ"
         }
       ]
     },
@@ -179,10 +195,178 @@
           "version": "repo-lines-v1:sha256:5201705f08a9bf612e77e81aca8fa108fa71feb3900ae0795506f64e7d3ac601:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkMDlkYmMxMjcxYmNhYTkyMjExZGU4ZTZjYmQzOGNlNjA0YjU3Mjg4ZjE4ZDA4Y2IxZThiYjk0ZjdmNGRmNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5OTQwOGY4ZjkzZjg1ZjkzYjhiMDgyMWQ1YmZmZDEzZmQyZTUwNmJiNWRkYWRlOWFiNzY0M2JhZDRkMzlkMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyY2U0Yjg3MTk3OTE5NzM4YTE5OGQwYWIwMjRlYWViNTExYzI0MWNkODBkMzZiNzhjYTNjZTgxNDFiZWRiMTQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_ba64f67424e64d26a026e0227efffb64",
+      "statement": "The Android frame kiosk and the Samsung TV package are two shells around the same Svelte app: both mount App.svelte, share the lib/state.svelte.js pollers and lib/api.js client, and talk to the same Cloudflare Worker, differing only in entry point, build target and the input/device-bridge layer.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/api.js#L1-L8",
+          "version": "repo-lines-v1:sha256:6e39aecad884cddf3339a7a8b87a345a73b705ec6e3dc786e159c4732f266e04:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNlNzFhZTk3Y2FlNGQ1ODg4ZWZjMDE5ZjdmNTc3M2E1YWVmOWExODZiNGVjZTdlODQ3Zjk3ZDI2MDkzYmFiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkzOGNlMWU1MWMwNzEzODkzODllYzhlYzdhNWZhZDliZGY0M2YwMGNlZTBiMGRkOGNkMjc2MzBhNjA5YWE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzUwOGE3YTA3NzBhNTY2YWRiYThmMzNhNGFmNGMwNzQ5Mjg4ZTBiMTAzOGRjNjcyMWIxNmIzZmUzMmYwMjQxZCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L1-L14",
+          "version": "repo-lines-v1:sha256:5b0ad0c1b76cad49c305da43ae1ce3513a5987d51a28ff90c30551feb5280fa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMWQ2YmRkNWNjNGViNTYxZWRlMWZlMDYzYzk3ZGI5M2FiZGJhYjlhODYyODBmZWIyNWZjYmQ4N2IyODI4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZmQxOGI2M2Q0NjAxZWJmOGYzMjNlYTU2ZDQ3ZDliZWFkZGYxMzYzYTU0NTU0NGVhYjljNWZjNmMyNDJjMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZGYyMjU3YjJlMmVkOWNlODczNDM1Yjg4Yzk5OGQyZmIyMzJhNTUyMjgxOWY0Zjc0YzcxYWRhY2IxNmM5MmIifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L1-L10",
+          "version": "repo-lines-v1:sha256:1b2be4b2723f705c5378908cc05bf8842bf83965db2905824d36fc763954ddd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjOWIyZWE5OWYwOGUwZTVjMjUyY2MxOTdjOGE0NDVlY2U3YjNmMjExMDAyZjI0MjJjOTU0YmYwY2M4ZmQ3ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZDIzMTZjN2Y0ZTE5MGQwMWMwNmQzYzZjYTFjOTM3NWI0YzFkOTFjYjU5ZGI3ZjhmZTkwMjY0MDdjZTQ5ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_972a39ed2532478894999b6633939e9f",
+      "statement": "The TV app is a second Vite build (vite.tv.config.js) targeting Chromium 76 that emits one classic deferred script, one stylesheet and relative paths into dashboard/dist-tv/, with scripts/legacy-css.js lowering :where() and flex gap; the frame's build and the Worker are unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/scripts/legacy-css.js#L1-L8",
+          "version": "repo-lines-v1:sha256:fec0b8e860d11b8cb2448c33f705d3768d19edf82bcc7807f6476180c2f526bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMzNzNmNTZhNjBhZDk1MjA2NzI5ODQ3NzFiZDljYmM2YzBmMzEwZTFlY2Y4NzYzNmUzZGI4MmVhNDliMjZlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmMjhmYmI5MmZhOGFhYzhkZGFhNjA2NjJjYjBjYTkyZmIyMWMyN2IyMzAxNjMyZjQzZDg0MTYzZDJlOTE3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcwNWYxNzBiYzU5ZWQzZGIzMWFlODZlYmY4NTRjNWIxNzFkNjU2NDQxZDU2ZTc3ZTg3MTBhNzkyOThiYjI3ZSJ9"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L1-L41",
+          "version": "repo-lines-v1:sha256:6a8552514f6549114efaaf3f6540bccc6b9942c3508c29b6e0ea0087ef9912b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZDU2YjdjZTk4YTY1NDQyZTJhNTY1ZWEwN2QyNjljM2Q5ZGM4OWMxNDkwOGMxZGFiOTBiM2IyMWU0ZjVhZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMDRkODYwMWFhYjlkZWIxZDgyMTUwY2ZiYzA4M2IzZWY0YWFmYTAxYmMwYzBkYWE5N2U3MDY2MjJmYzlkYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L43-L61",
+          "version": "repo-lines-v1:sha256:298a0c21fcafc141f40c4140d59ee03ef92adc58c8428d17bb96c7d5d66173e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNjMwYmE0M2NhMzBiMDMxNGNkNzcxNWU3OGE2ZDc5ZWViMGJmMjAxM2E1NjA1Y2Q1YzZiOWFjM2Q4OTI3YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTZjMjY0OTcwMzgzYjJkZDVmMTg4ZmZlNGI3NmFjNDE5MDBmOGU1MTBkNDRkOWZiZGY5M2Y3OTBlYjA5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMWFiMGM1M2U0ZDM0ZmZiZGZmMDFkYThhY2U5NjM2NTZkN2FkNWEwNDU3NmZiYTg1MzQyMTMwNDQwMTk0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyY2RiOWQ4YzEwOGMzZWE2YzFhNTRmZDVmYWU1ZTQwODBhZjRkNTYyZWFlZWQ0ZGZhMzMyZjlhZDQzN2FlMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3c779e6bdbc42c9ae4d73fed08954ce",
+      "statement": "The TV shell attaches to the shared app before any app module: platform/tv/config.js sets window.FRAME_API from window.FRAME_CONFIG (frame-config.js) or a value saved by the Connect panel, and falls back to demo mode with no requests at all when no Worker is configured.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/api.js#L5-L8",
+          "version": "repo-lines-v1:sha256:3dc15658117a061a7941dfbe099ca7d8eb54134ea1bb85fed228d5c62f6f3789:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM2NWE3NWU1NmY4MjE2N2YwNDg0Njc1YmU2YTk0OGUxN2EzYjg5NjUzOWYxNDIyNWMxNjIwNDQ4OTljN2NjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkzOGNlMWU1MWMwNzEzODkzODllYzhlYzdhNWZhZDliZGY0M2YwMGNlZTBiMGRkOGNkMjc2MzBhNjA5YWE1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0NWY0NjVlYzJlYzhkYzEwMmZjMTc1ZDYwOTllYjIyYWY0MGM2OGFlYjdkYTAyZDBiMDE1MzliNjk4YjcxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzUwOGE3YTA3NzBhNTY2YWRiYThmMzNhNGFmNGMwNzQ5Mjg4ZTBiMTAzOGRjNjcyMWIxNmIzZmUzMmYwMjQxZCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/Connect.svelte#L20-L47",
+          "version": "repo-lines-v1:sha256:4902c5a31c0dddde0372207a1e50aec71ae2647e317a8c64bc37408fd72b5e09:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMTM5MTEwM2ZlZWZhYmRiOWRhMTBjZWIxMDRhNzQ5MjQ2ZTc2M2JmYzJkMzY2Njg4YzY5Y2JjM2MwMGU2MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYmEwZTRiNmM0MTFkOWViYjgxNTJjZTYxZWZkMmY3ZDgwMDgzMmQxMDZjNjQ2YTRiYjAzMTAyYWRhNGVmMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlYTBkYmNmNzRmYjdlZjM4MmNmNTdlNjBkMmExNTdmNWQ1YzA0ZmEwMjA3NTk0ZTZjMmRkOGFhZTM2NTJiOTgifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L1-L26",
+          "version": "repo-lines-v1:sha256:297caf3de584513bc88dc6d1284fffed499fb04e3b63b41eb9698437a3179858:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNmU0NjlhODE2MzVjZmJiYWEzYTdkMTA1YzIxNzZkM2JjODA3ODBlYTMzNjAyZjIwNTY2N2M5YzVkMzRmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNDRkOTg4ZDU1ZWFiODhjNzdmMWFmODM2YjJmMDg4NmUwNDhiMjFjYzY2NjQwODc4M2Q0NjQwZWIzMmZkNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21dbb317a2a84bdb8649d79eaf5045a3",
+      "statement": "A keyed TV package embeds DASHBOARD_KEY in frame-config.js and narrows config.xml access rules and CSP to that Worker plus TheMealDB and optional Home Assistant, whereas a --demo package and a TizenBrew module contain no key and accept any https/wss host, taking the address and key on the TV.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/README.md#L85-L99",
+          "version": "repo-lines-v1:sha256:27a476cc68842fd208df1151647e61001300d0e0f40f66b149446c77c5287d7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTE3M2FhOTMwNWYyYWE0MDI3NDM0MThlOGIwZjE0MmQ2ZWUzZjJjMTlkYmI2NGJhNWQwZjNhODk4M2IxNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhMTdlMmRkNWNmM2UxYzI3MjU5NzYxNTFlOGRhNTcyZTZkY2I3ZDhmYjM1MThhMDMyNjBhOTZjMGJmYWUyZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZmY1NjUzOTdiMDI3MDFhNGQ0MTI5MWEzYjhjMmY3OGMxZWZhMThkMWMwZWI3ZjNlOTQzZGNkZTlhN2JjNjEifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L68-L98",
+          "version": "repo-lines-v1:sha256:0e6fdc6b8786cfed30080a7938e212fa4249f4222c9d8164b94be1375048e49d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzY5MWRlNTIyOTUyMDg4NjhlNDIzOGRlOWM1YTg3YTE0MDg4NzE3YzM1MTI5MTQ4NTM5Y2Q3YzgzYTcwYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZTk0MDQxYzdiODMwOTgzYTZjZjZmZmI4MGNhOTViMmZkYzhiMzczMDFiMDM5NDRkNjZhODk0YWI0MmVjZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYzczZTdiZDZkNWVmNDc4YzlmNTViMGNkNzhkNGE0ZDU1MWIzNTQxNmNhODU2ZjhhN2IyYmY0Mjc1MWQ1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhYWEwNDlhZDNmZjlhNGRjYzQxM2FkYzk1NmI3MjhlNzM3NjRlNzE4N2UyMDgwMjVkMTJkNWU1MjYzOWYyOGUifQ"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L1-L30",
+          "version": "repo-lines-v1:sha256:c0938097f110ad1a4392c179799236e6bcf71538f8e0d1e295e6aeb9644116a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZWQ3N2I0N2EzZGNkMDFmOWY4YmU4YTdmOTZmMmI1YjIyNThkOGQ3MGIzMGE5NGI2YzZhOTU0YWE5MGMyNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZjBjZDU0YzkxNmNjNGUzZWEyZTc3ODYyZDIzNDE0NWJkMzc5NWJlMDQ4NTlkZGNmM2NjMGNhYTY4NGNlNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYmVmOGY5Yjk4Y2Q4OTNkMDAwNDQ4MGVkNDk0MTg5MTQzYzZiOTY4MzYyZDI2YTFiZGRmYjg1MzU3MDEyYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d60fdcf175794d7885a7ab74504e5ce6",
+      "statement": "Because the packaged TV app runs from a file:// origin, the TV does not apply CORS to its requests, so the Worker serves it unchanged and answers an unauthenticated call with a readable 401.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L32-L36",
+          "version": "repo-lines-v1:sha256:764338b2a77782c37e4615584b94291231bfe9b7dc8d2286916820718a51d6f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODUxZWYyYTliZmY2YjM1NzU4NTFjNzNjMDA5ZGM3OWMwYjhiNDM0NjRhYzBiMjBhNGQ0ZThiMTJmZjA1ZjFhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzA5M2U0ZDUyMGJiNTZlNmZjZGVmZTdhNmE1NGI3Mzc4N2NmYjJlZDRlOGZjZTk3ZWMwNTgxMDg1ZTRiNzZiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWU2YjNjNTQ0YWQ5Njg0MTI1OTdjNGJlZDVhNGFhNWMwOWU5YTQyMDk4NjFjOWIyOTQ3MDU3MDdhNjAyMzAzNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTk1MTRhYTJmMTE0MDE4MTc1NzI1Y2FkODE5YmM5MjkwODM5NGE0ZGE2ZTdmOWVkMGU3M2ZkMTVkMDVmMGFlYSJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L186-L189",
+          "version": "repo-lines-v1:sha256:ef2018b77996aa90f5dd0bb4d8a5b0f11b2f91dc02788073dd3826fd1089a40c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU0NDBkMWQxYjJlNTNlZjZiNjFiNmFhMDAyMjYxNWUwMTM0YjRhMjAzYzkxMTQ3NzNlZjBlOTAxNzg2YmUyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EyZDk5N2Q4N2VmODBmNGI2NDFjYjIzYmNmOWZlOGI3ZjE1ZTgwODRiMzJlZjZmNzg2MjEwZmIyYzE4Mjk4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWJiZjFkYzlkNmFjMzIyMzQwYjJhZDNiN2QwODBlMmRiNjQ3MTVkNmEyYTQwNjJlM2UxOTMwNTlhM2FmZGMyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdmZTczZGY2NWJlYzM5NDRjM2E0YjgwNWI1NDI3OGQ0MmFlZjE5Y2ZjOGViNTUxNzA0ZWNmMmQwMGRjZTc3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e5043aa6f9347bdb3597a2a01e523a8",
+      "statement": "The TV shell pauses polling and closes the message socket while the app is hidden and catches up on return, restores the last tab from storage, caps decoded slideshow photos at about 3.2 megapixels, and zooms the 1280x720 layout to fill the TV's 1920x1080 page.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L318-L340",
+          "version": "repo-lines-v1:sha256:75a18db63655d96e1335ad542b847b0d6fb9992a84e5293dead6e1c5d1e8c16b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2Y4NzI0NTM0NzNlZWM5NTE5MzVkYjgzOGY2ZDg3OTdkMTZlN2E2NDVlMmY4YmJlZWRiZjkwMTk5ZjljZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/lifecycle.svelte.js#L1-L26",
+          "version": "repo-lines-v1:sha256:0399e9a6f791a58be8bf6c5e976fff8dd23d64baaae540991b128f8e17ccf1a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZTMyYjczMTNiZjM2MGY2MTRhZmNmODQ5MDdhYjg2MTk5MGQ1ZmRlMmUyOTgyZDUxNTNjMjVhZDU4MjI4NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L16-L31",
+          "version": "repo-lines-v1:sha256:01de43cde0042cddb5254cf38a37ef6b345a645a7a761808028265268feb78c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NmU2MTAxODFmNTZlNzliMWM0MTFhMGExYjkwZjYxMzNlZWNmYmNiOThiOTE3N2IxZWEzYzU2NTMyZDhlYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMDJiODQ2MmRjNGM5ODU1ODBmNGMwMWI2NTYxM2YyYzg1ZTczNjkwZTk4MDQ3YTA2MDdkZGRhOTQyMjQxYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYWFjMDJkNjY4OWM4Njg5NWYwNjVmNWE0YzVjOWQ4MTkyYjNiYzQ0ODFiNzAxYTg4YzJkNzNhMTJlNzlkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZGRlNjJmMzgzNGU2NjNhZTkxN2QzMjNkMThiMjZiYzNhZjc1ZjMwYjA2ZWY1YTA4ODExMzE4ZjM0ZjhiNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a94a9825c684bc8864662ed817ab2cf",
+      "statement": "The TV remote layer maps arrows, OK, Back, Play, channel, colour and digit keys onto the shared views by moving a visible focus between candidate controls in the topmost layer, turning overflowing text blocks into scrollable stops.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L1-L33",
+          "version": "repo-lines-v1:sha256:14dcf8bfbfa97e7bdda16c38f15c8750fa945de8978ac2e1b7bbe744bb1f1839:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0YWRhZGE3MTgwNDFjZGE4OGIyMGQ2NTBhMzA4ZTQzODk3ZjNhNDcyOGJjYTc0MDYyNzBlZDRiYzhiNDQxMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNWU3MDNmMDdmZjRhMTYzODYzYmI1ZjEyODk4MDg5ZjYxNGVkMTk0OGQ4MjBkOGVlNmYzYzk1NDFiNTFjZWQifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L27-L41",
+          "version": "repo-lines-v1:sha256:7233e3ebf0359db60b17ab9ecc7400b5322cae39d74f05db4b38bbcf40856ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMjVhZDA1NzliOTEyMmMzMmVmOGZkYTdiOTkzNmUyODcwNTY1ZDA5MjM0YzE4MDIxNDZmZWE2ZDY5MmEzMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MzI2ZmRlNjkwZDM3YmY2MWRjNWIxZWZiODE1NGZjN2M5OWYzZjZlZmI3YTY3NjRmMTQ5YWYxMDg1MDAxNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMmEyZWZmNjFjYjkwNWM3YzQ2MWM5ZjBkM2Y1MWIzMjY5YjJkOTc4ZWI1MzNmZDU4ZjI4NmJmMjc3Y2I5YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyMTBjYTIyZGFiY2Q0MDI5ODE5ZDdjZjJjZThiN2NjYjYxNzgxZDY0NDMyMTk4NTU4YmI4NmQ5NTBmZmE0MGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9218224acfa4d20bb54bf89bf1a2166",
+      "statement": "The kiosk replaces a dead WebView renderer (onRenderProcessGone) with a fresh WebView and reloads the dashboard after a short delay, while a 30 s watchdog reloads until the page has loaded once.",
+      "evidence": [
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L151-L178",
+          "version": "repo-lines-v1:sha256:608ef4899f7aa21bda43f0f9c65cd6f818051450aa09db6e24dc2ff4ec54a082:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZjZlZWQ4OTIxNGJmMmU5Y2QzNWM4OWFlODBjMjdlNDdiNWEzMDIyNmQ1YmM3ZTcwYjQ0ODE0MDk4Yjk4MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmZTQ4YmZmMDJkYzMwMGQ3ZWQzOTY5YTZjOGNkYjE4OGVhYjU3MGIwOTM2Y2UxMjgxNzk1MTc0NjhlYzU3MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3M2EzZmRjMmVkNDZhODc0M2U3M2VlMDJiMjhiODE5MzBjODAzODE0YzY2MjUxNDg2NmRlODc2YWEyYzMzYTAifQ"
+        },
+        {
+          "resource": "repo://kiosk/src/com/huntsyea/frame/MainActivity.java#L62-L73",
+          "version": "repo-lines-v1:sha256:1b6d481743b89f57bed6fa74448f5bff1cf5261b6c134ab2d700deb1c8f126c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNTQ2OTQ4ODAyMWZiOTRlOTAwYTI3NjE3Mzc4OWVhZmZkYzJmYTE0ZTdkNWFiNTZjNDM5YjM3OWQxZmJlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYTJjYjI1YTEyMmI0NDIyMWE2MjM0ZWM2NjBhN2I1ZmI3ZjliZGU3YjNiOWUyYjNjNTU5YTBkOTZmYWM3MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwY2RlYzllODY5MjE4NjE2NjcyZWVkY2UwMTEzMmE4YWI5OGQxNGNkNjlmMTg1YTZkZWE4YTZjZjIwMDAwZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YzRkMGY1NTFkNGMwYmJmM2RjMmQ3ZWE4NWVmNTFhZWE4ZmFjYjE3NzI5ZjEzNDEyYzFlZjNhZGFkMmIxODYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe552be4e2814715967c1c124936bc8d",
+      "statement": "A TV build may carry its own Home Assistant URL and token from tizen/.tv.vars into frame-config.js and client storage, which turns on the Music tab and read-aloud; without them those features stay off.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L16-L24",
+          "version": "repo-lines-v1:sha256:9deb05f72183c42545f8c70be4cb03f7336f2f4044af8ddeb7feeeae9cbcf8a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhYWExNmMxOTQwNjk4ZmEyMjQzMGEzNjRiZTBmZjMwNTVjZjVmYTc0ZjI4NjQwMmZhMzlmZWE4ZjY4MWQwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTliM2U2Y2YxOWZkNGIyNDMxZTM1MWQxYjM4NjMzMGFjYmIxNTc1ODgxYzc0OWI0ZDg4NTg2MWVmY2RlNzQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I2NmQ2OTBmNWQzOTcwZjg3NWIyZmY2MWZjNzhkMjk2MjlhZjZhZTFlYjlkZDJiMDVkOWMwMjljYjQ2OTljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQyNjkxMWIzOWE5MzUyNmExMWM4ZThiNWZmZjBlODliMWQ2MDc0NGFiYjRjODk5ZjYyMjJiYmY0YWQyNjM1MiJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L22-L23",
+          "version": "repo-lines-v1:sha256:e81f8dea1af2fd6d79df9ec4ff63722ec3a3b6198e08f85d750d5f445d51ee84:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTEzMDhhYmQ5YTZhNDg4ZTlmMjgyZWViNDhmMzllZDkxZmIwZjgxZDQxZDZhMzFlZWU3NDM2NjM5ZWY5YWJmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwZDlhZTc4OGFlZDM0YjdjODExYjZmOTI0MzIxMWNlMGIxMjA5OTgwNWIyZTBlNjllNzc2Yjc4NjNjN2QyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM5ZDc2ODRlNGViZGFkMmM0ZjhjMzg5MzIyMTMxMDhkZmNkMzY1OWJkNzhiYzlhYzg0YTVkYjY0MDljY2Y3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMyYTJlZmY2MWNiOTA1YzdjNDYxYzlmMGQzZjUxYjMyNjliMmQ5NzhlYjUzM2ZkNThmMjg2YmYyNzdjYjlhZiJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L68-L71",
+          "version": "repo-lines-v1:sha256:83c19a425c13b4489ff400a511b2d1d2560f252693a27197245c868530438b88:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQzNjkxZGU1MjI5NTIwODg2OGU0MjM4ZGU5YzVhODdhMTQwODg3MTdjMzUxMjkxNDg1MzljZDdjODNhNzBiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg4NTkwN2ViMjA4MWZjMDlhMTJjNmVmZDAxN2RlZTNkMDBhYTFmMWQzOWVmNDFjOWJiMzNhODJiNGM0MzU3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNjNzNlN2JkNmQ1ZWY0NzhjOWY1NWIwY2Q3OGQ0YTRkNTUxYjM1NDE2Y2E4NTZmOGE3YjJiZjQyNzUxZDUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ0OTJlNjc5MmU1MDc3NjZhMjgxMjFiNjk5MzYzZjM4YTliM2EwOGJiYjVjM2IwYjQxZTY4MzA0NTNhODJkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5bc67c5750d47ba8261d7427772ed0b",
+      "statement": "CI runs the TV build alongside the frame build and the kiosk APK build, and the TV build is exercised in desktop Chromium 76 through tizen/tools/drive.mjs with recorded on-device checks in tizen/DEVICE-CHECKS.md.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L25-L58",
+          "version": "repo-lines-v1:sha256:31aa71efc3164d8548da27afc048b1c1fd87a6ff53ff0ba683a98890f956d1aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYWE1YTRjZDQxNDY2MmQ0ZmRjYjEyYzIyNDRjOWI2OGQwYzliM2RhNTcxMTI5YzI0ZjYzODJhYTg3Y2UwNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3Yjg5MTcwNWRhMDkwMTRiZGI4NTMxZDdmMWFjZGM2MjY1MWU3ZWYyNzk1ZDhhM2YzYmI5Mzc1MDdkZmIzMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMGNmYzBlZWY4OGMxM2E0OTA3OGIyNjVkNWM5Y2RmYjJmMTBhZDcwOTEyNjJlZmIyZTY5YjYwZmU3MjI0YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NmQwNGZhNzkyMDQxYWEwNGMxY2ZmYjZkN2IxNWFkYTc1N2UxZGU4OTFlNDY2MzFmYmZmYzU2YTFhZThmNjkifQ"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L1-L22",
+          "version": "repo-lines-v1:sha256:cb71fffc3127ad555fbe3674465da8ff8f2216093062a5d789e69e0b01706577:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmQxMjY4YzU2YjM4ZGExOTY4NzVlYjY5NDlmYzE1NTQxNTNiZTdiYjZiNDcyOTY1YmVkYWIzMGNjZWM2NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTdkMjg2ODVhMDg0MGUzZWI2YTBiNzZmZWQ2MjJkZjA0ZjBjMWEzNTk4OTVmZGU2MWI0MWU1ZDg2ZTA2OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NWI0ZjcxNjE2MTJkZWE2ZDg5YjUwZWFhZmExYTZkZDE1N2VhMmI0NGM5MDYzODAzM2VmM2YyMTUwNGY2OTIifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:69be1eed56cd08f8304b7771ddb67cd3c60b2cf1fbb419d535c9e2a0dabed0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTdiMTc5NGViYmE2Yzk3ODI2YjBjM2E3NWFmMzZmMTBkMWQxMWZmNGYzZGU0ODU4ZDdmZTI0MjA5ZmViM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODFkZGI3OWY5ODY0Mjc3YWYwNDAwYzc2MzNkNDkyODE3OTdkYTlkOWU0YmY1MWZjNDcyNTFlOWY4ODdmYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MThmZTM5MWU1ZmM2YjA3MmJhZjZhYWYzMTg0NTkwMzYyMGRjNTI4MWY0ZmFlZjI5Yjk0ZWVhNTgyOGRlNjcifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

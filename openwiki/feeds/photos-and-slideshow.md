@@ -1,15 +1,26 @@
 ---
 type: data-pipeline
 title: Photos and idle slideshow
-description: How photos from an iCloud shared album reach the frame's idle clock screen - anonymous CloudKit listing, a KV-cached album list and image cache proxied through the Worker, one-time resizing, and the frame's preloaded, paired slideshow.
-tags: [photos, icloud, cloudkit, kv, slideshow, images-binding]
+description: How photos from an iCloud shared album reach the frame's idle clock screen - anonymous CloudKit listing, a KV-cached album list and image cache proxied through the Worker, one-time resizing, and the frame's preloaded, paired slideshow with its idle/wake lifecycle and TV memory limits.
+tags: [photos, icloud, cloudkit, kv, slideshow, images-binding, idle]
+verified:
+  - by: openwiki/0.7.2
+    at: 2026-12-29T18:01:38.058Z
 sources:
   - id: openwiki-source-262fee19998c22821ad4184a
     resource: repo://dashboard/src/App.svelte
+  - id: openwiki-source-ca659ddfa04bafbd6bb2161a
+    resource: repo://dashboard/src/components/Settings.svelte
   - id: openwiki-source-34e00111e7d20c4cdac2b34c
     resource: repo://dashboard/src/lib/slides.js
   - id: openwiki-source-3a4039a222339b2ae26827c1
     resource: repo://dashboard/src/lib/state.svelte.js
+  - id: openwiki-source-1e200d147501eda6f92dad13
+    resource: repo://dashboard/src/platform/tv/lifecycle.svelte.js
+  - id: openwiki-source-ecaa1558635a0557e07091ed
+    resource: repo://dashboard/src/platform/tv/main.js
+  - id: openwiki-source-17ad239d545ae4a626b97cb0
+    resource: repo://dashboard/src/platform/tv/remote.js
   - id: openwiki-source-0709ad466b2ea97742fcdea4
     resource: repo://dashboard/src/views/Ambient.svelte
   - id: openwiki-source-47e567cb98956edcb53bcbd3
@@ -20,10 +31,9 @@ sources:
     resource: repo://dashboard/worker/index.js
   - id: openwiki-source-272749880eb665924bb98bdd
     resource: repo://dashboard/worker/photos.js
-generated: { by: "openwiki/0.7.2", at: "2026-10-13T17:09:19.129Z" }
-verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-13T17:09:19.129Z
+  - id: openwiki-source-80cb96fea39761ea7e25c13f
+    resource: repo://tizen/README.md
+generated: { by: "openwiki/0.7.2", at: "2026-12-29T18:01:38.058Z" }
 ---
 
 # Photos and idle slideshow
@@ -54,7 +64,7 @@ The frame's Android 8.1 trust store lacks DigiCert Global Root G2, so it cannot 
 
 This is not a documented Apple API and may change without notice.
 
-`getAlbum` stores `{ fetched, photos }` under KV key `photos` for 30 minutes. When the cached copy is older, a request receives the stale list immediately and a background relist refreshes KV (`ctx.waitUntil`), with only one relist per isolate at a time (`relisting`). When forced or when there is no cached copy and listing fails, the Worker returns the last good list with an `error` attached; if there is no cached copy at all, it throws.
+`getAlbum` stores `{ fetched, photos }` under KV key `photos` for 30 minutes. When the cached copy is older, a request receives the stale list immediately and a background relist refreshes KV (`ctx.waitUntil`), with only one relist per isolate at a time (`relisting`). When forced or when there is no cached copy and listing fails, the Worker returns the last good list with an `error` attached; if there is no cached copy at all, it throws. `/api/photos` answers `{ photos: [], error: 'Add ALBUM_URL to show photos' }` when the secret is missing, so an unconfigured Worker degrades to a clock screen with no photos instead of failing.
 
 ## Serving images
 
@@ -69,9 +79,19 @@ This is not a documented Apple API and may change without notice.
 
 ## On the frame
 
+### Idle detection and waking
+
+The clock screen is driven by one flag, `ui.idle`. `rearmIdle()` in `src/lib/state.svelte.js` starts a timer for `ui.idleMinutes` (Settings → "Clock screen after", default 5 minutes; `0` means never); the timer is rearmed by every `pointerdown` and `keydown` and by changing the setting in Settings. When it fires it sets `ui.idle = true`, resets the tab to `home`, closes Settings, and calls `loadPhotos()` so a fresh slide list is available immediately. The play button in the header (`startSlideshow()`) does the same synchronously.
+
+`exitIdle()` clears `ui.idle` and reloads the current list. It is called by a tap anywhere on the clock screen — the whole screen is a `<button>` — and, on the TV, by any remote key while idle (`dashboard/src/platform/tv/remote.js` gives keys to a covering message first). See [app shell, state and polling](../frontend/app-shell-state-and-polling.md) and, for the TV shell, [the TV app notes](../../tizen/README.md).
+
+A platform shell can also hide the app: `pause()` sets `ui.hidden`, clears the idle timer and closes the message socket, and `resume()` restores the screen and catches up. `every()` in `state.svelte.js` skips its work while `ui.hidden` is set, so nothing polls in the background.
+
 ### Loading the list
 
-`loadPhotos()` in `src/lib/state.svelte.js` runs once at startup, then every 5 minutes only while the clock screen is up and photos would be visible. It is also called when the frame enters idle (`rearmIdle`) and when the play button is tapped (`startSlideshow`). In demo mode it always sets the list to empty, so family photos are never shown. The list is polled only when `photosVisible()` is true: by default that means daytime, or at night only when Settings → Photos at night is enabled (`ui.nightPhotos`, persisted as `frame-night-photos`).
+`loadPhotos()` runs once at startup (so the next slide can be prepared), then every 5 minutes only while the clock screen is up and photos would be visible — the poller's guard is `photosOnce || (ui.idle && photosVisible())`. It is also called when the frame enters idle, when the play button is tapped, and on `resume()` when idle and photos are visible. Results go through `changed('photos', items)`, so an unchanged album does not touch state or localStorage. In demo mode it always sets the list to empty, so family photos are never shown.
+
+`photosVisible()` is `ui.theme !== 'dark' || ui.nightPhotos`: photos are always shown by day, and after sunset only if Settings → Photos at night is set to "Dimmed" rather than "Off". The setting is persisted in localStorage as `frame-night-photos` (default on).
 
 ### Queue and preloading (`src/lib/slides.js`)
 
@@ -79,17 +99,46 @@ Because the frame's Wi-Fi can take seconds per photo, the next slide is always d
 
 - `noteAlbum(items)` runs whenever the album list changes. New photos (ids not seen before) move to the front of the queue; photos removed from the album are dropped from the queue.
 - `pick()` takes the first photo from the queue. If the queue is empty it shuffles the full album. A landscape (`h <= w`) is shown alone. A portrait is paired with the next portrait in the queue; if none is queued, it scans the full album for another portrait. If no partner exists it shows the single portrait.
-- `prepare()` picks the next slide, creates `Image` elements with signed URLs, and waits for `img.decode()`. Only one preload runs at a time; a failed photo is skipped and the next call picks another.
+- `prepare()` does nothing while a slide is already ready, a preload is in flight, or the album is empty. Otherwise it picks the next slide, creates `Image` elements with signed URLs, and waits for `img.decode()`. Only one preload runs at a time; a failed photo is rejected and skipped, and the next `prepare()` call picks another.
 - `takeSlide()` returns the prepared slide and immediately starts preparing the next one. If nothing is ready, it waits for `prepare()` first.
 
-`App.svelte` keeps this pipeline warm: an effect calls `noteAlbum(photos.items)` whenever the list changes, and starts `prepare()` once 15 seconds have passed since boot, the frame is not in demo mode, and photos would be visible. This gives the first dashboard screen priority on the slow Wi-Fi while still making the slideshow appear instantly.
+`App.svelte` keeps this pipeline warm: an effect calls `noteAlbum(photos.items)` whenever the list changes, and starts `prepare()` once 15 seconds have passed since boot (`warm`), the frame is not in demo mode, and photos would be visible. This gives the first dashboard screen priority on the slow Wi-Fi while still making the slideshow appear instantly.
+
+```mermaid
+sequenceDiagram
+    participant State as state.svelte.js
+    participant App as App.svelte
+    participant Slides as lib/slides.js
+    participant Ambient as Ambient.svelte
+    participant Api as Worker /api/photos
+    State->>Api: GET /api/photos at boot and every 5 min while idle and visible
+    Api-->>State: ids, widths, heights, dates
+    App->>Slides: noteAlbum(items) on every change
+    App->>Slides: prepare() once warm and photos visible
+    Slides->>Api: img src GET /api/photos/:id for the next slide
+    Ambient->>Slides: takeSlide() on idle entry and every 30 s
+    Slides-->>Ambient: a decoded slide
+    Slides->>Slides: prepare() the following slide
+```
+
+The slideshow data flow: the list is polled while it is needed, the next slide is decoded before it is shown, and each slide taken triggers the preload of the one after.
+
+### Decoded-size limit and layer cap
+
+`slides.js` exports `limits = { maxPixels: Infinity }`, the decoded width × height budget a photo may not exceed. `prepare()` checks it after `img.decode()` and rejects anything larger, so the photo is skipped rather than shown.
+
+The frame keeps `Infinity`; the TV build lowers it (`dashboard/src/platform/tv/main.js` sets `limits.maxPixels = 3.2e6`). Slideshow photos are stored by the Worker at 1920 px wide, but the image cache can still hold an older, never-resized full-size original — a 12 MP photo costs roughly 48 MB decoded, far beyond what the TV's web engine handles comfortably. Skipping those keeps the TV from running out of memory and still shows the rest of the album.
+
+The DOM is bounded in the same spirit: `Ambient` keeps at most two slide layers (the one showing and the one fading in over it) and `slides.js` holds at most one ready slide plus one preload in flight, so at most two slides are on screen and one is decoded ahead. The TV's own notes record this bound in [the TV README](../../tizen/README.md).
 
 ### The clock screen (`src/views/Ambient.svelte`)
 
-When `ui.idle` is set, `App.svelte` unmounts the dashboard views and renders `Ambient`: clock and date in the Settings clock colour, weather, the next event, and now playing. Slides advance every 30 seconds with a 1.2-second cross-fade, keeping at most two layers in the DOM. The slide layer holds one landscape image or two portrait images with a small gap.
+When `ui.idle` is set, `App.svelte` unmounts the dashboard views and renders `Ambient`: clock and date in the Settings clock colour, weather, the next event, and now playing. Slides advance every 30 seconds (`SLIDE_MS`) with a 1.2-second cross-fade (`FADE_MS`), keeping at most two layers in the DOM: `advance()` appends a layer keyed by a serial, flips it to `shown` after two animation frames (so the opacity transition actually runs), and drops the older layer 100 ms after the fade ends. The slide layer holds one landscape image or two portrait images with a small gap.
 
-`showPhotos` is true only when there are photos, `photosVisible()` is true, and no agent message is covering the screen (`covered`). At night (`ui.theme === 'dark'`) the clock-screen text is dimmed to 70 % opacity and the photo layer to 45 %, so the kitchen is not lit up. If Settings → Photos at night is off, `photosVisible()` is false at night and the slideshow clears, leaving just the clock text on a black background. Any tap calls `exitIdle()`.
+`showPhotos` is true only when there are photos, `photosVisible()` is true, no agent message is covering the screen (`covered`), and the TV app is not in the background (`ui.hidden`). When it is false the effect clears `layers` and returns without starting the interval — the images are released and the interval stops — leaving just the clock text on a black background. At night (`ui.theme === 'dark'`) the clock-screen text is dimmed to 70 % opacity and the photo layer to 45 %, so the kitchen is not lit up; with Settings → Photos at night off, `photosVisible()` is false after sunset and the slideshow clears entirely.
+
+A covering agent message also pauses the slideshow; see [agent messages](../features/agent-messages.md).
 
 ## Tests
 
-`worker/api.test.js` covers anonymous album resolution, preferring edited versions, skipping videos, proxying and KV caching of images, and the rules for small JPEG versus large or HEIC originals. See [Tests](../testing/tests-and-verification.md).
+`worker/api.test.js` covers anonymous album resolution, preferring edited versions, skipping videos, that the list payload carries no Apple `url`, accepting the key in the query string for images (and refusing it without), reusing the KV image cache on a second request, and serving the album list from KV inside the cache window. A second test checks the choice between small JPEG originals, large originals, and HEIC originals. There is no automated test for the slideshow code itself — the queue, preloading and pixel budget are exercised by the browser and TV runs. See [Tests](../testing/tests-and-verification.md).

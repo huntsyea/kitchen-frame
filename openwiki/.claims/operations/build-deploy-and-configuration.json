@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d48aa6627314b23e3febaaf2af659cf8bbd800f6e093004339899d8f3c814be9",
+  "pageVersion": "sha256:a4b9222a836b282c91e19df24611f9485578123a4e6fdcdd71af549a59b39ca6",
   "claims": [
     {
       "id": "claim_ef1b1fedf37544eba6ce52d3bce5fcbe",
-      "statement": "Development, test, build and deploy are npm scripts: vite dev, node --test over the worker tests, vite build, and deploy as vite build followed by wrangler deploy.",
+      "statement": "Development, test, build and deploy are npm scripts in dashboard/: dev is `vite`, test is `node --test worker/*.test.js`, build is `vite build`, build:tv is `vite build -c vite.tv.config.js`, and deploy is `vite build && wrangler deploy`.",
       "evidence": [
         {
-          "resource": "repo://dashboard/package.json#L6-L12",
-          "version": "repo-lines-v1:sha256:5ff6fe370df50458a20b42baebbe3aa62ad8341a3a5071adb84c0c93b3210ec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E2M2JmMDk0ZjUzYTg5MTIzMjc5MjRlMjllMTE5MzIzYjJjOTU5YWNjMDEzMmZhZmEyNzE1MmI1YmQ5Zjg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JiNDRlZWE0ZWNlYzU0YTRkODI2OTU2Y2U2NjdlMTNjNjIwY2Y1MjVjNWJkZTI1NDNlYzQ5YzgyZjMxOTdmMyJ9"
+          "resource": "repo://dashboard/package.json#L6-L13",
+          "version": "repo-lines-v1:sha256:5d1f7eb449b4b78872cb4a5fde64c97b385fbba593a8139e5d9f1deeb485599a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E2M2JmMDk0ZjUzYTg5MTIzMjc5MjRlMjllMTE5MzIzYjJjOTU5YWNjMDEzMmZhZmEyNzE1MmI1YmQ5Zjg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE0ZjEwMzFlNWI5MGEzZTg0MjdmYjQyYjVhYmJhNmE3M2Q5OWFmMGY4YzhmMjE3MmU4YzgxOTZlNzA3ODI0OSJ9"
         }
       ]
     },
@@ -66,21 +66,25 @@
     },
     {
       "id": "claim_a57406e6bd1541ca8c16c54b94ebe112",
-      "statement": "A scheduled GitHub Actions workflow runs OpenWiki daily (and on demand), removes transient run state, and opens a pull request with the wiki changes, failing the job if OpenWiki failed.",
+      "statement": "A GitHub Actions workflow runs OpenWiki daily at 08:00 UTC and on demand: it installs OpenWiki, removes the transient openwiki/.run.json, opens or updates a \"docs: update OpenWiki\" pull request, triggers CI on that branch, and fails the job if OpenWiki failed.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L94",
-          "version": "repo-lines-v1:sha256:c845cbc0d5a61ab3f5819d9040cc7bc27c85c03a86b1cfc82eafb7cddf6a0a3e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDI3ODdhZjZkY2MwODM0ZGUxMjFjYmIxY2I5NWY5NDU5YjcyMWVhYjAzNDlmMTA1MDFiOTk2YzFjNzdmZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/scripts/prepare-openwiki-update.sh#L1-L19",
+          "version": "repo-lines-v1:sha256:3017bae0e5f54b3a7a24ae4e0e2beb064bece1c0aa1749c792d5b81613adcfd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc4M2ZkNDIyZGFlNDNjMjBhYzFmY2E4MTRhNjFmMWY2NzkxYTM3YjI3NTQxODgyNzNmNTg1ZGU1Yzg3ZTUzZDkifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L102",
+          "version": "repo-lines-v1:sha256:dbe7ff635179f9c3c58a787511bac03331dae431d1f0373d5a6c5da7ccbe8c6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNjAyNzg3YWY2ZGNjMDgzNGRlMTIxY2JiMWNiOTVmOTQ1OWI3MjFlYWIwMzQ5ZjEwNTAxYjk5NmMxYzc3ZmZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNjcxOGYwNjdiNWU1YzFmMDk5MWE2ZTc0NzI2ZmUyYTIzZDI2NDM0NWUwOGU0ZWFkMDRmYWY3M2MyN2VkNDQzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
     {
       "id": "claim_b2f299c51e0b497daf6fd5943b577cb4",
-      "statement": "The OpenWiki workflow uses Ollama Cloud through the OpenAI-compatible provider with the OLLAMA_API_KEY secret and an OPENWIKI_MODEL_ID repository variable defaulting to kimi-k2.7-code, and skips every step with a notice when the key is not set.",
+      "statement": "The OpenWiki workflow runs Ollama Cloud through OpenWiki's OpenAI-compatible provider with the OLLAMA_API_KEY secret and a model pinned in the workflow env as OPENWIKI_MODEL_ID (deepseek-v4.1-flash:1214), skipping every other step with a notice when the key is not set.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L12-L57",
-          "version": "repo-lines-v1:sha256:6cec92ddff0d60ddd8429329c7992ccd9def9258d1e2cf537b16276e6b40e975:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2ZmMGQ0OGMxODNlMmNjZmM0NjVhYjcxYTU0NDVjNTdmOTIyZTRlZGE0NTI1OWMxZTFjMzhmZWY0ZGExMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYjA2NzUzNmJhYTc4YWQwMWNmYjFlYWM1MWU2OWZlNmM1ZjRkZTVhYzI2M2NlOGIwNDM0NGQ2N2IxYWIxNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjdkMzdmYjI5NzM5OWZlYTJhNWNlZjFjYzQwMjhjODk5NzlhOTA1MGE5Mjg1NmYwZDk2ZTFjMThiYTE5YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MTQ3YTkzYWIxMzA1ZDEzN2E0MjdjZTNjNzM4MWZlM2NhY2VmYzkyYzFkOGJmNmVhZWVlOThiMDc5Y2U5MTcifQ"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L18-L60",
+          "version": "repo-lines-v1:sha256:a2c83f02ce62c941847f6389df33260f8944fe60465fe1530f22b469a5efcace:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiY2ZmMGQ0OGMxODNlMmNjZmM0NjVhYjcxYTU0NDVjNTdmOTIyZTRlZGE0NTI1OWMxZTFjMzhmZWY0ZGExMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzNDA0Nzk1NjYzZTRmOWE1OGFjYWUzNjJmNWU3N2VlZTI4NzRjMGZmM2Q2N2JmODVjODAzNmVjNmY4MGU2MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZjdkMzdmYjI5NzM5OWZlYTJhNWNlZjFjYzQwMjhjODk5NzlhOTA1MGE5Mjg1NmYwZDk2ZTFjMThiYTE5YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1NmU4YmI2OWNkNWQ5OWI2MTg5Yzk0NmJhNjQwNmFmYTE5ZTljZDAwN2UwMWZiOTMwYzFiYzVkYTYyNTFkNTcifQ"
         }
       ]
     },
@@ -135,10 +139,84 @@
           "version": "repo-lines-v1:sha256:9c0a8eb3d54e0d31c7bf665949cf6703014110821b266ea68817b38f18c60e2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA1YzUyMjRiNmE0YjMyMDk2MDRlNzU4MjU0YWFlZGMwYjNmZWQzNWFkMGZlNjg2ZGVlM2IyODlhZDBlMGJhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ1N2I4ZWE4Y2FhOTBlODczNmJlNzkzNGI4ZTVhMzhmYzk3NTNkOWQ4OWE3ZmM5YTIzZWE2ZWI4NmQ2YTFmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhhMmYxYmM0MjIwNjk5YTdhMDg5NGQ3MTcxNDQ4NjYwZGU2NGQ1NmRjOTRmMjU2ODU4MDA1NTc2ZjkxNGU5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmY3NzcwNDAzZmQ0ZTk2YmNiNWJlNjc5M2E3M2E1OTU1YWI2N2E2NjRjOTBmMmY1YTgwMzI1NzRhZWZhMjUxYiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0aab027681c847f4ab18f658a1d61c4e",
+      "statement": "The dashboard has two Vite builds: the frame build (vite.config.js, targets chrome106 JS and chrome61 CSS into dashboard/dist/) and the TV build (vite.tv.config.js, root src/platform/tv, base './', target chrome76, single classic IIFE script, legacyCss rewrite of :where() and flex gap, output dashboard/dist-tv/), which tizen/build.mjs consumes.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/scripts/legacy-css.js#L1-L8",
+          "version": "repo-lines-v1:sha256:fec0b8e860d11b8cb2448c33f705d3768d19edf82bcc7807f6476180c2f526bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMzNzNmNTZhNjBhZDk1MjA2NzI5ODQ3NzFiZDljYmM2YzBmMzEwZTFlY2Y4NzYzNmUzZGI4MmVhNDliMjZlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBmMjhmYmI5MmZhOGFhYzhkZGFhNjA2NjJjYjBjYTkyZmIyMWMyN2IyMzAxNjMyZjQzZDg0MTYzZDJlOTE3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcwNWYxNzBiYzU5ZWQzZGIzMWFlODZlYmY4NTRjNWIxNzFkNjU2NDQxZDU2ZTc3ZTg3MTBhNzkyOThiYjI3ZSJ9"
+        },
+        {
+          "resource": "repo://dashboard/vite.config.js#L1-L16",
+          "version": "repo-lines-v1:sha256:f70aabeb405d502d98eae5bbb33732b431a8bf3b139a09619006343763183ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDAyMTI3OTkzMzU4NzY1OTg0Mjk3ZGQzMzgzNWUwMGYyMjc0MjRjYmQ2NGMyY2JmMDJjYjcxMTQ1Y2ZmMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L27-L41",
+          "version": "repo-lines-v1:sha256:d34bbb8bb6645b125cf85e861a85e97368f7d06952f44b2d38549da92e06521f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyY2VjYjE0NGE0NmY1ZGNmMTJhNjE2OWZjZWVkNzY5NWU4Mjk0YjA5MGRlNzZmMzY2MWNkZDAyNDkzMDAxNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMDRkODYwMWFhYjlkZWIxZDgyMTUwY2ZiYzA4M2IzZWY0YWFmYTAxYmMwYzBkYWE5N2U3MDY2MjJmYzlkYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L54-L56",
+          "version": "repo-lines-v1:sha256:46130965c11c26750b9bf4da7f7bddbe7c726fbad62920fad9f7c610f28e3091:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0OGEwNTMwZjk5ZjFlOTkyMGU0ODgzN2NiMDdmZGI4MzJjZDJhNjQ4ODkzOWY2OTU5Zjg4ZWZhY2M1ZjliMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2EwMWYxMzkzZDY5NzExYjM4ZWEyMjY5YzVjY2U5Y2YxYjVjYzhiNWYyYWQ0ZjIzMTYxZTc1MWMzYjNlMmI0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTM5YTAyMzU1MTE4ZTgyNzA3YmQ3N2Q3ZmZjNzZiNmQyNDNiNmJjZWViZGY5ZWRhNGVjMjA1ZTkzMTJjZjRmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmRjYjhkMDU4ZTRmZTVhOTc2ZGM1Y2EwODk0ZmJmNjA4NzRmZjc3ZGYyMmQyZDMyOTgwMjYzZDc2YzA1ODQ3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e59d2f8620a940de99146c192a3447c5",
+      "statement": "kiosk/build.sh builds kiosk/build/frame.apk without Gradle using the Android SDK command-line tools (JDK 17, build-tools 34.0.0, platform android-34), targeting minSdk 23 and targetSdk 27 and signing with the local debug keystore created on first use.",
+      "evidence": [
+        {
+          "resource": "repo://kiosk/build.sh#L1-L53",
+          "version": "repo-lines-v1:sha256:183545f4e37a0487f39bcf8e44f4ea908da69f61575afe5796ae6fee3b3fdce7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2Y2FmYTA3OTIxNTE3ODU5MTYxMmE1NDgzNGQ2YWZiZjA3YTI1MzQ4NDc4NzA2ZGNjNzI4MDJhOGNkYTU4ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_19413ef6c5e4444f8e30a96c01600133",
+      "statement": "CI runs three jobs: openwiki-guards (bash -n plus the python unit tests of prepare-openwiki-update.sh), dashboard (npm ci, npm test, npm run build and npm run build:tv on Node 22), and kiosk (SDK packages, kiosk/build.sh, and upload of kiosk/build/frame.apk as an artifact).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L1-L59",
+          "version": "repo-lines-v1:sha256:e6580435faf416115e0218af158469a5fe6ba2f6b23ad5be72df776afd23b113:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmQwNGZhNzkyMDQxYWEwNGMxY2ZmYjZkN2IxNWFkYTc1N2UxZGU4OTFlNDY2MzFmYmZmYzU2YTFhZThmNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64c36d7b50d445c5ad13f848e26bbb78",
+      "statement": "prepare-openwiki-update.sh stages openwiki/, AGENTS.md, the workflow itself and CLAUDE.md when present after deleting openwiki/.run.json, discards an unsuccessful run whose only staged change is openwiki/.last-update.json, and otherwise keeps interrupted metadata when durable output exists; these rules are covered by test-prepare-openwiki-update.py, which runs in CI.",
+      "evidence": [
+        {
+          "resource": "repo://.github/scripts/prepare-openwiki-update.sh#L11-L41",
+          "version": "repo-lines-v1:sha256:0114e722ca93c71ae3ed1927d913596e6425ed4410789a88a985119d4a68395e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMWFjNGE2YmM4OTBjNTBhMGEwOTAyOWNmZmNjOTY3OTdlYmViZTMxNGFiMDAyNDc5ZDE0ZjQxNDU1OWI0YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiM2E1YjIzMDA2Y2I2NzgxOWQ2NWQxYjVmMWM5Njg2NzE0MGQzOWE0ZDgzM2RiZGJiODc4MGU0ODA2YjBiNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/scripts/test-prepare-openwiki-update.py#L55-L131",
+          "version": "repo-lines-v1:sha256:034c8a7c80068de1d3bae1523c32098b77eeefaa5f559b3bde6b24951bcf0e49:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMWI3ZmEyOWM0ZDdlNDg3MmNlNWUyODE0NTFiZDBmNzQ4ZjAyOTA0MDVlOWVhNzMyZjdmOTczMmFmZTcxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMTJjOTA0ZDhjNDg3ODMyMWFkYWI1MGE2YmYzOGNlNmUxMzNhNWEyOWFhYmNmZjMzZGY4NDhkMzY1ZDk5YzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZGNjNzc1MzgxYWRhYjJlOWM0ODFhZDUwYTE3ODU5ZjBmN2YxYmY3MjdhZGE0OGVhYWViZjFjODkzM2U3ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwMjY5NzZiOTI4ZmJjYjU3NjJhZDBiZWYyYzM4MTViNDMyNDRiZDlkMDYwZGRkMjhiM2U5NWNjZmIyNTQxYzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abb78d96b6a24c4b863ad834f66fef4d",
+      "statement": "The TV package build takes its configuration from tizen/.tv.vars (FRAME_URL, FRAME_KEY, optional HA_URL/HA_TOKEN, FRAME_DIAG and TV), rejects a non-https FRAME_URL or its absence unless --demo is used, and bakes the Worker origin, key and a matching access/CSP list into the signed package.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L36-L52",
+          "version": "repo-lines-v1:sha256:44bee98dd518b11ca2ebbca8acac0c97898c2f52ce6eca9122a3651acc6888fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwYzY3NjAxN2E3NzNjOTBiMGMzZDg1Yzg2NTgwOGQxY2QxY2M5MjE5YTNiOGE3Yzc4ZWU1MjVmMjRmNjY3NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MDlhODQxMTljOWNkNjFkM2NmZjM1M2NkMjUxOTRiY2YxODI2N2JmYWMxMzUwNzYyYzQ0ODliNTViMmU5ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwYjY1NzBmY2FiZTllMWVlNzk2ZmQzYmE3MTAxYzI1NzljOTA4YjkwMmEzMmVjNjQ2Mjc5OWI1YjAyODk3ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNTYwNDkyMGM2ZDcwN2M2ZTYxOTcwZTY1MmI2OWM2MDhhOGViZTZkOTNmZjU5ODFiNWZkNTZkNDk3YzM2ODgifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L68-L98",
+          "version": "repo-lines-v1:sha256:0e6fdc6b8786cfed30080a7938e212fa4249f4222c9d8164b94be1375048e49d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzY5MWRlNTIyOTUyMDg4NjhlNDIzOGRlOWM1YTg3YTE0MDg4NzE3YzM1MTI5MTQ4NTM5Y2Q3YzgzYTcwYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5ZTk0MDQxYzdiODMwOTgzYTZjZjZmZmI4MGNhOTViMmZkYzhiMzczMDFiMDM5NDRkNjZhODk0YWI0MmVjZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYzczZTdiZDZkNWVmNDc4YzlmNTViMGNkNzhkNGE0ZDU1MWIzNTQxNmNhODU2ZjhhN2IyYmY0Mjc1MWQ1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhYWEwNDlhZDNmZjlhNGRjYzQxM2FkYzk1NmI3MjhlNzM3NjRlNzE4N2UyMDgwMjVkMTJkNWU1MjYzOWYyOGUifQ"
+        },
+        {
+          "resource": "repo://tizen/tv.vars.example#L1-L12",
+          "version": "repo-lines-v1:sha256:b4bd05eed0fef5903e7a3e6c921a4d5e1949b0f51239db01eae0367eb3c63b84:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NGI4YTdkYmNlYjJjN2RhNjNmZmZhYzFjY2FhNTIwYjBkNDU0YTJiMDYwZTZjYWE2ZjI1YzM1ZmZlMTMxNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyNzhlYWMzMzYwYjQyMTczMmUyZTQ4OWIyNWJiNDc2OWUyMjM2YTM0MGUyYTA4MTdkNDAzNTI3OGRhMTQ3NDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

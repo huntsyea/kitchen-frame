@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:854c07d1c8ea330caa61b5291aa1f64ed1bdc0e41799c3b05546c8391abd7366",
+  "pageVersion": "sha256:f651e25fd60c17f9c686822b5bb3fc3dfd3caf5ec9a35dd12bee02d84e50134e",
   "claims": [
     {
       "id": "claim_68b59aac840745c08a8360e1022dd4d0",
@@ -77,22 +77,22 @@
       "statement": "The slide queue puts newly added album photos at the front and drops removed ones, shuffles the full album when the queue empties, pairs portrait photos side by side, and shows landscapes alone.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/slides.js#L9-L37",
+          "resource": "repo://dashboard/src/lib/slides.js#L13-L41",
           "version": "repo-lines-v1:sha256:3298f5ddcf1392336c6c43b2668e39fa963e9256a95b21cae7b613ede13671ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NzQ5NDBhZGY4N2NiZWFkMTJjMTc4MTc2Zjk2MDIxNjUyYjZmOWM4YWI1ZTdjZjY2MWQ2NjE5ZjNiNTQ5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MTVlNzg5YTliOGVlMWQwYTA2OTI5NDc2NTJmOGU0ZTNkM2Y3OWMzMmQ5MGI1MWE4MDA2NTQyY2MwODEzNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZDllZDVmMzZjYzZmOWUxNjYxOGU3N2NmMzVjZDgxYjU4MTFkMzhhNzc5ODQwMTIyY2ZhMTQ0ZDdkYjhhOTAifQ"
         }
       ]
     },
     {
       "id": "claim_1ca7bff1cf1e478e9ec1d3b34da8ca45",
-      "statement": "The next slide is downloaded and decoded ahead of time by prepare(), with one preload in flight; takeSlide() returns the ready slide and starts preparing the next. Background preloading begins only 15 seconds after boot, outside demo mode, and only when photos would be shown.",
+      "statement": "prepare() downloads and decodes the next slide ahead of time with one preload in flight, doing nothing while a slide is ready, a preload is in flight or the album is empty, and rejecting a photo whose decoded pixel count exceeds limits.maxPixels so it is skipped; takeSlide() returns the ready slide and immediately starts preparing the next. Background preloading starts only 15 seconds after boot, outside demo mode, and only when photos would be shown.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/App.svelte#L30-L37",
-          "version": "repo-lines-v1:sha256:3d92497e87b503434a860d7c26c93676e31c3d491b09e6272bc6e1f117327c63:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA0NTdlYTI5MWM5N2FmNjYzYTBkZDM1NjY2NzNlZmY1MWQ1NGFmNTUyOGIyNDlhODA3NzI1OGQ4YWRjMmZiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjg4Y2MxY2Y5MjE5OGEzNzIxNzdiYWUzNTQ3NmU1YzA2NzY1ZmUyZjUxMjJkNTFhYzdhMzFhMjNlY2JhMjA2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdmNDYxZjY1ZTFhNDQ0YWZkYWYzZTZkNzQ5OTc2ODY4OTk0OGZkY2QwZDc5MTg0NzE2OGEzYTk0NDQ1MjEwYyJ9"
+          "resource": "repo://dashboard/src/App.svelte#L29-L37",
+          "version": "repo-lines-v1:sha256:435f7e6d84d582afbb5303a3eb00e90dfb8790d07f2a2e4edc6716654abb4368:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYzOTExODZlMzhlMTQ3MDcwMzJmYmMyZWQ3OThiMjg0MzljOWQ2MDlmNjdhZTlhMmY0NWVhZmNkNmJhMjQ5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FlYmJiZTM2MTUxYWNhMWQxNjBiZjYwM2EzODI2MjJiMTg4YmRkOTAzM2FkZGRiMThjYTgwZGFjNTJjOTdlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDdmNDYxZjY1ZTFhNDQ0YWZkYWYzZTZkNzQ5OTc2ODY4OTk0OGZkY2QwZDc5MTg0NzE2OGEzYTk0NDQ1MjEwYyJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/slides.js#L39-L55",
-          "version": "repo-lines-v1:sha256:a7a3e6d8760b159ce7f9650465719cbd13b3faa3b304dae08f6310450e59a9be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTJiNzFjNTZhOTQ3MmIyNjk1NmMxMWZhYmIyNmUyZmIwMjAzOTk0ZjZmYjQyYTk1MGJmZjExM2YxZjNjMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NWZkZWM1MjdjZjM4YjI0ZjQ5ZGQ5ZWVjMDI5YWI4OWI0OTBjNjQ3YjAzODgzZjRkYmFmNTIzNjgxMmVmMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://dashboard/src/lib/slides.js#L43-L63",
+          "version": "repo-lines-v1:sha256:23cbe39b66d7024081f1f7a96feb5c2e68565537648e9678c9480933bb8de1ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjOTJiNzFjNTZhOTQ3MmIyNjk1NmMxMWZhYmIyNmUyZmIwMjAzOTk0ZjZmYjQyYTk1MGJmZjExM2YxZjNjMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NWZkZWM1MjdjZjM4YjI0ZjQ5ZGQ5ZWVjMDI5YWI4OWI0OTBjNjQ3YjAzODgzZjRkYmFmNTIzNjgxMmVmMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -101,36 +101,156 @@
       "statement": "The photo list is polled once at startup and then every 5 minutes only while the clock screen is up and photos are visible; it is also refreshed on entering idle and on the play button. Photos are visible by day, or at night only when the nightPhotos setting is enabled.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L119-L131",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L120-L132",
           "version": "repo-lines-v1:sha256:a9a99358d4bfea15303a70ac3836e6798e33f55e90d3f8e81aee00afc2d82465:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MGEwNDBmZGI4M2EzNGM5YmZhMTM3YjczNmYwMzRmYjQ2MjkxMWFiOGRhMzJlZWY1NzYxY2JjM2FlOTkzM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YTk1YjkyNzZmNTEzMWU1ZGJmNzczZWRlZjg1ZDRjMGJhNDVmM2Q3NzdlMDQ1ZDNkNzI1ZGNmMmFjYmFmNDgifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L290-L303",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L295-L308",
           "version": "repo-lines-v1:sha256:735a1ff6a16b33697acf699e3aba1bcc235504ab1b23a82ace118858d1781602:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZTAwN2QwZDg3M2MwNjFkYTMwOWExMDcxYTEyZmMxMzdhMTI1N2ViMWJhMDc1YzEzYWE0YzA4NDU0ZjBkNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYjdlMDRmODNmNmQyYjZmY2UyMjYwOWRiNWVjYzE3NGU1NzM4YTQxOTNmZmZhZjZmZjdjNDM0YTYzNjA3OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3ZDljYWVhOThiOWYzZTNlNjdhYmQ4MzVlMTIwYTVhNTA5OTQ1NGM3MWVmY2E0NTY1YzMxNDc3ZGIyZGY3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZDU4ZTE4MzI4Mjk0ZDMyYTM2MjY4NDIwYTFmZjViNjM0ZjU3MDY5Y2RlMDc5Y2QzMDY2OTQ2ZjU4ZWZiODUifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L316-L325",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L346-L355",
           "version": "repo-lines-v1:sha256:01abdaa0e926196367669468dbb43370bf7370a37ada7535ff4393c87a8892b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMjUwNjNmYTBhYjMxNDdkNGVhYmUwZTVkOTM4MmE4NmMxODM2YWRhMzhkMmFhY2UzNWIwMmJiMWM0MzhjYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiY2Q1YWVhYTNjYWVhMTJhMWNhYTU5MGNlMWMxNDc4MDZlNjc0YjgyN2RiZDA5YzFjYmU0Njg0NmNhZjdjNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3OWRkYmUzMDNjYTUyZmM0MTA3NzBmYTRjMTFjOTY0NTIwM2EyODVmM2IwZWFjM2FiODkxZWRmYmUzYzgxYmMifQ"
         }
       ]
     },
     {
       "id": "claim_dad9acca8f754077a954845e8a16fd38",
-      "statement": "The idle screen cross-fades slides every 30 seconds with at most two layers, hides photos when they shouldn't show or a message covers the screen, dims text and photos at night, and unmounts the dashboard views while idle.",
+      "statement": "The idle screen cross-fades slides every 30 seconds with at most two layers, releases the slides and stops its interval when photos shouldn't show, a message covers the screen, or the platform shell is hidden, dims text and photos at night, and unmounts the dashboard views while idle.",
       "evidence": [
         {
           "resource": "repo://dashboard/src/App.svelte#L58-L74",
           "version": "repo-lines-v1:sha256:0343a60182a2ab0e8d3a7f7ec5bb75f60a507f5cb6bd1e38982ba469707f1765:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3YTMwZWE3ZWRkMzg1ZWU4MDg3NmNmNmU2NjYwMGJiYWNlOTRlNWY1YjQ1ZTA4NjJjYzRhMDJiMDQ5NzU5MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YzRlODM4OTcyZWQ0ZTdhNGE1MDM3N2EyOTM3NjdkODE1YmMwZjIzMjdiOTA2Yjc3NzE4YjMxZjU3ZTJiNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzNDY4YzRiMzc4ZTk4ODlhYjA5MjQ0NGY1YTZhMTVkY2Y4OWEzMGM3ZjgxYTU2MjA3YmJmYjE1N2NiYTAzNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MWE2YWYzZGVjYjVlODI4ODZhNGI1YzcwMmM3ZDI1NzYyMGM5NzkwZmVmZjVkZmUzODU2YTNmYzI0ZjdmZmMifQ"
         },
         {
-          "resource": "repo://dashboard/src/views/Ambient.svelte#L1-L103",
-          "version": "repo-lines-v1:sha256:ea95f83d5c2f739b3613ed38f9a4edbb0983de563e6f126d033e0d371a9c14db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjZjE0YTMyMTIwYzAzNGVhZmM3NmQ0MTM4MTY2YmViOGM3YTk2OGEzNjMzYTAwMDhlNzRmNDA2ZGQ5ZDIxMjZkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiNjllMjQwNjRiYTA1ZTQ5YWY4MjBkOWM1NDU5M2MyMDJmMGY3ZTk4ZjFlOTNhNjY2OWNlYzc1YmI0ZWJiY2VkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MSwiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0YjkwMDQ1MTRkZDhiYjUyODdiNThlMzg1YWUzODcyYmI5ZWU3Yzg5ZTYxYzBjNWZlMWFiODUwZmVhNTY1YTU3In0"
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L21-L43",
+          "version": "repo-lines-v1:sha256:5c361a26b05f5c5ce3149c7d4c94556727d154a3635717652914d4c38bb7c092:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiOWM1ZTE3YjI2YTZmYWQ5NDM4NGJiMWRjY2ZkOGJkYzVlYzY3OTQxNzc4NDMyMDNjNTM3Yjc3MThjZTUzNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyM2ZhMWVhZjZmNjBmN2NhY2Q5YTNiNzA2MzBhNWI2MTBjZmEzMzBjYmEyNGM5ODk3OTVmZDMxNDFhYzVkZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjA2MGQyNmU0YjNmYWU5MjhiOTIzM2M1MGZkYjg0ZGJhZmUzMzM0MDA3MTYwNjA5ZGQ4NmJkYTQ1NTVlOGIifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L89-L90",
+          "version": "repo-lines-v1:sha256:5da73d54b144f43b5e41793d7b53f93b67b127cbb5e6cc34a8e7320c87b159f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMzNjYwZmUwZDUwZTg2MmIzMGFjMWQwNGU3ODM2MGQwYjk5YTRkM2FhNzlmMmJmN2ViYWEzZTk3NTE5MTlkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI4NmM2ZDAzZGY5Njc5NzM4YWRmYWY2ZTYyYTczZDZiNmJlY2UzOWNlYTY4YjM1NGRmOTkwM2U3MTMyMmVlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE0ODJhYTE2Mzc5YWRlMjI4OTBlZTI4MDM1MWNlNTJlY2FmNzJkNDJhYTNjMjU1NmY1ZDhlYjQwMzBhMmY0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVjZTBiZDY0NzgwNTI0NmJiNzYyODY4ZmI0ZGFmNDQ1NGEwMzFlMTRmNzQ0YWJlN2Q0NjEyMjNiNDM5ODY2NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f02e43c3d7b4625952ef04994322b65",
+      "statement": "Idle is armed by rearmIdle(), a timer for ui.idleMinutes (0 disables it) rearmed on every pointerdown and keydown; entering idle switches to the home tab, closes Settings and reloads photos, startSlideshow() does the same immediately, and exitIdle() — triggered by a tap on the clock screen or any TV remote key — clears the idle flag and reloads the current list.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L312-L316",
+          "version": "repo-lines-v1:sha256:7ed9cd801232e1a5e44fb737a587c54056d302a19586cfc2ad48a452882f92cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg2MzdhNjlmMmRkMjE4YzFmODRjYjlhODA5Y2YwYjZiYmFlYTc5MTlkMzYzZDMyOWM3OGZkYzA4MTQxNDg1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVkNThlMTgzMjgyOTRkMzJhMzYyNjg0MjBhMWZmNWI2MzRmNTcwNjljZGUwNzljZDMwNjY5NDZmNThlZmI4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQ4ZjFkMDU5MDhlNTMwMmI2MTIzNGRhNTgwOWRiMDg5NDI1NTBiMjFjZjdmOWNhZDUzYmJjMWQ1MzIwMGJjOSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L33-L47",
+          "version": "repo-lines-v1:sha256:54a97bf8389ea60ab5dc611a87619c9ebd09ec202e1c305c808a21088bbae752:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YjI3NjBmMmRkMzlhYWRkMTUwOWU2M2MzYjMyY2VjMzA1NGIzMjNiYWRlMGE3M2JjY2YzNTRlZDU0YzNhODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwNWU5Y2ZhZThjZTZkMDBkNmM4OWMzMWNhY2Q5NThkMGJjOTc2NTJjMjFhYzJlOGFkNWUyMzAwZTVjMGFlZDkifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L342-L360",
+          "version": "repo-lines-v1:sha256:d5ba8cc1ae74cecb9eb23cf341e8261893771785a1c86715484cd29d6a15c2c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMjRlOGRkM2M3NGJlN2Y5N2E0ZmNlZjIxMGUyODRhMDlkMzEwMzkwZTk1YmVmOWIwZDU1ZTQyODU4ODMwOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L164-L172",
+          "version": "repo-lines-v1:sha256:e62030128e755b6436945ce0e32c7622b2bf0fd8d5d21b4edbb221e21a1897ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk5ZWMwOGFkZDQxYWE3NjU0ZTIzMGFhODMwODUyZWUyM2JkMzBlMmRjM2E1NzQzYjZjMDdiZDZjMjZjYzM2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2YyODJmYjEwMDFiYTk5MGNkNDMxMDdiMGQ2ZTg5NmIwODU4OTFhY2RkNmRlZDhjZDllNWNiOGRhMmQ2M2Q0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M3MGJjODA3ZWQyYTVlZTBhZWY2ZmUwZTY0M2Y0MTY0MzI3M2Q2YWFmMDI3ZWZlMTgzZDg1MTY1M2VjOGU3MCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L46-L46",
+          "version": "repo-lines-v1:sha256:9c604ae1ec0d5115454a49a0384bd2325ccb7893e61f23fead1018852781ff26:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2MDRhZTFlYzBkNTExNTQ1NGE0OWEwMzg0YmQyMzI1Y2NiNzg5M2U2MWYyM2ZlYWQxMDE4ODUyNzgxZmYyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2MDRhZTFlYzBkNTExNTQ1NGE0OWEwMzg0YmQyMzI1Y2NiNzg5M2U2MWYyM2ZlYWQxMDE4ODUyNzgxZmYyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTliODA5ODU0MGI3NzBlZTk2MWVkZTdkMWE5N2Q2MDNiYTIwODRlNTU5NmEyNGM0Mjc3NzkwMDViZDNhZTM5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNmZGY3YTY2ZjFjZmYxZDg2M2I5MjNkN2IwODNlMWEyMTZmODgyMmY1YzcxMDM1YmRiNjY1ODdjNDVjZmYxNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_02900857d1eb430bbd1fab33079ffb06",
+      "statement": "A platform shell that goes to the background (the TV app) calls pause(), which sets ui.hidden, clears the idle timer and closes the message socket; while hidden the pollers skip their work and the slideshow releases its images, and resume() restores the screen, catches up and reloads photos when idle and photos are visible.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L264-L270",
+          "version": "repo-lines-v1:sha256:f5a9138e49661a7aadc1610127274d06533fa6b830fd8083ecb8103ded9b87f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNmODlhZjdhZjg2Y2QwZDlmNDI3YWZjYWMzYTBjNzAzMTk4MGU2M2ZhNzU3YzBiNmRhMzhkNmQ1NmFhNmNiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODYzYWZiODYxZTkzZTMwN2Q3YTZmYjg0ZWQ3ZjI0YTkzNzViYzc0NGVjNzE5YTYwMTczOTE2YjI1ZGQ3ZGFkNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTliODdjZTc0YTdjNTU1OTAzN2MyM2Q3Mjk1NzlkMjk3YjhmNzQ2ZmMzYjZkNzQxMTQ2ODJjZjkyYzJmM2FhMiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L318-L340",
+          "version": "repo-lines-v1:sha256:75a18db63655d96e1335ad542b847b0d6fb9992a84e5293dead6e1c5d1e8c16b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2Y4NzI0NTM0NzNlZWM5NTE5MzVkYjgzOGY2ZDg3OTdkMTZlN2E2NDVlMmY4YmJlZWRiZjkwMTk5ZjljZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/lifecycle.svelte.js#L21-L25",
+          "version": "repo-lines-v1:sha256:93c109c8ef6cb7d96295424e5d52f2e12f564ba8a30ae99e37c89e3de0072be0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZlNWM3ZjJiODBjOWJhNmY3ZGE0NjM1YzRhODlkYmEzNTJkMDk2MTI3M2NhMWU5ODAyNThkMjk2MmZlYmQzMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzY2N2Q3MDZmOThjNTc5NDE4MDM5MDExMTgwYTMyNTg5YTBkMjE2MTZmZWQwNmYwNWUyMjg0YWEyZWU3NDljMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UzNzgwZDMzNTU3Y2U5OWUzMTcwOThhOGJmYzJmYmY5ZjFiNWNiMDMxN2RiODM3MGY1NWE0ZDM4YWQ0MTI4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L21-L21",
+          "version": "repo-lines-v1:sha256:6b9c5e17b26a6fad94384bb1dccfd8bdc5ec6794177843203c537b7718ce5351:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5YzVlMTdiMjZhNmZhZDk0Mzg0YmIxZGNjZmQ4YmRjNWVjNjc5NDE3Nzg0MzIwM2M1MzdiNzcxOGNlNTM1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5YzVlMTdiMjZhNmZhZDk0Mzg0YmIxZGNjZmQ4YmRjNWVjNjc5NDE3Nzg0MzIwM2M1MzdiNzcxOGNlNTM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTIzZmExZWFmNmY2MGY3Y2FjZDlhM2I3MDYzMGE1YjYxMGNmYTMzMGNiYTI0Yzk4OTc5NWZkMzE0MWFjNWRmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThhODg3YjRhNWY5MjA5NWFmNDQ0Y2Q1ODAxM2E3YmQ5YTIyZGY3MzQyYTNmMDNlNjIyMDZhOTQ2MGUxNzU1NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_51bfe89d0b614215a173f5faab723353",
+      "statement": "slides.js exports limits.maxPixels as the decoded width × height budget; the frame keeps Infinity while the TV build sets 3.2e6 so an older, never-resized full-size original (about 48 MB decoded at 12 MP) is skipped instead of exhausting the TV's memory.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L8-L11",
+          "version": "repo-lines-v1:sha256:a58286c9356bab04b3a28f9c22c7c5730e181378d8a31041de9e2d1524fd663d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMwOTExNGY1MzExNGJiY2NhMjdkMzdiZmY3MzcwYjk0YjRhNThkZjcyZWYwNzIyN2JkY2QwMjZmOTNmYzIwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5M2M4ZTlkMDI4NGJjZWRlYjQ2MmU1YzQxZWMzZTZmMzYwNGYwNzI0MzRkNmEwNjMwNjZjYzc4Zjc0M2NlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWUyODYzODRjYjFmZjc5MTUwMDQ3M2RkYzY0YzM5YTQ5M2MxYzlhNWVlNmQ2NjU4YjA1ZDQ1YjU2OTAxOGQ1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIwNTBkYWQ3OTgwODgyYmFlM2JlYTc5Y2EyZTdkM2QwMjQ0ZDkyMzRiMDU2MDA4N2UyZmVlZGQwMGQwOGI3YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L29-L31",
+          "version": "repo-lines-v1:sha256:c21eceb1c39def25436d44f7be2384adfbecefd0d36b9142b02968d46ff2ed12:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmNiYjk4OTA2NTlkNjBmYzE2MWVkOGRkZjZjMzkxZGE1ZmUxYjQ5ZWQ0YjU5ZWMwZWNjNWFiOTM2MDRiODJmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGUwMmI4NDYyZGM0Yzk4NTU4MGY0YzAxYjY1NjEzZjJjODVlNzM2OTBlOTgwNDdhMDYwN2RkZGE5NDIyNDFiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjczYmNkYTZmNGZjOWExNTgyMmFkNjY1NzM5NDUxYTYxNTI4ZThkYTZmMTc5YzI1YzIyYTdhYjkwMTc3YWQ1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjhkZGU2MmYzODM0ZTY2M2FlOTE3ZDMyM2QxOGIyNmJjM2FmNzVmMzBiMDZlZjVhMDg4MTEzMThmMzRmOGI3OSJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L75-L77",
+          "version": "repo-lines-v1:sha256:aff077afa30765334a9901d761f447667d49e78f4be02524cdb65737d2b44243:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxZmU4ZmRjNjY3MzI2MmVhNWU2ZGQ5MzlmMWJhNTY5MGY4NzA5MWQ5YzY5OWZhYzE3YTg1MTk2NTQ4OTcwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg1NDIyYWQwNTRjMGIxMmU2OGY4MWU3MTg3NTUzYjk5MjBhMWM1OWU2NDQzMzllNzY5MjE1OTk3YjE5OWM0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFkNTIxMmExZjc0MzQxNDdmNzA5ODJhNjI0YTM1OGMzNGY1N2EwZjNlYzNiMGRhODNkMDI4ZjA4MGJkYjVkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTdmZDA1MTU1YzYyMDE1N2MwNjcxMzQ5ZTk2ODJkYTljNzFmOWQ2ODdlMmFmYjNjNjEwZjM2ZGRiNzJlYzhlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8b01b45c73094604ac5280f1162f13de",
+      "statement": "Ambient.advance() appends a layer keyed by an incrementing serial, flips it to shown after two animation frames so the opacity transition runs, and drops the older layer 100 ms after the 1.2-second fade, so at most two slide layers exist in the DOM alongside one preloaded slide.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L13-L16",
+          "version": "repo-lines-v1:sha256:42104720104d4164c4c15d70f409163749e97dc098bec51af15968e0d835ad20:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg3NDk0MGFkZjg3Y2JlYWQxMmMxNzgxNzZmOTYwMjE2NTJiNmY5YzhhYjVlN2NmNjYxZDY2MTlmM2I1NDkxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzlhNjk0MjZiNjZlNjA5NzIzNWE4NGQwNmVkM2RmMjA5YTk0Y2Y0NDU0OTEwZTUxNDJlNWFiM2FjMGVmMjU4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjFhMjViYzA0MzVhODZmZWE1YjFmNWUzYzU1M2NlMmNmMjc3MDljODk3Y2VkYWI1MWMwYWM1MTAxZWI4YzQzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDNjODk4MDI3NWFkZGVhMzM1MGUzNGQyNjM1M2QyYmIyZjY1ODY3NGE1MDE0OWZkMjRlNDAxODJmNjllYzZmMCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L10-L11",
+          "version": "repo-lines-v1:sha256:e65658b78d70307523e47ca725af1df66b9d30ed818000664d95861ea80423fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzA3ZDYxN2Y5NGQwNDUzMjAyM2VjYjBjMWNmN2VmMTI1ZmJjOTdkZDMxODQzYTgxZjVkMDhiYzAzMWExOWNkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk2ZGJlMGVlYjhlNTU3YjkzMDdlNTM3MzM5YjhkODBkYWVkMzFhZjU0YzZiNTY1MDgwM2FkN2VjNjZhOWMzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNhMzAyOWNlMWQ2ZjEyZmUzNmVmNjQ5ZjM3NmY3MzkyMGMzOGRlNTQ2Mzc0N2U0MTgxOTY1ZjRiNWU5YmMxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmYxYjU4YjMyODhlZTU3OTI5OTZlNGEyNTNhNTEwM2FiYTRmZTE5MjliNGQ5NmE0YjQ1N2JkNGUyZjZhMjZiNiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L23-L36",
+          "version": "repo-lines-v1:sha256:0c8b8e11ef47a40d40315f86a425ca83f49c3eec236b9627a6b38c5cf63a3715:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMDA2NTdlYjViZGQ0Y2YzMDllNTczZjFkNTEwNWIwMmQ2ODMzZjdiZTViYjMwNTdiZmU1MzlmYzBiOTQ3NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMmMyZTM4YTkzMzAxN2Y1NGQ1MDgwOWJkM2EwYTExNGQxZWRiODA2Y2UxYzE1ZDFjMDRjZjVlMjQ4NDdlYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwM2RhM2E0OTFhYTE2MDJhNzZhMDc0NTIzYTc1MjgwNTc5MmM0ZmY5NTM2ZWUwOTc0OTQ0ZjNhNjZlYjIyMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a8efc666dda34635a5a19c7d1bb82c08",
+      "statement": "Settings → Photos at night stores the choice as frame-night-photos (default on, labelled Dimmed/Off) in ui.nightPhotos, which photosVisible() reads to hide the slideshow after sunset when turned off.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/components/Settings.svelte#L66-L72",
+          "version": "repo-lines-v1:sha256:95f71f9f7c0e25ccaae17c79270f16a08dc826283a7daa7326d7779323e111ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNmNDAzMjA3NDhkMTM3Y2U3Njc5N2I4YThhMWJhODUwYmViZGNjNzFlOTBjMWUxOTI5NzAxYTEyY2JkMGEyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1NjMwNGIwZWVhYmQ4OGFkNGNiZGQ2MGJkZjQ2NjUxYWQ4NTdhZDFlMDEwNGU0MmFiZmY2YjA0M2FlOGVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzIwZWY2ZWI0MmZmNmJiN2E1MTk5YzE3ODZhMDhiNzdjMDY2NzRkNDMxOTA3ZDM1NThiMTk0OTQzZjAxY2RkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdhZmNjOTRjMzRhZWJhZTE5N2FkMzU1OWE1MTUxMTcwOWRlZTZjYjNiMDU5YzJlOGY3ZWM2NGNkYjlhZDFmNSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L130-L131",
+          "version": "repo-lines-v1:sha256:75b7530546c4e9b75151de4ca037653dbeebea61ed812ed22495ca88312b9fe6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmMmM0Yzc2NmYxYTYzZTFhOThkNTc1NTk3YTc2ZmU5MTNkNzc1YzU5YWI1MDU3MWY1ODQ1MzllM2Q2MGRlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDgyOWVjYjdjMmM0ZTliZGQyM2E4Nzg2ZGNlZjQ4MWI0OWZjYWY3YmJiNWYzY2U2MjNkMjU0ZWZlYjgwOWNmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQwZjJkM2EzYWFkYTI3NTg2NDU3OGQwYTQzOTE1NjM4ZDU0M2ZlY2EyYzk0ODU4ZGI5NDEyMTFlODZjZWYyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJjMTU4ZmFmNmJjYWMwMDdkODljYzdjNjE3YmJhZjk3N2I3NDMyZGEzYTBiZmVlMWE5MzQ4Mzg2N2Y4YzJjZiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L29-L29",
+          "version": "repo-lines-v1:sha256:350bfcdc5b3f66d38ca87fc8318bdc4494717ddb1a81293ace96bed0ae6db041:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUwYmZjZGM1YjNmNjZkMzhjYTg3ZmM4MzE4YmRjNDQ5NDcxN2RkYjFhODEyOTNhY2U5NmJlZDBhZTZkYjA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUwYmZjZGM1YjNmNjZkMzhjYTg3ZmM4MzE4YmRjNDQ5NDcxN2RkYjFhODEyOTNhY2U5NmJlZDBhZTZkYjA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk4NjEyYTM3ZDliYzM3NGIwZDM2OTUyNDcyZGUzMTNhZjFlNDY3MTA5MTg1YmIxYjU2MzljZGJmMzNiOGQ2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhiMjc2MGYyZGQzOWFhZGQxNTA5ZTYzYzNiMzJjZWMzMDU0YjMyM2JhZGUwYTczYmNjZjM1NGVkNTRjM2E4MSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L39-L39",
+          "version": "repo-lines-v1:sha256:4b1e996750cb45481c7850715d95e0def2ef49eac7e3256ebb97fe9af6fe754d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxZTk5Njc1MGNiNDU0ODFjNzg1MDcxNWQ5NWUwZGVmMmVmNDllYWM3ZTMyNTZlYmI5N2ZlOWFmNmZlNzU0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIxZTk5Njc1MGNiNDU0ODFjNzg1MDcxNWQ5NWUwZGVmMmVmNDllYWM3ZTMyNTZlYmI5N2ZlOWFmNmZlNzU0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmViODQ3OTllNzdiNTY4MWIwMzdmN2RhYzRkNDQxNDE3MzlmNjliMjEzMDdiOGI1NzYwNDU1MThjYTkzMDBkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZkODA0NzAyM2Y3Njc3ZTVlYTMxZjA0YjdhYjdhNjk1YmRkYTQ3YWY5YThkYjE2ZTg0MTRlMTVhYWRhN2YwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_30e00de55df84042ab7edbca3b363268",
+      "statement": "When ALBUM_URL is not configured the Worker answers /api/photos with an empty photo list plus an error string, so the frame degrades to a clock screen without photos instead of failing.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L73-L76",
+          "version": "repo-lines-v1:sha256:066138188eb70841f5fc29268a90edf91a4a3f626fc3033a3e9adc09ef1ad8e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxNWRkNDM1N2RjNDQzNzc5ZDYwYWE5MDE3NzYxMzhmMzkzN2FmYmMzYmZjZDdkYWQ0YzhmNjQ3ZmYzZTYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI2MmY2MGQ4NTkwYTU3OWNmNDZmOGQ2NzM3OGM0YzU3MmI5NjJjZWNjZGI5MGM3YTVmN2I0MmI5NjA3ODJhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzcyOTVjOGU2NDhlZTFhOGI0MGE0MjNkNmE5OTcxYTA3YmQ2OTk3N2Y2NGNmODU3NWU3ZjdmOGQzZmRmMDhjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVhODRjNWYzZTMwNTdiZWJhOTQzZmVjOTMwOWNjNmIxODkyOGMwNmNlYTVlNTFmODA1MDk5YmQ3MDA3OWU1YiJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

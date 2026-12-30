@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:19ba79413354fb3baa37db76e33162f20fdd3ac280b072574724e7168304ed7c",
+  "pageVersion": "sha256:5f1ee810e5f723e78b234993c21b727f6c03eb319540172b46fefe931c233885",
   "claims": [
     {
       "id": "claim_9237ad72c67041e19ae8e5f2015124c6",
-      "statement": "Tests run with node's built-in test runner over worker/*.test.js, without a Worker runtime or network.",
+      "statement": "Tests run with node's built-in test runner (npm test → node --test worker/*.test.js) over the worker test files, without a Worker runtime or network: handlers are imported and called with fake bindings.",
       "evidence": [
         {
-          "resource": "repo://dashboard/package.json#L6-L12",
-          "version": "repo-lines-v1:sha256:5ff6fe370df50458a20b42baebbe3aa62ad8341a3a5071adb84c0c93b3210ec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E2M2JmMDk0ZjUzYTg5MTIzMjc5MjRlMjllMTE5MzIzYjJjOTU5YWNjMDEzMmZhZmEyNzE1MmI1YmQ5Zjg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JiNDRlZWE0ZWNlYzU0YTRkODI2OTU2Y2U2NjdlMTNjNjIwY2Y1MjVjNWJkZTI1NDNlYzQ5YzgyZjMxOTdmMyJ9"
+          "resource": "repo://dashboard/package.json",
+          "version": "repo-file-v1:sha256:9bff1fd4c925a44f1695c2fc51f5bed57f082579d00bb3c049b69976fdec4315"
         },
         {
           "resource": "repo://dashboard/worker/calendar.test.js#L1-L10",
@@ -53,20 +53,6 @@
         {
           "resource": "repo://dashboard/worker/api.test.js#L62-L66",
           "version": "repo-lines-v1:sha256:d2b876bdcc1f2a86edb32aff6d52bc0f0a45ec85c2fbf77fe22ef33bed8b7ea1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE2YTAwZTBhMTAzZmJlZGUxYWZmZWNjNTdhNmI1Y2FhZDAzNTRhZmQyNDIwNDZmNzBkNDUwMzRlNDMxNmMyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODliOTk3MmJhNDQ4MDAyMDA0MTY3NTM1YmY2OTQxYzUzZmJmZDgxMTYzODFkNGFhMWMyMTBiMzRmMmQ4MjhmNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTExN2MzZDkwMWZjMmJkNDI4NWMwYTViODYwYzliMWQxYWFiYTIwODAzMGY5ZWUzYTJjZjhlZTEwYzhhMDg2MCJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_e4723b707c554d218164493a7fee4000",
-      "statement": "Tests run with node's built-in test runner over worker/*.test.js, without a Worker runtime or network.",
-      "evidence": [
-        {
-          "resource": "repo://dashboard/package.json#L6-L12",
-          "version": "repo-lines-v1:sha256:5ff6fe370df50458a20b42baebbe3aa62ad8341a3a5071adb84c0c93b3210ec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQ4MzNkNTk0OWMwM2E0MGNhOTUyNDkxNjEwYTY2NTk2NDRiM2FhNDY2MzYyZjc5OTAyMGRiZjE5ODE1NDdkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2E2M2JmMDk0ZjUzYTg5MTIzMjc5MjRlMjllMTE5MzIzYjJjOTU5YWNjMDEzMmZhZmEyNzE1MmI1YmQ5Zjg2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JiNDRlZWE0ZWNlYzU0YTRkODI2OTU2Y2U2NjdlMTNjNjIwY2Y1MjVjNWJkZTI1NDNlYzQ5YzgyZjMxOTdmMyJ9"
-        },
-        {
-          "resource": "repo://dashboard/worker/calendar.test.js#L1-L4",
-          "version": "repo-lines-v1:sha256:f57cfba1b4ad2be53509314fb672700dae7375795b408b13307d9bd6b0989400:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE5NjViNzc2NTZmNWYyZGVkNzg1MDA3MTI4ZTg1ZmQzYTQ4OWQ1MTc0MWIyYjI3ZmM5NzM5MWM5MmEyOGQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzkzMWEzYzJhNjAxM2Q1YmM3ZWUzMWM0MWY5Nzc1NTc2NzhhZTYwYzgyMmVhZjBlN2U1Y2VjYjI3MTFkMWY5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E5MzViMTgyYzJkNzVlMWY1ODgzMmQ1NGVhN2ZiMTZmYjcwM2I5Yjc2Mjc5MmZjMWQwYjlhMTVhMjg1ZDZkYiJ9"
         }
       ]
     },
@@ -118,23 +104,19 @@
     },
     {
       "id": "claim_b01f976ed0c44033a4028b77cfc3b9d0",
-      "statement": "Frontend verification uses a headless browser at the frame's 1280×720 CSS viewport, typically with demo mode enabled and the ?diag overlay for fps, long frames, DOM nodes, image megapixels and heap.",
+      "statement": "Frontend changes are verified manually in a headless browser at the frame's 1280×720 CSS viewport (index.html declares width=1280 without initial-scale), with demo mode enabled and the ?diag overlay for engine, fps, long frames, DOM nodes, decoded image megapixels and heap; no script automates this check.",
       "evidence": [
         {
           "resource": "repo://dashboard/index.html#L5-L7",
           "version": "repo-lines-v1:sha256:73f937dd12a4c6f127f99557fcfa0274f45981570a7b2c9ece7e99fddf2f91e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmQwOTE0YWY0ZmQ4MzVmOWUyMDk1ZWUwMjg2ZGNmY2ExMzNhYmRiNGIwNDI0OGQyZGViOGMyZmY2NTYzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVjMzdmYTZlY2RhYmQyNTZiYjE4MGQxNDFmOTdkNDFmODMzMTA4MDAwNDUxOGRmNjgyNzUzYmNiMTAxN2I3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg3ZGJlMGY5M2U2YzU3N2VjOWYzMGI3OGQ2NzViYjNkOGNkM2NmYmY2YzEwODdiZDEwMWRjNzE4MzQ2YTg1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDMxNzk1ZmQ2NTA1NGQ5NWE5NzM4ZDQ3ODAyYjc1MWE3ZTJlYzhjYTgzYjBmYmEwOTQ2NzVlNmIwMTRmNTEzOSJ9"
         },
         {
-          "resource": "repo://dashboard/src/diag.js#L1-L39",
-          "version": "repo-lines-v1:sha256:14b6deb96a285574f13e3fcbc932423e38c1ee156cd0347fe9c390362790639d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YjNjNGRjM2FkNzYxY2E3YTM1MGU5ZDM5OWIwNWFjOTliMTI1ZTVhYzhlNzQ0ZDZjM2FlNzA4OGRlZmQzNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkNjFiOGI4NThmYTdlY2VjYjlkMmU5Y2E1Yzk4YWFhZWE0NWRjNTM4NjJjNjZhNTBkZDc4MjFmNDJjYTQ5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+          "resource": "repo://dashboard/src/diag.js#L1-L43",
+          "version": "repo-lines-v1:sha256:444eacadb56d3d8ebc5a58e5872ce753a177fd4975c17710c9d7ad57b7060334:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YjNjNGRjM2FkNzYxY2E3YTM1MGU5ZDM5OWIwNWFjOTliMTI1ZTVhYzhlNzQ0ZDZjM2FlNzA4OGRlZmQzNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/demo.js#L1-L10",
-          "version": "repo-lines-v1:sha256:afb3517a0e2db41f074217bc0e3e80403770cf299ad0b15b9e651cfc60425501:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZTQ2ODkyMGIxMjk0MzcwMGU1OGQ2MzZhNTNmOWFhMmEyNzY3OTM3MmQwYTAzYTY5ODBhMDk0YWVkNzg3YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYjk3ZmQ1ZmRlZDMyMjFhYmVlNTllODdlMjdhMjg2ODZkNzcxZDU3ZjE1M2VkMDMxN2MzMjg2YzY3YzdlZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMDQzZGIzZTU4YzUzNWVlZDM1OGYwMTU4ZGUyNWQxOWQ3NmNmNzYzYjA4NDllMTY4ZDQzMTY3MDFkNTA0YzAifQ"
-        },
-        {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L29-L29",
-          "version": "repo-lines-v1:sha256:60f8b3794caa1e3bcce9226c877c60c8e48fa80468090e40ef3cbccabee6a09e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmOGIzNzk0Y2FhMWUzYmNjZTkyMjZjODc3YzYwYzhlNDhmYTgwNDY4MDkwZTQwZWYzY2JjY2FiZWU2YTA5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmOGIzNzk0Y2FhMWUzYmNjZTkyMjZjODc3YzYwYzhlNDhmYTgwNDY4MDkwZTQwZWYzY2JjY2FiZWU2YTA5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA3NzAzY2U1ZWE5NmFmZjJlYWU0YWEzYzAxNTg3YjE4NDQ4MGM5MDNkZDg2ZjQ0NzRiZmU4NjEwYmRkMDlkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyODQzZDY0N2I4YzI1Zjc1MzM2ZTNjMDAwODY1MjZiNDExYTJmNWIxNDRjMGM3ZjRjZDE1ZGExMWY5ZjZhMiJ9"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L29-L30",
+          "version": "repo-lines-v1:sha256:30f3942dc73ad4489a17a5b60313da2de1e659c20b91ef47be475724f1def7e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUwYmZjZGM1YjNmNjZkMzhjYTg3ZmM4MzE4YmRjNDQ5NDcxN2RkYjFhODEyOTNhY2U5NmJlZDBhZTZkYjA0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBmOGIzNzk0Y2FhMWUzYmNjZTkyMjZjODc3YzYwYzhlNDhmYTgwNDY4MDkwZTQwZWYzY2JjY2FiZWU2YTA5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk4NjEyYTM3ZDliYzM3NGIwZDM2OTUyNDcyZGUzMTNhZjFlNDY3MTA5MTg1YmIxYjU2MzljZGJmMzNiOGQ2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyODQzZDY0N2I4YzI1Zjc1MzM2ZTNjMDAwODY1MjZiNDExYTJmNWIxNDRjMGM3ZjRjZDE1ZGExMWY5ZjZhMiJ9"
         }
       ]
     },
@@ -151,10 +133,122 @@
           "version": "repo-lines-v1:sha256:47c1cedcd68cbfe33786f726d7e6ece812f5796d108c6c873757adb3a66c60c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ2OGViNGRkMGI4N2E3ZjQyMTg5YzJkM2FmZTA2ZTg4NDkwMGE5MDE4MWI2NTgzYTQ4ZDc4NGFmZmJjMjhjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI0YTAwYjYwZDc5ZjY0NmExOWM2YmY1MzE0N2VmNDE2YjkyODczMGJhMmFiMjQ2OWJhMmJlNTQ0ZTczZWJmNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZjYTNmY2ZkZmE4MGFlYmYxYWU1MzIzYjZjODM5ODI5Y2ZmYzZiZGIzMTg5YmZlMGNmMTkxYjM3ZGU2NmNmOSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_bb317fc9c99b4102b9f0cd3fb3dd2926",
+      "statement": "The diagnostics overlay is enabled by any ?diag value other than 0, stores that choice in localStorage (frame-diag), appends a <div class=\"diag\"> refreshed immediately and every 2 s, and reports the engine version (with a fallback for Samsung user agents that omit Chrome/), rAF-based fps with a cumulative count of frame gaps over 50 ms, DOM node count, decoded image count and megapixels, and used JS heap; a caller-supplied extra() function appends further lines.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/diag.js#L1-L43",
+          "version": "repo-lines-v1:sha256:444eacadb56d3d8ebc5a58e5872ce753a177fd4975c17710c9d7ad57b7060334:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4YjNjNGRjM2FkNzYxY2E3YTM1MGU5ZDM5OWIwNWFjOTliMTI1ZTVhYzhlNzQ0ZDZjM2FlNzA4OGRlZmQzNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/main.js#L1-L9",
+          "version": "repo-lines-v1:sha256:234aa80eac5f1e8f2e5e2da541ca1f344c606ff0f5e53dc74286abb15fe764be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTdhMDFiNDU2MmM5MjMyNjJkOWVjNjc4YmRhMzMxODAzMDZkZGE4NzMyODQxNjU4YjI3Zjc3MzhmMzQ5MTA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3NmVmZTY3YTMxZjFjY2UwNTU5ZTRhOTJkYjE0OGRhNzZmMjIxOTlhZmI5MDQ4YzNlMTVlOGZkYWQ0ZDdkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4184b13fbcef4ed8940442a995017b37",
+      "statement": "The TV app calls startDiag(tvChecks()), whose extra lines report whether tizen and webapis globals exist, the applied zoom, the last remote keyCode, the page start time, a count of returns from hidden, and (only with a --probe build) whether a keyless cross-origin request to the Worker was readable or blocked.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L43-L61",
+          "version": "repo-lines-v1:sha256:42cd67cba0f3cf21bb367be3696f6a4f5c90f560b65e4b246d1acda8139103a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZDA5NGFkMjA4YjNhMWU0YTc0ZTYzOWJhNDU3MDgxMjhhZjE3NmE4NGVhNzhlNDE1YWY0MmU3ODVmMTZkM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMjJlNzJhN2FkMTdiNzczNzRlMmEzNDcwYzBkMjNkNjFkN2ViNWExMDI2OWY2MmYyNjNmNjc4MWEzMGNkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_797bbc1f46154815bba2303fdfa5373a",
+      "statement": "A packaged TV app has no URL to carry ?diag, so the overlay is controlled at build time: tizen/build.mjs --diag or FRAME_DIAG=1 writes diag into frame-config.js, which platform/tv/config.js stores as frame-diag; build.mjs always writes the flag, so a build without it turns a previously enabled overlay off.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L15-L18",
+          "version": "repo-lines-v1:sha256:945402886c1f5f770bb1cd4a0ec848eb8d69f77ef72b3eb756b14f50f1077389:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRjZTdmZjZhNTUyNjU4YmY5ZmEyZWJjMzBkM2NlMWM1Njc2OWJkMWRjMDQ0ODcwOGFjYzUzZjgxYmMyZTRkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIwMGFlNWU4MmVkMGYxYTg4MGY4MWU2NDJlZTU1MDBmNzFhMDBkZmIwYmQ2NGU0Yjc2ZWI4MjgyMjA2YjY2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWUwMTZmZTIyZjA2YWUwN2JhMmZmYjk4NzE4NGQ1NjUwM2IxMDkyOTM0M2MzNDFkMTRiMzRkOGFhYWJiNjg0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1M2UyZmVhNzQyODlkMzYxMTlhZWY0MGFjNjc2NGU4YmE1NDhiZDliMWZhMDVmNTJmYzZiMTljYjJlNDZiZiJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L68-L79",
+          "version": "repo-lines-v1:sha256:58e5e222ac841969a10f5442a55c4605fdc06333cc5eb319da1d6e422c631819:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzY5MWRlNTIyOTUyMDg4NjhlNDIzOGRlOWM1YTg3YTE0MDg4NzE3YzM1MTI5MTQ4NTM5Y2Q3YzgzYTcwYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYjNlYTIzMDMxYjY0OThiOWVkMWJkOWE3MzExZTk5OTQ2ODk3NDVjYTExMzM3YmY0ZGJkMTI4Njg2MTg5ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYzczZTdiZDZkNWVmNDc4YzlmNTViMGNkNzhkNGE0ZDU1MWIzNTQxNmNhODU2ZjhhN2IyYmY0Mjc1MWQ1MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NTQyOTczYWZkZmZiYjUzMzIwYzU3ZTJlMTNiOWU0YjA4YjU3YzNhMjliZmRiY2FiYzVhZWNhM2VhZjljY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a94a0d6a14c4c8c824daebe663d6ca9",
+      "statement": "tizen/tools/drive.mjs drives dashboard/dist-tv/index.html with remote keys over the DevTools protocol, either in a spawned headless desktop Chromium 76 at 1920×1080 (a stand-in lacking Tizen APIs, WRT and Samsung fonts) or attached to the TV app via the port forwarded by install.mjs --debug; it supports key/shot/eval/wait steps, prints window.__booted, viewport and zoom, and exits non-zero when page exceptions or console errors were collected.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:69be1eed56cd08f8304b7771ddb67cd3c60b2cf1fbb419d535c9e2a0dabed0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTdiMTc5NGViYmE2Yzk3ODI2YjBjM2E3NWFmMzZmMTBkMWQxMWZmNGYzZGU0ODU4ZDdmZTI0MjA5ZmViM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODFkZGI3OWY5ODY0Mjc3YWYwNDAwYzc2MzNkNDkyODE3OTdkYTlkOWU0YmY1MWZjNDcyNTFlOWY4ODdmYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MThmZTM5MWU1ZmM2YjA3MmJhZjZhYWYzMTg0NTkwMzYyMGRjNTI4MWY0ZmFlZjI5Yjk0ZWVhNTgyOGRlNjcifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L22-L90",
+          "version": "repo-lines-v1:sha256:090669639640c2bfd8afe232614587b3771f0e2ce4c3c51df3df9d208c6b8823:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYzY1NmM2ODY5MDJkMDA5NjE1ZTA0MGJmZDFmOTI4MmUzNTFiYjBhZDIxNjY0YjI1NjFmMjA5NTgzNjY3NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZjRlN2U4MjY4NDVjN2ZiMTAzOGJiZGUxNjk5MDM3YTYxNGRmOTVhYzU1NmYwODYwMmU0MGNkOWM4ZjA2OWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZjQzZTNlM2U2ZWVlZWU5ZmVhZDliMWZlMDc1NTg4Zjg0ZTVmYjk1YjViM2U2MDQwY2U0N2FhNWQ3MGJkYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be987e8c44dd47988b42c6dcdf74ac7a",
+      "statement": "On the TV's Chromium 76 firmware Page.captureScreenshot never answers, so drive.mjs \"shot\" steps hang there and device verification relies on \"eval\" steps plus the on-screen overlay; the debug launch is bounded at 30 s because Tizen's `0 debug` has hung on this firmware.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L9-L14",
+          "version": "repo-lines-v1:sha256:3b497ea16c26d834df5439aaf090df9a60c0c4f30e1416365c22ad77170d3cff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM4ODZjNDBlM2ZiODQ3NTI5MjYxNGVlNGRmMmIxNDI2ZTc4ZDQxYWY3MDk0OGY5OTAyZTgxNzU2OTc2Y2VhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwYTBiMWU1OGYwNWRhNWQxMjUxZGFkMzFjMWIxZjVjZmEwNmMyZWUxZTE1YzUyNDU4YmIxMmQwNWJjZjFlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFjOTgyODVmMGMyMTQ5YjI1NmZiOGQ4ZjBkZGVjODA3OGFmZjIyNGZhOWU4YTYzM2Y1MmNmMDZlOGZlNGY4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRmYTFlZDA2MjVlYTZiOTA1YmQxNDcwOGZmNDgyNzIyMzVmZjkxNzBmNGNhZWYzZDYxNTExMDgyMTJlYjQ0MyJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L66-L76",
+          "version": "repo-lines-v1:sha256:929c71ddd9be375d7886318d323df726cf78a0fdeb30b1f27fabe139a8a550e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OWM3YzVkNTEwOTlkY2UzZjk2MzM3YmUyYjFjNjg2ODY3MzBjZmJjYzQxNzhjMTNlNmUyODM1ZmFkZDYwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkY2UyNDUyNzdmMWI5YjZhNDMzYzNkZjYxNDBjNDhiM2I2N2RiMmE5ODM2ZDgwYmNiOTRlODM5ZWFmNTBiMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YzIxNDEzNzU4NTA4NWE3NjI0MjBkYTgwN2JlNDJjNTM4NjllMWE1OGVjMzNhN2M5YjZhMGViNGIyMzgyYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMGM4YThlMWZmNzM4NzkxZTg5ZjQ4NWE4NTg2MDFkZDQwOWI4MGU5MmI0MTQyNzcwZDE0YTYxNDI2ZWJkY2IifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L9-L12",
+          "version": "repo-lines-v1:sha256:1acd77428dbd846423a409a461b069adb689a7fba6d3bb92f6354600568f05d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI4YmFiMmVjNWJiYTU3NDJmNWRmMWI4ZmEzMzk5ZmYyNDhiMDMxNmNiMDkwYzA3ZGVhZGNmNzY4ODZjZjY5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzYzk2NTI2ODEzYmE2Nzg2NmQxNTcyYWQ0MDRmOWQzYzg1YWZlYTk2ODg2ZTIyMmM3MDEyMTBlNmI1MmZlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY5ZmMyODdkOGI2MzU3ZjliYjJiNWNjNTczNTQ0MTg2OWQ2ZDVkZGY5ODcyNTE2ZTBjYjUzZjAzZTQwYTZkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA0YzhiNjE2ODIzMmZmNWMwNmVlZGNiNWFkNzMxMmY3NDM2Zjk4OWJhNTE0YTBhNWRkNGVlODcxOWRkYjdlNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5d5a46bf424bed9897f32ec74ca9f0",
+      "statement": "The CI workflow's three jobs are OpenWiki publication guards, the dashboard job (npm ci, npm test, npm run build, npm run build:tv on Node 22) and the kiosk job (kiosk/build.sh with JDK 17 and build-tools 34, uploading frame.apk); the TV package is not built in CI, and there are no automated tests for the Svelte frontend, kiosk Java or platform/tv, so those subsystems are verified by builds plus manual and device checks.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L16-L59",
+          "version": "repo-lines-v1:sha256:a500722721b316773f8b55b472acc5c604509c9e45b1ae73d7fc9e05dfcd6362:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDgwMTU0ZWQ0MmZjNWM3NzliMTMzMTU3OGI1OGI4OWM4MDFlYWNlNzRmMjRjZDQ4ZWI0YTIzNTc5NDBhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NmQwNGZhNzkyMDQxYWEwNGMxY2ZmYjZkN2IxNWFkYTc1N2UxZGU4OTFlNDY2MzFmYmZmYzU2YTFhZThmNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MzA5OGEyNjYwZGFkN2I3YzgxYjg1MmYyYzk2YWExMjIxNzMzNWVlZTgyZDI4NDFmZTI1YWUwZWI0NTZlZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/package.json",
+          "version": "repo-file-v1:sha256:9bff1fd4c925a44f1695c2fc51f5bed57f082579d00bb3c049b69976fdec4315"
+        },
+        {
+          "resource": "repo://tizen/README.md#L43-L61",
+          "version": "repo-lines-v1:sha256:298a0c21fcafc141f40c4140d59ee03ef92adc58c8428d17bb96c7d5d66173e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNjMwYmE0M2NhMzBiMDMxNGNkNzcxNWU3OGE2ZDc5ZWViMGJmMjAxM2E1NjA1Y2Q1YzZiOWFjM2Q4OTI3YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTZjMjY0OTcwMzgzYjJkZDVmMTg4ZmZlNGI3NmFjNDE5MDBmOGU1MTBkNDRkOWZiZGY5M2Y3OTBlYjA5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMWFiMGM1M2U0ZDM0ZmZiZGZmMDFkYThhY2U5NjM2NTZkN2FkNWEwNDU3NmZiYTg1MzQyMTMwNDQwMTk0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyY2RiOWQ4YzEwOGMzZWE2YzFhNTRmZDVmYWU1ZTQwODBhZjRkNTYyZWFlZWQ0ZGZhMzMyZjlhZDQzN2FlMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_022e6015bd834d329728cbe428f2c928",
+      "statement": "tizen/DEVICE-CHECKS.md is both the on-device checklist and the results record for what a desktop Chromium 76 cannot show (physical remote key codes, background and return, screen saver, memory, slideshow), instrumented by a `--demo --diag --probe=<worker url>` build; each step declares its footprint and undo, and sessions are recorded as dated result tables.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L1-L85",
+          "version": "repo-lines-v1:sha256:24d882be02db9ac09d3da9b241b69c7f21f9b3cf8d5d1e8eec0d8f5e632d5dba:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmQxMjY4YzU2YjM4ZGExOTY4NzVlYjY5NDlmYzE1NTQxNTNiZTdiYjZiNDcyOTY1YmVkYWIzMGNjZWM2NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MWViOTZhODU1MTc4NGJhMDMzODQ0YmUyNzMyNmYyMTdmNTU3NDM1YWU5OGYzZjk5ZDEzMTA2YzRjNzdjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bdc4a8306fb47d5a741875eaca36c46",
+      "statement": "The recorded TV sessions established Chromium 76.0.3809.146 on Tizen 6.0 with a 1920×1080 page at DPR 1 and zoom 1.5, that a packaged app's request to the Worker returns a readable 401 without the key (so no Worker CORS change is needed), and that an update install keeps settings; still open are a full background-and-return, the screen saver (blocked by the package CSP's object-src 'none'), long-run slideshow memory and the experimental --resident mode.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L60-L85",
+          "version": "repo-lines-v1:sha256:b2642bde668ad8d912e2a6397d073a322f2bcd3c0cb1272c3232e64192131fe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmZjYzg4YzY0NDAyNDNhMmFjOWY0MTUxMmM0ZmJmYTA2MmVkNjk2YzJmMGM0MTIxZTY0OTMyODhhOWRkNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4MWViOTZhODU1MTc4NGJhMDMzODQ0YmUyNzMyNmYyMTdmNTU3NDM1YWU5OGYzZjk5ZDEzMTA2YzRjNzdjNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YzQzYmIyZTY5MTI4YWIzZjBiNDFhNTgwMTg2ZTZhZGE0ZGE4OGFmOTZjODYzNzdjZGZiYWQzZmY3MmZmYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L177-L215",
+          "version": "repo-lines-v1:sha256:74999e14b9a33ca87f6344f0c87bee50d2c699e3a2a2f169b334006ef2dbcb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDk1ODA5OTUyOTE0ZTk1ZGUwZmZkNWQ1NjhhZWFiOTllNjA2MDM3ZmJkNDJiZmFlZGM4N2VkNzlkMjZmMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjZTBiZDlhYWM0MTNkMGRlYjJmMzU4OTcyODIzYzZmN2ZiNzQ0ZmFmODYzM2EyYmJhNjE1ODdiMGZhZTg1MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMjgzOTRkZmQ4YTI3ZDA0ZjI0MjAxYjYyYjhkOTk4ZGFlMmI4YTA2ZTI5ZGMxY2M4ZGNiN2M5M2JiOTI3OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhMzU1N2U5NTRhY2Y3YjBmZTFkY2ZiMWZmMmY1ZDczODY1N2IxM2RmZDAzMDY5M2Q0ZDc5OTMzMzgxYjY5OTIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

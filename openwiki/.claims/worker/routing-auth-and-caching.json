@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:aeece803fea29e96e9e45477656b1cbf8a69d731446c823012dcb4df408c4ecc",
+  "pageVersion": "sha256:242293c13d0beeda1c9f6299845567720dfb8e2355158eac20f37a4c21896b8b",
   "claims": [
     {
       "id": "claim_6a5c184cfd6b4261abedc253177595ca",
@@ -194,11 +194,15 @@
     },
     {
       "id": "claim_b2c05721effc447491dd2fd8768611a2",
-      "statement": "KV key `photos` caches the iCloud album list for 30 minutes and KV keys `photo:<id>` store resized image bytes for 30 days; both list and image responses are served with `private, max-age=604800, immutable`.",
+      "statement": "KV key `photos` caches the iCloud album list for 30 minutes (the list route answers with the default `Cache-Control: no-store`, since signed links and membership change), while KV keys `photo:<id>` store resized image bytes for 30 days with `expirationTtl` and are served `private, max-age=604800, immutable`; both are refreshed by re-listing the album in the background via `ctx.waitUntil`.",
       "evidence": [
         {
           "resource": "repo://dashboard/worker/api.test.js#L123-L172",
           "version": "repo-lines-v1:sha256:84cd10b499c9b74dc560ca061fccd63547c136712fa6dd7007a3e3ae3020da5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZWQ5Njg1YTAwNDUzMGUyN2YyYzMwYWFjYTdhZmUyNjg4YzYwZjdmOWZmYTM1YjIyODhjZTlkNzFmZmU0Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmZTcwYmUyNGFkYjk5ZjliODY0NTQ1YmEzMzBkYmFiNTkwNWMzNWNmZjY4NGVkMjBkMGVjOGEwMjIzMDFkZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliZTgzYjBiNmViOThkNjQ1YjAyZmVhZDM4NmQ5YWQ2ZDZhNmMxNjEzMTRjZGU4NzgyNmU5YTkzYzg0ZDY1ZjYifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L73-L77",
+          "version": "repo-lines-v1:sha256:41fbf45cf6add0995fea537623634e65c41345d0b55910b7b5ea8b93d23de1df:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYxNWRkNDM1N2RjNDQzNzc5ZDYwYWE5MDE3NzYxMzhmMzkzN2FmYmMzYmZjZDdkYWQ0YzhmNjQ3ZmYzZTYwZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk4YTk2MDE5ZTg4NTMwNTY3YTYyMmMzODEwODNkZjRiODI3YjJiYWIxOTBiMTY4YTNjYjdlMjk4YjgzZjIzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzcyOTVjOGU2NDhlZTFhOGI0MGE0MjNkNmE5OTcxYTA3YmQ2OTk3N2Y2NGNmODU3NWU3ZjdmOGQzZmRmMDhjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdhZGE0YjhlZTljYjhhZDg1NjQ4NTI1ZTllMGEzYzFhNTNjMTQxZGZlMmNmZDM2YmNlYjg0MTEzYTE0Y2U3YSJ9"
         },
         {
           "resource": "repo://dashboard/worker/photos.js#L13-L17",
@@ -263,10 +267,112 @@
           "version": "repo-lines-v1:sha256:1f866ec60bd5e10346c49908ad5f1299ad419600572e78525ecc817f9773d5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFiOWE2NmY1ZTQwOWJiZWRkMWNjZDVkN2M0MDdjMjI2NTk0M2NmMDA1ZjZkOGVlN2FmN2IxOWQyNWY2NzhhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYzM2ZiMGNlNGQ3OGIwNTU1OGYwY2QxMDI4NjNhNzY5NTdmZTBjOTIwZDU2MjlkZjk4NTUzNDk1YWMwMzMyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYzMmIzOTU5ZDVkZWIzYzU2MDQ5MTUxYjdiOTc2YmJhZWVjN2UwY2MxYjU4ZDg4MDY3YjQzNWYxMzJkMDU5MCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_9f042cf421b14f5aba952b1bba5bcb10",
+      "statement": "Message routes never touch KV: the Worker authenticates and forwards them to the single `MessageRoom` Durable Object instance named `frame` (obtained via `room(env)` / `env.MESSAGES.idFromName('frame')`) over an internal path protocol `/post`, `/list`, `/live` and `/dismiss/:id`, forwarding the frame's original `Request` on `/live` so the WebSocket `Upgrade` header survives.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L27-L28",
+          "version": "repo-lines-v1:sha256:771f1957e53c331b1d65932f0942a98c54bf6028dfb11a5d2bba031792b4fdcc:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIzNGE2ZjM0MWM3N2FmY2M2NTJmNDQyNjc4MDc3NWMzZGEyYThhMzliNmFkNTJhYmRlMzFmNGEyNDc5YzJhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZjYTVjMDVmNTNkZTczMzg0YzM2NjczM2EyOTNiYjI5NDYwNTExZDJmNTBlOWU3ZmVmMmRiZWRjYjQzZmVkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzAyY2YxMzA4MWI2MjAxZTVmOWZhMzY5NzFlNzIwNmZlMWEyMzkyNjMzNDU4MGJlYWRlZGZiNWJhNGQyMjY1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTUzMTdmYTYzMTVhYWY2OWVlZmRjMjA3YTk5NWEwMzhkMjJkZGFiY2MyOWQ2NmUyOWVlZmM1NThiNWNiODBjNiJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L52-L55",
+          "version": "repo-lines-v1:sha256:5f3e89b0e773b59bfc21e77497fcc91d8440cb65b6bed680102f8de8981e8469:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ2NDUxYWU2YjgwNTZkNWUzNDE1MmM0N2RiNGE5YmRlZmJlZmFhMzJkYjIxMjIyZjQ0OTJiMDA4ZWUwZWZlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM2OGE4NTQ2NjU2ODFjMmQ4MjZiNzkzOTAwZGE4OGExYWYxYWQ0MDRiZDEwZTE4MWIyYWUwODUzNGEyZTVhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTJjMzM5MGYyYzMyMzJiNGM5MTY1NmYxZTFjYTlmODIyYTczZGM5MmJlYTU4N2RiOThmYTZlNmVlYjE2NDRjMSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L78-L79",
+          "version": "repo-lines-v1:sha256:896e43ac846902e5b6fcb8cefc2ba28e4af87e892fa3ea7f8b210584e77d16e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ4OTUzMGIyN2IwNTViZWIzMTg3NGQxZjdhMDRjZDU1YWQ1MTQ0MzYwMDAyMzc5Nzg2NzViY2VmZmU4OGVkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjcyNTFkZGNiM2EyYmNlOGQ5Njc1M2YzNDU0YzZmNGIyZDhjOTdlNTI5YzAxYTQwMWYyZjBiNDIzZTkyOWZhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjYyMDZjNjhkZDkyYzcwY2Q1YWFmOTkxZmQ2ZjA4MmJlN2JlZTQ0YTIxZmUxZTIyNWU4NzczMDM0NjZiYTA1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZlNzkyMzllZjhmMmM4NjcyYzNiN2JmOWIwYzc3MDYyNjJhNDE3MGVkMGM1N2I4OTlkNDM3YWU4YWMxOGM3NyJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L94-L95",
+          "version": "repo-lines-v1:sha256:15bf874b8f837916acb083ae674ac9a5eab63b72b451e856a5d164faa72dcfad:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWVlMWZiODNhOGE0ZmFkMjQyMzdmNWU3Yzc1YWYyNTUwNDU3OTQ4ZWFkNGQ3YmVmZGJlNzg4YjNjYzllYjI3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODUwMDlmZjBmYTc0MWQwNWZhNDAwOWNlYTJjNWI5NjBjMGQzM2VlYzdiN2I2NjAwNWQ4OGZlNTllNWUzNzExMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U1NjliNzNmNGYwZjZiZmNmNjAxZGY4YzRjNjAyM2M2MTNhZDM5MjU2NDRhMDk1ZDNmMzY1YTU4Y2ZjMTUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhMWQ4Y2Q5Y2NhOGFlZjQzMjEyYmFhZjFkZmU2NmNjYWZmNTU1N2E2MWJkNTk0NDQ0NTA5N2VhNDdlZmM0MSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/messages.js#L22-L53",
+          "version": "repo-lines-v1:sha256:d1463d3f6a45192f0be9a928793edf596c21ef828843d561e3f8a94f371ee6c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZGI4ODgyYzIyOTQwNTAwN2UxMmY2Y2FmZTI5NzYzMzlmNWY5Nzk3OWJjMWUzMTNhZjFjYmE4MmIwNDdiZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzY2FiOTVhMzk0MzFmYTRkYzNhNTYzYzEwOTM3MjFiYWU0NTUyYWZmZDU2Zjg5ZTI3MDhiZjJiMDc5YjkyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlMWE2YWU5NjU1MDk2OTJhMzMwMTcwMmRiMDRhZmRlZTc5M2E0MDA2MmViZGM3Y2U1YmFmN2Y4M2I3NzU2OTEifQ"
+        },
+        {
+          "resource": "repo://dashboard/wrangler.jsonc#L11-L14",
+          "version": "repo-lines-v1:sha256:ec4110df2fdc1972b191e8c04a330cc83f20663676e4ca65cecee894e82f2371:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFlY2I4NmYzYWZiM2MzZTRiMGM1MzczNjc4ZjcyMWY0MTY4ZTk0ZGIxNmYwZWM0ZDRmMWEzYzY5YWQyMmU3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJlN2JlNWRjYTIzODk3YjZhOGFhZTI0MDAwYTI3OTU1ZmY1YWZiYzA5ODA2ZWE1ZjUxODQ5ZGU4N2ViZTc5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQzYmNmMDFmZmM4OTllMGRlM2JlNDliZmIwZTUwNmE5MzkyOWE3YjA2ZjI1OTEzYWUzYTM2ZGIzMDUyNzUwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThlYWNmODgwYjcyNDY3M2Y2OGY4MTQ2NGEwZmQxZmU5NGU4ZDIyYzNiYWE4MjIyZjg2MjkzNTE4YmZmNTA0OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_72143d25e4af4bb388f3333cef3d859c",
+      "statement": "The `MessageRoom` stores the message list in Durable Object storage under the key `messages`, pushes the full list as `{\"messages\": [...]}` to every socket from `ctx.getWebSockets()` on each write, and sets a storage alarm for the earliest expiry (deleting it when none expire); sockets are hibernatable (`ctx.acceptWebSocket`), a `ping`/`pong` auto-response is registered, and `/live` answers `426` unless the request is a WebSocket upgrade.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/api.test.js#L321-L336",
+          "version": "repo-lines-v1:sha256:cbef055171abf96f9b5922bc1a97723c48a59bb4ecd9517d5d1bfa47f98a0658:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYjI4MmMzNjFhYzVkNWUzYTAzNTYwMzM1YzI5N2VmZGRiN2JkOTlmMWMzZTA2ZGE4YzdiZDFhNjc3OWQzNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2ZDMyNzAxZWU2NjU5NWFhZmQ2NGU5YTNiMGJiNzFkNWIwZDhhY2E2NzgyNGRmYmE4ODU3YzUzYjYwMzNhZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/messages.js#L15-L42",
+          "version": "repo-lines-v1:sha256:97f44fc1dd3369d68ad9890386cea6fe9342281e33bb08bf07feafbff9af6660:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMThhMDc4ZjczNWVhMWI3M2E2YWY5YjJiOTJjYzgyYWFmYzFjNDkwODI4NDE3ZDQzOWUzYmM0NzRiMTkxNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxNTM2OWJmOGJhMDk4ZjE4NWYzZTgxNjA2Y2U1YTI5N2QzZmQyNzA1MGUxOWZlNjBkOWVlMmRiNWE4MTY2OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlZWYyOTk2ZWFiZWVhODU4YTNiNmE3ZTU4ZTJmY2ZkN2JhMWVlZTQ5MWQzZTY3ZTM3MmVhOTIxYzBjNWY0OWQifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/messages.js#L80-L92",
+          "version": "repo-lines-v1:sha256:d6e32e9439f452e15b05d17ccbadec9b75836bf3a0738d6a6f6a8cd59080b856:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkOWM5MWExOWUxNGFhMGQ4YWM4OWRlNDM4YWQyZTJhNTRiYzI0ZGJhYzkzMWU3ZGM3ZGUzZGIyNmE4NzRjNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMzcxMTU4ODQwZTQ2NmE1YWE2MDQ1ZDQ2ODY2ZWJkODhhMTkyNjBhZjgyOWU3MzM1NGMyZGY1MGU1NjA3MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkODI2M2FiNDg2NzRkMGZmNTJmNGM2YTI2N2UzNDE2MThiMTY1Nzk2Y2U0NzIyMDcyYjdiMWQyMTY4OWEyNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b7fb2e4c2e045e9aefc2d5543b607e3",
+      "statement": "The `CALENDAR` KV namespace is the single durable cache for feed payloads — `calendar`, `photos`, `photo:<id>`, `recipes` and `recipe-image:<id>` — and agent messages are deliberately kept out of it, in the Durable Object instead.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L31-L31",
+          "version": "repo-lines-v1:sha256:b2000b184c2084a71f55ec079d115da101e8ba8441f2d9afffabdcb169b74f17:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwMDBiMTg0YzIwODRhNzFmNTVlYzA3OWQxMTVkYTEwMWU4YmE4NDQxZjJkOWFmZmZhYmRjYjE2OWI3NGYxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIwMDBiMTg0YzIwODRhNzFmNTVlYzA3OWQxMTVkYTEwMWU4YmE4NDQxZjJkOWFmZmZhYmRjYjE2OWI3NGYxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhZDdiOWU1YTllMWViMzVjNTI4M2QwNTkwOTM1ZGFjY2Y2MTVlZWU2MTU0YTgzNDY0OGYxM2FiM2M4YmNkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg0MmM0YjIyOGMwNGJjZGNjYmY0M2ZlYmQ0NzViNTJkMzkxMmRmOGJiNzA5MWU1NzZlZWI4YzQ3NzBmZjdmMiJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/messages.js#L10-L15",
+          "version": "repo-lines-v1:sha256:8928aae14ca1d4aaafab66cca5e6657c2dc31c7b2cc2599d34d3a6f1d42a9f77:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmRhNjBiYWYwNzI4ZmU1ZDhhZjRlZGI5NzVmYjM1ZWZjZmI3ZDBjZTc1OTU2NzNjYTg3ZDUxYmM4MjgwZmQxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIxOGEwNzhmNzM1ZWExYjczYTZhZjliMmI5MmNjODJhYWZjMWM0OTA4Mjg0MTdkNDM5ZTNiYzQ3NGIxOTE1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM3MmI2M2U1MWNiZGM3NTZkOWJmMTc3YjNkYzg0ZTk3YTg5NTEwZTM3ZmVkYWUwZjEwMmU5ZDZmNDUxYTZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTEzZTgwZmM4NTVhYTRlOWQ1YmJlYzE5ZTI1Y2Y5NWY2YWZiYmNlMzkzN2Y5M2U3YzEyMDExMzMxMjc2NGM0YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/photos.js#L13-L16",
+          "version": "repo-lines-v1:sha256:7d5536c8f017b1da10fda4ef9d5b86f3f9b289b38ad98ece2fdb5cd19fd519b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY1OTg4MDUxMjAyM2ExNjY0ZDAwYWQ2OTU1MDljOWI3NzcyYTI4MDAzMDg4NDRmMDM3NjkwMTk2NTA3OTU3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE0MGY3OTFiNTRkZWU5MmVkZjRhNzdmOTVmNDc4ZjQzMDgzZTliNDNhMTE1YjdkMjQxNWExMGJkMjZhMmNlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2RiYTE3ZjVjZjY1ZWFlNTkxNmY2ZmE2Zjc0YTkxZDQ0NjY0YmJkN2Q5ODhhOGYyYmE0MjgxM2I3NjkwZTc3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTJkZDA3MTY3MmJlNGE1ZDU5ZWQwY2NmZGRkMGUyMWFlOGI2N2M4YjlmODBmMGNiZWY3MTViNTg4OTk3ZjEyNCJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/recipes.js#L12-L14",
+          "version": "repo-lines-v1:sha256:7a9d8bc6678c8d6b4dbf60c79c47cad89af4b14f6ba84aaeabb67ba4c406ba3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNmNGJiNGE4NDM2YWRkY2ZiZmY5OTZmZDkyNWViMDc2MzcwZGZjYWQ2ZDcwOTNmMTdlNmNiOTQwYzNlZmQ1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODMxM2E5NTBjNTNmMDk2MGI2ZjY4NjYxOGY0MmRlNDUwYzg4OTk5ODNiNTA2ZGNkNzFhNTdmOTIyOTk1MTY2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI1ZGE2NTk0MDBiMDU0ZDQ5ZTZhN2FiM2I3MGU4NWY1YTk1MWIzZTFmNzJhYjcxNTNkZDA2YTNlNzY0NjllNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5MmRhODMwNTkwNDgxOTVjYTAzZTk0YzRhZGI3YjA2ZDM1MGE3MTA0N2I4M2NjMzU4ZDk4YWFhYjM3MjZhMSJ9"
+        },
+        {
+          "resource": "repo://dashboard/wrangler.jsonc#L9-L10",
+          "version": "repo-lines-v1:sha256:2c13b39bcb5ad0e75229d371a600821e8729c0d17b1c693744a8455c8383b04d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFkMmZmZjlhZDViNWJkY2IyOTZkNTAxZjg5OTg1YzUzYjA4ODcwMzk2NDNlNTA1MmQzZmRlYzJmNzI4NmI0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFhMzBmZjRmZDBiZTc1MzZjMjhlNDNjZmQ3OTk2ZGE3OGJmYmNmM2E2M2Q0M2UxMTU4NzRmZGMxY2IzZjdjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjViNmFkYjgxZTdlM2E1OTNkMTA5MGE4YmE2N2ViYTdkZDM3MmE2MWVmODUyNmY5MmQyYzM3MGIxMzViN2I1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTAxYzIxYTAxYTBmNzE0NTViYTE4MmZiNGQ1MDdiNzU3ODY2NTA4Mjg3YjNjYjQ2NTdkNGRlMWM4ZmJlMTg0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7c2b869ac6349229481f5fe75093eff",
+      "statement": "Third-party upstream calls are edge-cached inside the Worker separately from the client-facing cache headers: Open-Meteo with `cacheTtl: 600` and TheMealDB with `cacheTtl: 86400, cacheEverything: true`, so the frame's polls do not hit the providers each time.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/recipes.js#L26-L31",
+          "version": "repo-lines-v1:sha256:a9909391a6ab904c0ecb408b90ddc11964acaace744fad7b0ca3e30411b78c42:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTIxMjE4MTIwMjhlMjJhNTdmNjkwZGMyZmM1NDY1YjgzYjk3MGMwZDM5YzA2Y2M4MjcyMzM5N2I1OWQ5NWI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE1MjQ5NWQ4ZDE2MmJlZDNiZWNiNjhkZjQ5NzUwMzBlNzI5NGFlNWZhMzg4YjMyZDNkYTg3NDlhYjg4YjBhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDliZGJmOWQxZDM5NTg5MDc0MzkwNDgzNzY0NGEwNjNjNmRiZjgxOWEwNDEwZmJhM2NiOTJhNmZhYzFiNTBiNyJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/weather.js#L15-L18",
+          "version": "repo-lines-v1:sha256:f4002bff22fd39f302c1e44955528d68841f49a5fdb40c9a36fd8219d40cfc3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwYjBkZDc5OGVjOTFjMDRkNmE0YjBjMmNhODZhM2ZjZTg4ZDk1NzcwZDYzNGQyN2I2Nzg5YWJkYmUxYjgyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJlN2NlNjlmMjM1M2U0MTg3NTJlMjBjZWE5YjIyZWM3YmJjNmFmMDdlZWU4ZDczMDg2N2U3NGVmMTI0MGY0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRiODQ5YzI2OTVmNmI2OGI0ZTI3ZWM0YjYyM2NkY2VhODQzZjZhYzNlMzVjNjk0MjI3M2VjYzNjMmNhOTljNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWZmZGQ2Y2NkNTc5ZjNkM2MzYmIzMGIzY2E3YWIxZmQxMGMzN2I1ODljYTgxYmM1NDU2ZWFlMzY3NGE4OGJmOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e486ddccf52246a5ac3f3f75ce89b951",
+      "statement": "`fetch()` dispatches API routes as an ordered sequence of literal-path, method and regex checks in one `try` block, so the first match wins and a new route must be inserted before the trailing 404 fallthrough; the `/api/lists/...` branch additionally requires the list name to be a key of `LISTS` from `todoist.js`.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L64-L116",
+          "version": "repo-lines-v1:sha256:b94ce4a241a85a09784ff434a064c57d25578597ed70ae511405896da1916d0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZGY4N2E0NzMxNmM3MDhjNTUwMjA5OGU5YWY2YzQ0NTM0ZWI4MGJlYWRjZjYwNjMwMjhlZmNhODU5MzdhYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2N2NlMTVkMTg1ZjMxNDlkZDYwNDJmZjJlMzQ4MzhlY2RjNzY0ZWQyNjQ3ZGVmZmYwMzRjMTEzZTZmOGIyZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZDBkZmUzOGE4MmEyNTQ5NTUwNmU5NmE4ZWNmZTkyMGFhODZiNzQwNDk0MDYwNTg2MDkwYzhhNWUyNWZhM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMjY2YTBhMzY1ZWFjNWQwYWQwYzBmZDBkNjExYzE1NDNkYTRlNjczZGJlNGNjMGI3MmRmN2FkMjQ3ZjQ5Y2EifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/todoist.js#L5-L6",
+          "version": "repo-lines-v1:sha256:71f573d0da1e73f1ea4cd716f6909512ca9fd61130ff6c7095b641953fd79b82:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUxYzFlZWE5MTRjMTdmNjI4ZWM3ZGJhZGQxYWViYTFiNjBkZDVhNzEwZWQ0YTFlNTc2NmE3NjYzOWEyZTA4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYwNTRiYmExMDgxZmRjOGY5MDhjMWJjODdkMWEyMjJlOTEzMmI3MDZhYWI4NjA2ODdmOWQ1ODA5NWZkZWM5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZhZTBlOTg0ZjVlZWZkNjY2ZjY3YjQwZWNhODliNDA4ZGJlMjEzMDYyYThmMTlmNjhlNzVhOTE1NGE0MTdkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTMxYWFhYzhkODlkYjBkMGU2MmU2N2I4Mzg2NzcxZjQ0YWM3N2UzYjU5NTVhOTUzZDFhZjc2MTY0OWEzMWYxMSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:50bc32f2d26c3ac7a623f0859d1a04dc8ba20a29dd00c48c57fd97c24a7a94de",
+  "claims": [
+    {
+      "id": "claim_4d3e31a8f4504d749fc6726755d10466",
+      "statement": "tizen/build.mjs is the only producer of a .wgt: it shells out to `npm run build:tv` in dashboard/, collects every file of dashboard/dist-tv/, injects frame-config.js, the $WEBAPIS script tag, icon.png and a generated config.xml, then signs, verifies and zips; install.mjs never builds.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L116-L137",
+          "version": "repo-lines-v1:sha256:a03393b5d50357191e8e4561a1262d815175c33d22da8039414b4a938f3188a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZWZlZjc0NmFiMTliMzk4ZjNiOWQ0YTc2ZjQ5NDM5MDIzMzc0ZWZhYzU1Y2U4ZjgyYjE2NWIyMjViOTBhZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NTI1ZGNjYzU2MDNjOWNiNGNlOGE2MDI5MDE1ZWIzMDBkZmIzMDIxMTU4N2Y2YzQ1NGY4MWIwMDBkZmZkZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4NzRhMWE3MzI1MTkyZWI1ZWFmYTZlYjU5OTUwZjY4MGVjNzdkMWMwNjg5Y2RiNDA0NTY3OTM5NzhhMDZkZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjODJiMWE3ZWNkNTAwZWQyZTc1ZjI4ODMyMzllMmJkODlmMjY3ZjE5ODU5MDBkNTUxYTVlMDE5N2ZhNTNjNGMifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L54-L88",
+          "version": "repo-lines-v1:sha256:73b41ced84d804a557b39a8d23fd1db17006138d2049f2abf505bb40225ff0e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNDhhMDUzMGY5OWYxZTk5MjBlNDg4MzdjYjA3ZmRiODMyY2QyYTY0ODg5MzlmNjk1OWY4OGVmYWNjNWY5YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzOWEwMjM1NTExOGU4MjcwN2JkNzdkN2ZmYzc2YjZkMjQzYjZiY2VlYmRmOWVkYTRlYzIwNWU5MzEyY2Y0ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NTg1N2FiNDg2ZmUyNWI4YzBjNTc1NzkyMjEzYzFmMjNiNDc1MzU3ODdjMGM3YzU4NzM2ODcxYzE1NzNkZTMifQ"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L55-L64",
+          "version": "repo-lines-v1:sha256:5c0356323bb390e0bcb8c2795890d08839886c57db7266c02f7ba5efe55e752b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1OWJhOGQzODVhODA5NWRkNWFiY2M4MjkyNTBmYTdjYzViY2YyODkzNzU2M2ZhM2QyMGRjYTJlMGVhNWYzNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZTdjNWQ0YjhiY2M3ODQwMDJhZGUyYzg5YTE4MDljNjk5YjY3NTExNDc4OGJhZWI5Njk0ZjQwYjc1OGQwNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NGFmNDhjMmJmNzQ3Y2NkNzM2NDMwNTg4MzljYWUzNDg1OTZiYzJkMzAyYWMwMDBhY2VkMzRhMmZlZGY1NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c56a775f2bd646f8ba080926d8c800e7",
+      "statement": "The package identity is fixed at package id KtchnFrm01 and app id KtchnFrm01.KitchenFrame, declared in both build.mjs and install.mjs as separate literals, and install.mjs's registry check and uninstall key off those same ids.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L100-L112",
+          "version": "repo-lines-v1:sha256:a640c5b92e418eef438be7e35de07ddecfb43c28f1df37b25f65a361f28703f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZTdlYmI1MjQ2NmZhMDBhZTdlY2Y2YjZkMzAyNmE4NTBiOGM5MzI1Y2RjNjM3NWMzMTU4NTIxYzU0ZTU4YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyNTgzZDY1YTRkODVhZTgwNzE5OGYyODMxOTNlYjU0MDY3NjAyYWZkYzk5MWFjZmVmZDE4ZTZlOTQ4ZTJhMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3NzdmYmE0ZTg1ZGU1YmNjNGEzNDM2NGYxMTA4MmFmODQ0M2I2ODhjODllYWYyN2U3ZTJhZWYyYmM0ODE4NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4NzRhMWE3MzI1MTkyZWI1ZWFmYTZlYjU5OTUwZjY4MGVjNzdkMWMwNjg5Y2RiNDA0NTY3OTM5NzhhMDZkZDkifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L33-L34",
+          "version": "repo-lines-v1:sha256:90939beaa63639b2ebd35df1f03fa180ed6d57f339c1c51b515290c262d9b16f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjg5MDI3ODI1OGFhMWY1M2MyMTAzNWU1NWYzZjc3MDgwNzk4NWEwNzFiMDg5OTNkYTM4ZmI2ZjA5NjQzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEwMjM0NDJlYmY0OTkxZmYxZGM2ODdkOGNhYjczNmY2Yzc5NmRlYzVjYWU5MDk2NGU5MzczYzFjZmNmODVmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWVkNjRmN2JkMGU5ZjFjOWU5YTM1NjZhMDllZDA1MzdkZTk2ZDYyNmFmNDRhOTMxNWNlMTExMjJhZDg2OTU2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTZkMTIwZmExYjdhZTFkMzEzYjdmYzdiZDc0NzU2ODMwMDllYjYyYzlhNTRmYzVmOTY2MGViODI0ZmU5NzFlZSJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L32-L37",
+          "version": "repo-lines-v1:sha256:fa5d93b11aa0ead1926393dcf1e4ed550f7b1ca3daab0edc9a07d2438000ccdb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjg5MDI3ODI1OGFhMWY1M2MyMTAzNWU1NWYzZjc3MDgwNzk4NWEwNzFiMDg5OTNkYTM4ZmI2ZjA5NjQzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM3MzJhNTIzMzVjOGMzYzAwOGE0YTliZGZiZDg3MzQxOTE3NzY2ZWM3MmM4NDU1MjEyNWQ4NzI0ZWNlOTM4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmNWM4MTVmYTY1NmM0NTBhM2VlNTExYWExMjA4NTdlYTcwNDdiNGEwMWMyZDUwMjk4Nzk2OWNhMThkMGFjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE0NjlkOGJkMWQxOTNhNWY4YjJmMTBiYmJlNGM1YjJlMzYxOWFiMTkyYTA4OWVlMGFiOGI1OTdhZmIzZjBjMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c846f0ea8b124d698e1276dede2d2f29",
+      "statement": "A keyed build refuses to start without a FRAME_URL in tizen/.tv.vars and rejects a non-https FRAME_URL; the --demo flag skips reading .tv.vars entirely and writes no Worker, key or Home Assistant values into frame-config.js.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L45-L52",
+          "version": "repo-lines-v1:sha256:82ec0507a3ae7cb200373506a6016c4cb18f38076ab3899225f19cd2a6e20201:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNjOWIzYWY0NTU0MGFjMzYwNTUwMzQ2YzFiODcwMTY2MTJiZTZlYjkzOTI5MzU4ZTA0ZjY0MTdlNjkwOTAxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwOWE4NDExOWM5Y2Q2MWQzY2ZmMzUzY2QyNTE5NGJjZjE4MjY3YmZhYzEzNTA3NjJjNDQ4OWI1NWIyZTlkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTU4ODhlZTllOTMzODg5OWI3YjdlNDNhZWU0YmRkZmNhM2FlMzRiYzc0NDk0ZWFlM2ZjZDBkZGUyY2I0ZThkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE1NjA0OTIwYzZkNzA3YzZlNjE5NzBlNjUyYjY5YzYwOGE4ZWJlNmQ5M2ZmNTk4MWI1ZmQ1NmQ0OTdjMzY4OCJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L68-L76",
+          "version": "repo-lines-v1:sha256:52ba1f968804d1e506cb6268d067138ae421ea721d6747dc4c771d80daffe36d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQzNjkxZGU1MjI5NTIwODg2OGU0MjM4ZGU5YzVhODdhMTQwODg3MTdjMzUxMjkxNDg1MzljZDdjODNhNzBiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE3M2QyMmVkMTUwMmY4M2VhZjFkZmQwZDUxMmYyZjE1MzMzNTc4ZDdhMmIzY2VhZjNlZWQ5ZDYyYWMxNTk4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNjNzNlN2JkNmQ1ZWY0NzhjOWY1NWIwY2Q3OGQ0YTRkNTUxYjM1NDE2Y2E4NTZmOGE3YjJiZjQyNzUxZDUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEyYmMxNTE3NjJkMjc2YTg1NmM1ZTAyNzE1N2QxZmY4ZmZlN2ExNWVlZTgzM2RiOTAwOWRkMTdiNmYyYWY3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a572f98264c94bf4b911c826b0acbaf0",
+      "statement": "config.xml's access and CSP rules are derived from whether the build carries a Worker: a keyed package is limited to that Worker origin, its wss host, TheMealDB and optional Home Assistant, while a keyless package allows any https/wss host so the Connect panel can reach an address typed on the TV.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/README.md#L94-L98",
+          "version": "repo-lines-v1:sha256:793fb36bfb320615126c8d76ffb6eae42c5c9bdec58758cf5be7873d35cd5114:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE2ODNlZTk1M2FjZGY2NzA4ZGVhODllYjkyNzYzYTQ2MTY0Yzg2MTNiNWJlZjM5ODdjZmE2ZWEwM2U0M2NmOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA3ZGY0MWE2ZjY0ZmE0MDMxMzU3OTU5ZDUyMmEyODJjM2I5NGM3M2NmYmIzYzdhNWEzMTViZjkwMGQzY2Q1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2I3YTMxMGRkNzZmN2FjZTgwOGUwYWIwOTYzMWMwZWE0NzMzMzM3MDk2NzU0MDA2MDc2YzRlZmU5ZTA2ZjRmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVlOThjZjllZDkwY2VmMGUxMmI5MTM4YzQxYzkxNTI0ZGE4MzBjOTJmNzRmODg2ZDUwZWZmNGNiMzI1YzA4YyJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L90-L114",
+          "version": "repo-lines-v1:sha256:5a0a7fb03348b32e72b2fe043ab8655cf3df2f1ee0c9369bc4118118dc29a91c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTFmNDY4ODllZDY4NmQ3NTA1NDc5MTMwYjJkYjA5Y2E3NWQ4ODE0ZWMyMDQ5NTQ1NjdlZWFjNzA2YzIyYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMzMxOTViYjdiMGVlMDJlZWY0OTA2YjY0ODY2YmM2YmY2NThmNzdjN2FjMmZiY2RkZTAwYjM4NjcxZTI2YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYzk2ZjcyMjYzMDQyZDJjZDZiZDgyNjVkZTQ2MmE1YjQ0NWNmMDc4NWMyNTcwY2FkNjgyZjkzMWNiODc3NDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e2f91cd882e3441aa03794e1d0552670",
+      "statement": "Both keyed and demo builds emit the same restrictive CSP skeleton, including object-src 'none', which is what blocks webapis.js's plugin object and breaks screen-saver control on the TV.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tizen.js#L20-L27",
+          "version": "repo-lines-v1:sha256:d8d1a18623dd1ab8a4f1a360bc29f2db72d90f64a9e453968b6c2230bcecc04c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA1NDA1ZDU0ZTI2Mzc3NzhiYzI1ZmM2NDIwZWUxMDY3YTQwM2ExOGQ0MTlkOGVmYTAyZTNhZTU3NDc2MTQ3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdlMWVkNzJkOTllNGIxYWZmNzM5OWI3ZDc3Y2YyYzk2MmNhZWZkYmExMGI4ZGFjMWNkYWFkOGU4ZmY2MjRkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L82-L82",
+          "version": "repo-lines-v1:sha256:f949dd5055397d9bec1cb31f87f8d8161c9e27d2d02e46bb3db2105129377d41:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0OWRkNTA1NTM5N2Q5YmVjMWNiMzFmODdmOGQ4MTYxYzllMjdkMmQwMmU0NmJiM2RiMjEwNTEyOTM3N2Q0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0OWRkNTA1NTM5N2Q5YmVjMWNiMzFmODdmOGQ4MTYxYzllMjdkMmQwMmU0NmJiM2RiMjEwNTEyOTM3N2Q0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ4MWVhZmFhMzcxMmIxOWM4ODQxMmMyZWM5YTRiNjBmZDBmMmExMmUyMzAzNDM3OTM3MTUzMjhkODZhNzJjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU5YjMxMDZjZmNmMzRlM2YyZTdkMjI0MGQyYzBkMTM1Y2I2ZjkwMGExOWJkZmJlMDZlNDE3ZTM0OWQ4ZGE5ZiJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L98-L98",
+          "version": "repo-lines-v1:sha256:29e94041c7b830983a6cf6ffb80ca95b2fdc8b37301b03944d66a894ab42ecfa:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllOTQwNDFjN2I4MzA5ODNhNmNmNmZmYjgwY2E5NWIyZmRjOGIzNzMwMWIwMzk0NGQ2NmE4OTRhYjQyZWNmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjllOTQwNDFjN2I4MzA5ODNhNmNmNmZmYjgwY2E5NWIyZmRjOGIzNzMwMWIwMzk0NGQ2NmE4OTRhYjQyZWNmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ0YjJlMzdlZmU4M2I1YzNlNjRlYmYwYzllZDVkNWMyYWVjYmU5NDZkNTNhYWViMzEyOTQ0ZWU3M2E4ZjI4YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmFhYTA0OWFkM2ZmOWE0ZGNjNDEzYWRjOTU2YjcyOGU3Mzc2NGU3MTg3ZTIwODAyNWQxMmQ1ZTUyNjM5ZjI4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed4c17274a7f41a9a56476cc8b38dc8c",
+      "statement": "The config.xml privilege set is exactly internet and tv.inputdevice, and --resident adds the Samsung multitasking.support=force metadata while otherwise staying off.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L53-L58",
+          "version": "repo-lines-v1:sha256:279c826ffa90e397b335ee2b189f7288319de98a327b750a2f56105313afd2f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZmOWZkMzAxMDAwNTU2MjM0N2ExZmU2MjRiYTliNGFkMDljNDdkOTkyYWZkMDEzNGZlOGFiYTMwYThhYjU0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM0ODJkNTdjYTlkNTcxMTRlNDc4NmQwOTc5OTk0OGU2MzliMTQ5MGIzMDc1OWI4Mzc1OTg5MjkyOTY4YjlhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ1N2RhMzY3YWNjYmU0ODgxYWFiOGUzNjUzNTNmYzA3MzM4N2IxMzhiMGViYjcyOTEyNTU5MDBlMmY4MTg5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA3ZTk0MjEyMjcwNTI2MTkwYWUxNzhkZjI3Mjc2MTJlNTJlM2I0ZGViOGQwMWZiMDU4Nzc2YzdiYTAzNzZjYSJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L108-L111",
+          "version": "repo-lines-v1:sha256:5837f49e42bc4f2645a356b7044e14ae2eea72d7b9447a3f43e85b5ff03e8f39:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZjMTAyN2FjMzIwMWQ3ZDZmMjRkYjdmYmUxYWE5M2Q0Y2ZjYzczOGVhYjZiODEwZDJlMTVhYjI0Zjg4ZjM5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzMxYmY1MWRkMTU0Y2ViMzc5Y2IxZTgxZjdjZDZhYmU0MDE1OWY3ZjVmMzA2NWVkYWI3NTcwMTMyN2IwOTM3OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYThlZjVlNzJiZTFmMTQ2OGYzNWVjYzI0OTI5ZDNmNGRmZGExNmIwZGUwYzlmNWEwMDZiYWMyOTg5MDBhY2RiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDkxNDdlNTVlM2QxNmJmMzM3YTk4NzZiOWQ5YTAxMDA3ZjM2Y2I0MGVkODAxNDg0MDFlYmU1NTE2NTA4MmRjYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_963dd91b4b744084b903aeda54340a5a",
+      "statement": "build.mjs always writes the diag flag into frame-config.js, so a build without --diag (or without FRAME_DIAG=1) turns a previously enabled overlay off instead of leaving it on.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L18-L18",
+          "version": "repo-lines-v1:sha256:0200ae5e82ed0f1a880f81e642ee5500f71a00dfb0bd64e4b76eb8282206b661:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIwMGFlNWU4MmVkMGYxYTg4MGY4MWU2NDJlZTU1MDBmNzFhMDBkZmIwYmQ2NGU0Yjc2ZWI4MjgyMjA2YjY2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDIwMGFlNWU4MmVkMGYxYTg4MGY4MWU2NDJlZTU1MDBmNzFhMDBkZmIwYmQ2NGU0Yjc2ZWI4MjgyMjA2YjY2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDBjOTg3MDJlYTEwNmIyNzQ1M2E1OGIzNTRmNjI4MThlZmRmNGY2ZTFmODUyNGIyYWI5YzgxNTI0OTE4NmZiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE1M2UyZmVhNzQyODlkMzYxMTlhZWY0MGFjNjc2NGU4YmE1NDhiZDliMWZhMDVmNTJmYzZiMTljYjJlNDZiZiJ9"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L84-L85",
+          "version": "repo-lines-v1:sha256:0552efe1b79620debec6072527438e4a86195784ef49f023b821cc5d456ba669:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU3ZmQzNDA3ZmQ1NjcyYmY3NTc4N2M3NjMxYzVlZjg0OGMyMTE3ZWU1N2FhZjAwZDFjMjI0YWE4OGViYmFlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxZWI5NmE4NTUxNzg0YmEwMzM4NDRiZTI3MzI2ZjIxN2Y1NTc0MzVhZTk4ZjNmOTlkMTMxMDZjNGM3N2M1MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDdiYTcxNDNjMWZjMjFmMmZjZDZhNTc1NjBkOWJmMGMxMzVkMTgzYjZhZDg4MjhkYzBiMjE5OGUzYzVjNmRiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L71-L71",
+          "version": "repo-lines-v1:sha256:5885907eb2081fc09a12c6efd017dee3d00aa1f1d39ef41c9bb33a82b4c43577:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg4NTkwN2ViMjA4MWZjMDlhMTJjNmVmZDAxN2RlZTNkMDBhYTFmMWQzOWVmNDFjOWJiMzNhODJiNGM0MzU3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg4NTkwN2ViMjA4MWZjMDlhMTJjNmVmZDAxN2RlZTNkMDBhYTFmMWQzOWVmNDFjOWJiMzNhODJiNGM0MzU3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAzYzhhNTY0ODE1ZDJkMGU2YWU4OWFkZjQ3ODFhZGZhMmU0NDM1ZGVjMzIxMTM3ZmVmYzlmNmE1YjY2ZGRlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQ0OTJlNjc5MmU1MDc3NjZhMjgxMjFiNjk5MzYzZjM4YTliM2EwOGJiYjVjM2IwYjQxZTY4MzA0NTNhODJkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_95d2928b7521454bba518c3afafff1aa",
+      "statement": "build.mjs loads Samsung's product API by inserting a script tag for the special $WEBAPIS/webapis/webapis.js path immediately before frame-config.js in the packaged index.html.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L77-L79",
+          "version": "repo-lines-v1:sha256:1a2bc151762d276a856c5e027157d1ff8ffe7a15eee833db9009dd17b6f2af7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE0MjhjODYxOTkwMTA3NDBkYTgzNjgwMjcyZDI2NzlhODM1YjUxZTljZDI2Njc1ZGQ2NGE4ZTBkMWVjOTUxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFiM2VhMjMwMzFiNjQ5OGI5ZWQxYmQ5YTczMTFlOTk5NDY4OTc0NWNhMTEzMzdiZjRkYmQxMjg2ODYxODlmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDA3YjY3Nzk0OTliN2I0ZjFmM2M5OTUzNTY5Nzk3NzQ3MDAwMjE0ZWVlYzFkYzkyNGRjODJlYWFhY2Q3YjNjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk1NDI5NzNhZmRmZmJiNTMzMjBjNTdlMmUxM2I5ZTRiMDhiNTdjM2EyOWJmZGJjYWJjNWFlY2EzZWFmOWNjZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_92cbaccb1ff74e039b1b68e519651afb",
+      "statement": "Signing is layered: author-signature.xml covers the app files, then signature1.xml covers the app files plus the author signature, both RSA-SHA512 in Tizen Studio's W3C widget format.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L116-L122",
+          "version": "repo-lines-v1:sha256:9045d663eba1861a7b389ed84961d2b052cbaf031ae480175d406d4044a85fed:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRlZmVmNzQ2YWIxOWIzOThmM2I5ZDRhNzZmNDk0MzkwMjMzNzRlZmFjNTVjZThmODJiMTY1YjIyNWI5MGFmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWViMjYxNjQyNDFiMmQ2NjdiMTcxZTE4YzQ5ZTQwZDM5NWM4OTAyZGQ2MjQ5MzJiY2Q5MDdiY2NiMmI0NzRhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg3NGExYTczMjUxOTJlYjVlYWZhNmViNTk5NTBmNjgwZWM3N2QxYzA2ODljZGI0MDQ1Njc5Mzk3OGEwNmRkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI0NDk3NzM4ZmFkNGQ1MTYzNWY0MTNhYjUwYjdhNTM1Y2VmN2ViZjIyMzU3MjA1ZmZlZjIyMmFhNjMwZTgxOSJ9"
+        },
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L108-L125",
+          "version": "repo-lines-v1:sha256:5303f07a03f6be218863b7f80cb9ac1b73b04a546252d9a8f1e33126f5d30695:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYWUzNmZhMDRiZmQ3OTA5ODZlMDE0ZmYwYTJhZTVlNzNlZGI5ZTNmYmI2NDU0MjU5ZDYyYjQzYzIwZmJkMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MTkxOGM2OGQzNzA3NWU3NjNjNjFmMjM0N2Q5YzE0NDhkMDA1YzhmZmJhYmEwNzQ5MmNiN2ViMWMxYzhkYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlYzI2MjZjZmE1NjUwN2RkNTY2ZWM0MWRmMDY4MTRmNTc1Njg0NTI1ZjRhNTE5YmE3YTViMTBiZGFkYTYzYWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d9a000cafe54ecf8576bc0cc5dbfc59",
+      "statement": "build.mjs re-runs verifySignature() on both signature files before zipping, checking each file digest and the RSA signature against the embedded certificate and requiring the reference count to match the file list, so a malformed or stale signature fails locally instead of on the TV.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L118-L122",
+          "version": "repo-lines-v1:sha256:2cd74b340fb0e114cb3901f550838edcb8b56f48ce8e2f068891a1b51589910b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM1NmE4NGI2NDc5ZmFhODk0OGFiMGQyYWQwZjc0YWRhNDU0MTYzMjY5MTZiODA3NmZkYjk3ZTQ2ZWIxZmQwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWViMjYxNjQyNDFiMmQ2NjdiMTcxZTE4YzQ5ZTQwZDM5NWM4OTAyZGQ2MjQ5MzJiY2Q5MDdiY2NiMmI0NzRhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJjOTZmNzIyNjMwNDJkMmNkNmJkODI2NWRlNDYyYTViNDQ1Y2YwNzg1YzI1NzBjYWQ2ODJmOTMxY2I4Nzc0OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI0NDk3NzM4ZmFkNGQ1MTYzNWY0MTNhYjUwYjdhNTM1Y2VmN2ViZjIyMzU3MjA1ZmZlZjIyMmFhNjMwZTgxOSJ9"
+        },
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L128-L143",
+          "version": "repo-lines-v1:sha256:7e50b2f198730ca5bea054c8c9cb855817a53515fce9d0e68ac2ac112294f8b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMzY2ODFlNzQ1N2IxMzk3MTcwMTdlZjZiMTJlOTZlMWQzMmIwMWJkNWExZmFlNGI2ODMzNTgwNmE1NWI1NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMzJiMzNjMTlmMjk2OTk3NWQ3ZjAwYjc4MDgwYWZkNmEwYTg5MzQ4OGZjMjViZjVhN2NkNDE3ZTEwZjcyYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b62b4bf14464123b85ed6172ab32f3c",
+      "statement": "The author certificate is self-created on first build against the public Tizen Developers CA with validity capped at the CA's own expiry (2027-01-01), so installs and updates signed this way are expected to be refused after that date; continuing past it requires a Samsung certificate tied to the TV's DUID, which is a different author key and therefore a fresh install.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/README.md#L126-L130",
+          "version": "repo-lines-v1:sha256:c665e43afc30138d35e1fc4ce4d29ffbe01016f0f991f4dab9a28b095e024d75:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRlNjkwYzljZTliNjkxZDg5N2QyYTY1NTg3ZWZjZDU5ZjQ3ZDcwZjcwM2E1ZmUwZTBhZjk0ZWYzM2YwMzU5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM0NzkyZTBkODA1YWYyMjBkYWNjYWNhOGViNTBiYWYwZjUyYzM5NGQ3NDcxNjY2YWFlMjg1ODY1ZDY5MjFhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQ0ZmRkMmE2YTU0MzRiYTRmNTM4NmE0Y2RlZGQxYjA5YjhkMmJmMzNiNzAyYzJlYjNhMDgwZWMzNDk5MjA3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTczMmFlYjY4ZjMzYmRmYzYzMGUwMjYxNDQzNzJiZjZkOTBkNmZkMGMxZTAwOTI3ZTA0MzEyYzY4OGYzZTBhZSJ9"
+        },
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L50-L65",
+          "version": "repo-lines-v1:sha256:838b0b8e018793e2ad934e383ad884755e385e62727a61988f0b98236db5780f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNTQyYTM3YjBkMDM0NDc4M2YyZDllYjlkY2Q3NmRkM2QzZjA5OTRkMTk3YWIzYjIwNzVlMmE0NGJhZTQ0YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNTBjMzZkMzRlODNkZDU1NjNhZjI5Mjc5ZjllNzMyMzRiMGY4NDE2MGYyY2EwMGRkNzMwOTI5ZTdhYzcxZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiZmE5MTNjNjdiYzE0NDYxOGYzNmExN2M1OWNiMmQxOWQ3N2U4YzBiZDg3OTJhOTcwZTYyNTI5NmRjOWRjODEifQ"
+        },
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L73-L73",
+          "version": "repo-lines-v1:sha256:bffa9559437eff8cb051bacaf9cab0bdf7752b0e821cb65ec36d24c7b0adfb5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmYTk1NTk0MzdlZmY4Y2IwNTFiYWNhZjljYWIwYmRmNzc1MmIwZTgyMWNiNjVlYzM2ZDI0YzdiMGFkZmI1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmYTk1NTk0MzdlZmY4Y2IwNTFiYWNhZjljYWIwYmRmNzc1MmIwZTgyMWNiNjVlYzM2ZDI0YzdiMGFkZmI1YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEzOWY3ODJmYmVlZmNkMzA1MjFkN2ExMjc0OGNhOTUzMmI5NTBkZThjNGNjMWRjMjJiN2Y4ZjA1MjFmMzEzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIwNDBlMDk1YTk0ZTJhZGE3NGU0MjFmMzcxODc1MWE5MWE4MTBiZmQ2NmY0OGY0ZTkzOWM3Yjc0ODBlYjY3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76079d469b4e431ba6f5e49d8aad5384",
+      "statement": "The distributor certificate is Tizen's public sdk-public chain, downloaded from download.tizen.org and checked against a pinned SHA-256 before use, and the SDK bundle is extracted with the platform unzip binary.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L16-L47",
+          "version": "repo-lines-v1:sha256:ceff8642e3d1600c193fa36e9aae5dc92e72687c3c640d918675e63139422642:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YWQzZDI2NGE3OTI0YWM0OTYxYTAyZmQxZGQ0MmVmYmZiMTljMTc2NjMyMGZkZTIwMTkyM2E3NzcxYWJmYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MDBiZWQyMmJmY2Q5OTc1NGU0ZmExZjdhYWZhODdiNTQ1MmNlYzFkMzRhZThmMDI4OWUxZDM0NDk5OGMxNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4MDQ0NzBkY2YwZGY4NWY0OWIxYjIxNDM0NGEwYzUzMGJiZjdhMjMzNjA2MDdjODhjNThkMDVkMmIwYWFjNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExYjk4ZWY3MDRmN2FjMmZjMDViMzdiZTY0MDM3NWMzNmM2YWI1MDY3ZDVmNmExOGJiOTlhYzU1NGI1NWNlMGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0bf3d6b0f024343afe8fbc01229a1d3",
+      "statement": "The author key is the app's identity: the TV only accepts an update signed by the same author key, so losing author-key.pem or author-cert.pem forces an uninstall — which also destroys the app's saved settings and stored key — before the next install.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/README.md#L118-L121",
+          "version": "repo-lines-v1:sha256:3758dc3a0404d41fe37f45c216d1b4011de2dc5f9ade76506cc8688a1f4f8477:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBjNmE1NGJmMWU2YTExMzhmYWJkOTY5NzI5ZGNhNDA0MTQzNjY4MGE2ZjlhOTY1NzgwZThkMjZkM2Q4ZWRhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE3YjY5NmVjM2I2NDFkOWE5NzdmNzVjMWNkM2ZmNDYwMTVmZTFkZDdjNzJmYmI3MWEwMGE5ZTdiMzNjMDI3ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI4OTU0MmQ0NzRhY2I2NTMyYjM1NTBmODJlYWI5OWQyYTY3NTZjODExYmJhN2UwN2Q2NzBiMGY3MmZlNzE5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQzZTIxZTQzMmRiMDI3ODg3ZTIyOTRmMmYxZjM1NGRmOTU5MDlkNmExMzgwMjg1MDAyNmQxYmJhZTEwMGEyMSJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L138-L138",
+          "version": "repo-lines-v1:sha256:ec82b1a7ecd500ed2e75f2883239e2bd89f267f1985900d551a5e0197fa53c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM4MmIxYTdlY2Q1MDBlZDJlNzVmMjg4MzIzOWUyYmQ4OWYyNjdmMTk4NTkwMGQ1NTFhNWUwMTk3ZmE1M2M0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWM4MmIxYTdlY2Q1MDBlZDJlNzVmMjg4MzIzOWUyYmQ4OWYyNjdmMTk4NTkwMGQ1NTFhNWUwMTk3ZmE1M2M0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDlmNjJjZTNiNDI0MmZiYzlkNmY0OTFlODRhNDBmYTBjZmExYTY3ZTQ1NjVmNTYyMTUwODk0ZmRhMjMxYjA2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/lib/signing.mjs#L5-L8",
+          "version": "repo-lines-v1:sha256:faba546f247b2de89af6c61a02c7a139c20506f9cec2f378dfa7347e23422c9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBkMTkyMTJiZDRiODQ0OWU3MjkyOGE4Mjg5NDUwODFhMWZiOTFhNDNjMzFlYmNlZjRiMTNiYWJkNmExMmViMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjYzYTJkZjhiYTM2ZWM5MDI5NjFiOTViOGNhZDgxMWI1OWFmZGM4OGNhZTg0MjkzNzM3NzIzZWQzY2JiYmUzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhkNzA4MjA4OGRmZTQwYjBiZTk3OTE1MGIzNDU0MDdkMjBjZWFmZDU5YmRhNzMyODA0MTg4MjJmYzEyZWY1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdiNzA1YTJjOTA1ZThiMzkyODJlZTVkMDQ1YzM4N2UzYmMwMjkwZDM3NmNmM2JhMjU5NTJkMTdmNmY5YzVkYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a4b312102fe74ea9a93b3aa973a7ae7d",
+      "statement": "A keyed .wgt embeds the Worker key in frame-config.js, making the package exactly as private as the key: it is written into the gitignored tizen/dist/ with mode 600 and the build's manifest records keyIncluded so a package can be identified without opening it.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L15-L19",
+          "version": "repo-lines-v1:sha256:f7f34b7ec11f0be7b4a2a83bf9d62048ea589d2557a8a62399aaaaf7608555bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmYxNWJhNDA4ZGFhNWM2MDE5NjliNDM2NDc2NzVlNGZmYjVmYzM0MDBjZmQ5ODc4OTk3NzNkZjAwZDNhOTUzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRmNzU2OGU0NmZmN2U0OWYwZGYxMTUyMmVhZWZiN2MwOTk3ZGY2YTQ0ZGM4ZDVlZDBkNDJmYmRiNjc4Y2MwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVmZjZkOGE1NzdhYWEzOWNmYTVkN2FmNGJkMzIyY2IyMzhjNmUxYzQxNWZkNjg2MDc4MGU4ODM5NWNhN2RmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L126-L136",
+          "version": "repo-lines-v1:sha256:823456f6c79b927ae3f01a1c5824703de6e563a0d7656d34566dc04f3bc337a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNGE2MGRhNzRiODM1MGU0MjVlYjI5MjNjYzE5ODIyNzBlYWI0OGJjZDgzYjQxODdjODI5MTYzMzA1OTMwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MzkwYzJjMTBmYmIzOWY4NTZlZDYxNjhmMDg2ZTJhYzZjZDczNzBiNGYwNDY0YmE2OTRiYTAyNmY3MGE5YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNDQ5NzczOGZhZDRkNTE2MzVmNDEzYWI1MGI3YTUzNWNlZjdlYmYyMjM1NzIwNWZmZWYyMjJhYTYzMGU4MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZTQzYjA5MjdkNDM5OWRjNjk2MTc4ZjE0OWVjN2JiZTcxOThhMjE1YjQ1NDI5ZGRkMmI0YjJjZjZjNzkzNmYifQ"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L15-L16",
+          "version": "repo-lines-v1:sha256:ab556ee7444f81b5abf41ce9a91fcd8b87bf909f0e2007b911e587872d8ff860:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU3NDE2ZGQxMjA5ZGVhMGE2OWRhMWFkNmVjYTg5MTU4MDUzZDBkNGU5MWIwY2QzMzY0ZDMxZmY2NDNmMmY2MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU4NGE4OGI2NzZkM2JhNWFiYjRmM2UzOWRmMGNkNmNhMjY3NmU5ZWQyYmViNjZiZjIwODY4ZmFhNjZkMzJjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUwMGVkMGY3YTc4MDkzMzQ0ZTdhZWIzODM0MDgwODhmZWNhMTJjMDZmYWRjZTM4ZjA5ZTJhMTI4ZmJlOTBhNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFlZGExMGMxNmM3ZDNkZjFiYmI5YWJmMjcyNDE5ZmM3ZjExODMxNzI5ZDY3MGE0ZWY5YTY2ZTAwNDk0Y2Y3NSJ9"
+        },
+        {
+          "resource": "repo://tizen/build.mjs#L75-L76",
+          "version": "repo-lines-v1:sha256:1d05a08ba7f8563db8eb70637208eae0e1ffc293b1d4eecf1066db477203d430:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU4NzA1YTZiYWMwYjIzZWM2NTQxYTUzMmU2ODM4NWZjMDg4MDJhYzU2MGU2NDIwNWIzMzFmNzdjMGZkMzNlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE3M2QyMmVkMTUwMmY4M2VhZjFkZmQwZDUxMmYyZjE1MzMzNTc4ZDdhMmIzY2VhZjNlZWQ5ZDYyYWMxNTk4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTQ0OTJlNjc5MmU1MDc3NjZhMjgxMjFiNjk5MzYzZjM4YTliM2EwOGJiYjVjM2IwYjQxZTY4MzA0NTNhODJkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWEyYmMxNTE3NjJkMjc2YTg1NmM1ZTAyNzE1N2QxZmY4ZmZlN2ExNWVlZTgzM2RiOTAwOWRkMTdiNmYyYWY3ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e9911138e6648e2b730906f585992ad",
+      "statement": "Neither a --demo package nor a TizenBrew module may contain a Worker address or key: tizenbrew.mjs aborts unless the copied frame-config.js is the empty FRAME_CONFIG = {} placeholder, and it publishes nothing, leaving `npm publish` or a public repo to the operator.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/public/frame-config.js#L1-L3",
+          "version": "repo-lines-v1:sha256:86fbdb2c28bf57affcf2799ee8d263bca0a894dc73722783ac9dfe5e9b517a3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdhN2E5YWFhODhiOGU5MDk0Njc4OGMyNGEyMTY0ZDllM2JmZDYzNWQxYTRlNDU0Zjc5MTQ2OTU3ODAxZmJiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdlYzY3OTRjMzAwYjI5NDI2ODZiYjVjMWU0ZTE2YTIxZTFlMmU1Njk3YjJlOTNiNjczNTE2ODk3NWQ4MzExNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L26-L28",
+          "version": "repo-lines-v1:sha256:c9c84efb6c448f1ca5fbe00a31961c176317cb0b1f894d260427fa481d3eace3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg5YWE4NjMxYWY3NjQzMjAwZDAyY2UwYmUxMjE2MTE4ZGY4ZGNhMWE3NDM2YTIyYTUyNDU5MzRlM2FkNDkzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjFjMDEyYjhlNzkwOTVhZTdiOGRiMDMwZGFkODliNmM4ZGIwNWU1NGEzMGRkZWVlNWY3ZTAzMzU1ZDU3YWQzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTc4MTFkOTc5ZGI4ZTQ3N2QyNGJmZmZhYTI5ZWMyYzRhMDNlNWViYjg2NTRmN2Y0NTViZTY0NmE4NTYyOGRmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODdkNjZjZWVkMjhmMWU5YTZmMjY4NmQ1NzMxMjY1M2FmNDVlN2M2MDdhYzA0NzcwMDU4MWQ5OWE3NjE0ZWE0ZiJ9"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L48-L49",
+          "version": "repo-lines-v1:sha256:f4c84fbaad890a14cd23258e563b9ef0fc824274b7c5f682387fe10978f30580:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkyOWUzZDBhMTUxMTkwYWIwOWFkYjIwZmI3ODFmZTRiZjMyMjgwZDVmNzE4ZTUxMGE2Nzg5ZDcyYzAzZmRhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIwM2U5ZGRiYTA3NGRjY2VmNmRiNmIwMDAzMDJlZGEwZGUwZjZhYmQzN2MwMGMwMGI2ZDRiMjU5MDU5NTNmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDQyM2U1NTRjZTcxMTM5YzIyMTA3ODg3OWIyZGFjYmQ2ZGIxYWZlNjAxODA4OTI2MGRjMmE4ODZmMDU4Y2JmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L9-L10",
+          "version": "repo-lines-v1:sha256:de53c66bf2b86ec6a3e5e1f83f96ebcad61bcee8a08e0f443e1613a24b41daed:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdiMzFmY2RiODY5MzkyZjAwYzhjNTZkYzE2NmZlMTNjNDFjNWExMWJiOTFmNjNmMWE5OGQzMTIzY2ZiN2NlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhmYjhiZDUxZWJhYTdlNjRlOTY2ZDJlNjk2MWE5MTEwMTlhNjIzMjc1MGIyNDQwNjA2YTdmMDEzM2Q1NTVlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUyYjE1Y2RhNzlkNThhMzgxNmIwOTAwZjc1M2QzNTZmZTE3OTdjODkwZTk3YmI0ZmI2ZDRjMTM2YzVmNDAxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU3Njg4ZmNiMDljMmY5ZmI2ZTg0YjM1YzVlMDFjMGQ2NTljMTE4OWRkZTY5ZDg3MTc0MGZiZjczZTdmODJhOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddc7486f1ebd4553a07dd21cf3e12dfb",
+      "statement": "The TizenBrew module is the same TV build packaged as an npm app module declaring packageType app, appPath app/index.html and keys taken from MEDIA_KEYS in platform/tv/tizen.js, because TizenBrew fetches modules from cdn.jsdelivr.net and serves them from a single 127.0.0.1 origin that every other module also shares.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tizen.js#L6-L7",
+          "version": "repo-lines-v1:sha256:c6f45651efd2a3a48979c41a431db16e1646827558c436979c4192559ae446d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNiYTAyZWMzOTI1MDIwNGE5ZDVlYWI4N2I5NWIyYWVlMzI1YzA2MWFmYTc5NGZlZjFiMzE3NmZjNGVjMTZiNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5Nzk3N2JmOTY2NzU3Y2UzMzY1MGQyY2RhY2EzNjFkNjZkOGI0NWZlMjE5YzA0ZTFiYmVlZjE5NmRiZDQzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY3ZjRkOTI5ZWNhZTYzNmYyN2Y2NTljYjdhZDllODZiODg2Y2M5YjJjYjhhOGFhMDkzZDY0Y2QxMzkxOWNmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQ1YTBjNTNmY2NiMjM0NWRhYmViNzAwODBmZDFjNjNmOGFhZTdkNDc0ZGQ5YmRkODA0NzljYzhiY2EwMDQyOCJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L161-L175",
+          "version": "repo-lines-v1:sha256:82c323766bdbb3a5e1a08d532f98d29ca56f2fe6c37900f77d13dab84a119813:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYTZjYWRkOTE4NTAwOGE1ZDEwYzhkNjEyYzYyNjA5MzhlMzY3NmY1NDgyM2YwMGE4NjBhNjk2YzY5NjAyYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YmIwMjQ3MGVmOTNjMWU3NWExMDg3NjQ3M2I3ZDBkZGM5Mjk4ZTA0N2Q2YmI4Nzg4YTZhN2UzMzRkYTNhYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljYzM4MDE4NDJkNjc3YzljMTJmZGUyNWYwMDg0ZTc0YzZlMjk4MTExZWU1OGIyZGM3NjY1NTFiZTdhZDBkZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3MzkzNTVjZmE4M2NiZjc3NWRjNGNjYTJhZGU5Njk3ODQxMzFhZDQ4MzQ4ODAwZWU5Mjc5YzM0YWFhMWZiZDQifQ"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L15-L15",
+          "version": "repo-lines-v1:sha256:42d009df376f1dc21322e17f33ba68785b7a1049940d560f0944160b9ca58c2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkMDA5ZGYzNzZmMWRjMjEzMjJlMTdmMzNiYTY4Nzg1YjdhMTA0OTk0MGQ1NjBmMDk0NDE2MGI5Y2E1OGMyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJkMDA5ZGYzNzZmMWRjMjEzMjJlMTdmMzNiYTY4Nzg1YjdhMTA0OTk0MGQ1NjBmMDk0NDE2MGI5Y2E1OGMyZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDFmYzlmYjI4ZDg1MjBkZTExNjY0NDBhODYyNmZjYzlmM2QyZjRiMTlhODY4NzM0M2Y3ZDBhYTU2MzY5NTAyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzIxNjM1ZDBkZDcwMzcwYjVhZDQ2YTQzMTA1YzI2OTM4N2IwMDIwY2M5ZDFjMWY0ZDY2N2ZmNzE2ZDExMzcxNCJ9"
+        },
+        {
+          "resource": "repo://tizen/tizenbrew.mjs#L21-L40",
+          "version": "repo-lines-v1:sha256:00fa663ed13858293197c6726804212ad5e1ce1fb1154200364fc6d602c4b48a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhNWU3OGQ0YTQ2MGUxMDU5OWIzMTAzZjMwNDNiNTFiZWM2YzFjYjZhNWQzNDkzNGU1Yjk0YmU5Nzc5ZTZhNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MzkwYzJjMTBmYmIzOWY4NTZlZDYxNjhmMDg2ZTJhYzZjZDczNzBiNGYwNDY0YmE2OTRiYTAyNmY3MGE5YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlOGM2MzUyYWE0MjQ4ZTQ2MDMzYjU5YzFiZDlhZmQxZDAwOWE5M2UyMzYzODllZTg2MDk4MTVhZjViYTlkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyMzk5OTUzYzdjMWYxMjAzZWFhM2ZlNzJhMjU0ODgxYTNhOTJhMzdhNWEzMmY0YTVjZjI2YjFkYTBmMzdjNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a97fbfa887e47f49312afa4f762341b",
+      "statement": "lib/zip.mjs is a minimal deterministic ZIP writer — fixed DOS timestamp, UTF-8 names, deflate level 9 with a store fallback, Unix 0644 modes — producing identical bytes for identical inputs and ordering the author signature before the distributor signature.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L125-L125",
+          "version": "repo-lines-v1:sha256:a46d2063aabfcdeeb125217f01160cc3494edc4fe37b5493ba88ff2d5c3b7642:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ2ZDIwNjNhYWJmY2RlZWIxMjUyMTdmMDExNjBjYzM0OTRlZGM0ZmUzN2I1NDkzYmE4OGZmMmQ1YzNiNzY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTQ2ZDIwNjNhYWJmY2RlZWIxMjUyMTdmMDExNjBjYzM0OTRlZGM0ZmUzN2I1NDkzYmE4OGZmMmQ1YzNiNzY0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTk1N2Q5YTc1MzQ2ZTdjN2QyYjI4NjkyNDZlZTY3NWM2MzNmM2Q2ZTE5NTRiNDllMTYyYTM3YTg1OGU4ZTJlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjgwNmIzYmQ4YjBmNTM0N2FlZDUwNzBjZjg0OGFjYWUwNDJhNDkzNWM5ZjUxY2U1NWMwNTA0N2NjMmYxZTg3YyJ9"
+        },
+        {
+          "resource": "repo://tizen/lib/zip.mjs#L1-L53",
+          "version": "repo-lines-v1:sha256:a81faa712c5bb468f4c124798923a84b5e45d00344ad2708660f0f662eccc6bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNGYzZDk1ZWRiOTEzM2Q3ZmJlNmFmYjZmZDAwMjgzNDA3ZTU5ZmZjZDRkMjRhNzFhYjVmZTdkM2FjZWYyM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyZTJkZDU1MWMyMzY5NGRjNDk0Y2ZlMTc1NGQ0ODBlYTJlMjU2YTJiODdiYWU1N2EwMWYyOTM2MzRkNWU4YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cecfe2dc6a184b4fb2c2c20e480a1b77",
+      "statement": "Next to the .wgt, build.mjs writes a manifest recording the app and package ids, version, byte length, package SHA-256, worker origin, keyIncluded, Home Assistant presence, resident, the author certificate expiry and per-file hashes for both signatures.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/build.mjs#L130-L136",
+          "version": "repo-lines-v1:sha256:789f34bab0bae2204f4018689369fb2c1aa602e8ed0c196de9fb11514e5d279d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3MjlhMDk0YzA5NjJhNTA4YTFkNDIyMGQ1ZTBkZjc3YTVkYzVmMWMxZDFmZjYxNjVjNGFhNDg0ZjM0MDI4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQzOTBjMmMxMGZiYjM5Zjg1NmVkNjE2OGYwODZlMmFjNmNkNzM3MGI0ZjA0NjRiYTY5NGJhMDI2ZjcwYTliMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTkwMmI0OGI1MDdkOTlmMjkxZTI1NTNhZGI5MDkyZGQyOGM4YWNkMDM2YThmOTM0N2U5NTIwMDEwNjJkN2ZjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFlNDNiMDkyN2Q0Mzk5ZGM2OTYxNzhmMTQ5ZWM3YmJlNzE5OGEyMTViNDU0MjlkZGQyYjRiMmNmNmM3OTM2ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1acaa2ddbebd4baa886f952186b10612",
+      "statement": "Every install.mjs step is validated against the TV's own app registry rather than an SDB exit code: install requires 'install completed' in the TV output and then KtchnFrm01.KitchenFrame in `0 applist`, and uninstall requires the app to be absent afterwards.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/install.mjs#L1-L3",
+          "version": "repo-lines-v1:sha256:55d9f9121e1f322f50ae3f1d82ceb78abbe9e5e24800b8eed0275ee3754572ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODk3MjE5YzI3MDQwZTFiZmYyMzhlNTIyMWU4ZmUxNWI3MGRhMTExM2JmNzQzM2ZiNTdmYWVjNGZjMTJjYmQ1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAxZWFkOTM2YTIyODFkNTNkY2MwNjRiN2UyYTJhYjBkNTNiOTJlZjNlZjdiMzRiNjY4NjczMDA3ODk1Yzg2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGQ2NTAxOGZlMWExMTIxOWU4YmZlNTQ5YTAyNmIwYWU1NmVkYWMzY2U0MzQzZjllOTIwZDUyNDhhNTY5ZWFhMCJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L37-L37",
+          "version": "repo-lines-v1:sha256:5c732a52335c8c3c008a4a9bdfbd87341917766ec72c84552125d8724ece9389:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM3MzJhNTIzMzVjOGMzYzAwOGE0YTliZGZiZDg3MzQxOTE3NzY2ZWM3MmM4NDU1MjEyNWQ4NzI0ZWNlOTM4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM3MzJhNTIzMzVjOGMzYzAwOGE0YTliZGZiZDg3MzQxOTE3NzY2ZWM3MmM4NDU1MjEyNWQ4NzI0ZWNlOTM4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VkNzBjM2I1Mjc1Y2I3NWUyNWYxZTc1YTM3YzMwZWIxY2I5OTI1OTU5ZTY0Y2E1OTNhODVmOGZiOTgxZGUzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE0NjlkOGJkMWQxOTNhNWY4YjJmMTBiYmJlNGM1YjJlMzYxOWFiMTkyYTA4OWVlMGFiOGI1OTdhZmIzZjBjMyJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L50-L64",
+          "version": "repo-lines-v1:sha256:059b2a357d08b682e4198d475612a280ebbdaf5eac3cd6475def850327840b1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOWY3NWMwOGJmZjUyMDgzNDhkNGY1OTc5ODVmZDU3NTljYWIxYzRmZTkwNTJmZDgzNDVhOWI0MWEyYTQ1YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NTk0Nzc1YmYyYTU2OTlkNzUyYWY3NzJiMjVjNDdmMjAwZTcxODZjMzdhZDQxMTM1NzgxMmQ3YTU1Y2ZhZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NGFmNDhjMmJmNzQ3Y2NkNzM2NDMwNTg4MzljYWUzNDg1OTZiYzJkMzAyYWMwMDBhY2VkMzRhMmZlZGY1NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28419d3b8e9240edb976421aee927e97",
+      "statement": "install.mjs resolves the TV from TV= or tizen/.tv.vars (defaulting the port to 26101), refuses to continue unless `sdb devices` lists that target, and logs raw TV output for install, uninstall and debug attempts to tizen/dist/logs/.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/install.mjs#L21-L48",
+          "version": "repo-lines-v1:sha256:4af5d3e8a96709fc209014d86f20069f9cfa44aafbc65258b563446a1412298a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNjhkNTdkOTUyOGMzZGY0MDcxZWNkOWUyOTZiMzRiNDY3ZDUxZmM5NmVmZjAwMzllZGQ4NDcyZDZlNWU2OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NTAyYjU3NWQ5YjViMzkzMzNhODAyMWI4MDU1MDY2ZTgwYWNkY2UzYTc0MTRhNDRmOTE5Y2MyYWFjM2UyOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzM2ZlOGFhZGM5NGE0ODc3ZjM0NjhlNjdlNzVlMmY5NWEwZDFlM2YxMmViMGQzNjg2ZjgwYWE3ZjRhNzUzMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjNDdlNDI1MmFkNjAxNDY3NGY3YmUxZmQxMWM3NjIzMjNlMGFlYWI3OGFiMmRmZGQ1NTE3ZDcyNDNlOTAyNzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92005da191654c709ebb80c9e6600011",
+      "statement": "--debug does not install: it restarts an already-installed app with `0 debug`, bounds the call to 30 seconds because that command has hung on this firmware, parses the DevTools port out of the reply and forwards it with sdb.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L13-L14",
+          "version": "repo-lines-v1:sha256:cceb2bee1e3b1dc9b1691d8f0ae83463c6ed5d183f8e51ca4d1a5ecad24452cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTI3ZjVlZmNjODgzNWE4MTQwMDE1MjMwYWMwOTEwODc4NTJhM2M2ZTRiNDIyNDExOTcyMTE3NDM1NjE0NThkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwYTBiMWU1OGYwNWRhNWQxMjUxZGFkMzFjMWIxZjVjZmEwNmMyZWUxZTE1YzUyNDU4YmIxMmQwNWJjZjFlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFhNjE2YTRmMjU0YTY5MWJjZDg2NWJjNjNiMWZkNDE4MDgzOGY4MDllMzkzNmI3MWVhM2FmYWUzODRlZGYwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRmYTFlZDA2MjVlYTZiOTA1YmQxNDcwOGZmNDgyNzIyMzVmZjkxNzBmNGNhZWYzZDYxNTExMDgyMTJlYjQ0MyJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L66-L76",
+          "version": "repo-lines-v1:sha256:929c71ddd9be375d7886318d323df726cf78a0fdeb30b1f27fabe139a8a550e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1OWM3YzVkNTEwOTlkY2UzZjk2MzM3YmUyYjFjNjg2ODY3MzBjZmJjYzQxNzhjMTNlNmUyODM1ZmFkZDYwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkY2UyNDUyNzdmMWI5YjZhNDMzYzNkZjYxNDBjNDhiM2I2N2RiMmE5ODM2ZDgwYmNiOTRlODM5ZWFmNTBiMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YzIxNDEzNzU4NTA4NWE3NjI0MjBkYTgwN2JlNDJjNTM4NjllMWE1OGVjMzNhN2M5YjZhMGViNGIyMzgyYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMGM4YThlMWZmNzM4NzkxZTg5ZjQ4NWE4NTg2MDFkZDQwOWI4MGU5MmI0MTQyNzcwZDE0YTYxNDI2ZWJkY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bef635d3125e47558321f6ed54a0549b",
+      "statement": "Upgrade is a version bump in tizen/package.json plus a rebuild and reinstall; the TV replaces the package and keeps saved settings as long as the author key is unchanged, which is also how a demo build and a keyed build replace each other. install.mjs performs no version comparison, so there is no rollback command.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L22-L22",
+          "version": "repo-lines-v1:sha256:5de7d28685a0840e3eb6a0b76fed622df04f0c1a359895fde61b41e5d86e068b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlN2QyODY4NWEwODQwZTNlYjZhMGI3NmZlZDYyMmRmMDRmMGMxYTM1OTg5NWZkZTYxYjQxZTVkODZlMDY4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlN2QyODY4NWEwODQwZTNlYjZhMGI3NmZlZDYyMmRmMDRmMGMxYTM1OTg5NWZkZTYxYjQxZTVkODZlMDY4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VlMzgxMTNjNDViNWRjOWYzZjMwOTg3OWZkYTgwMTgwYzQ4YjU2NTE1Nzc1OGI1NDBjYjllYzIwZTljOTMzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk1YjRmNzE2MTYxMmRlYTZkODliNTBlYWFmYTFhNmRkMTU3ZWEyYjQ0YzkwNjM4MDMzZWYzZjIxNTA0ZjY5MiJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L147-L148",
+          "version": "repo-lines-v1:sha256:15844bb61b4366afcfad2d4b9bebccc91dff7a0c87e1bca1758b62b4b0b165e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZmNmM1MzAwOWUxYTZiYmZmNTAwYTBjYjFhMThiZTZmYWM0NmQ3MTU1OWE3OTRjM2FhMjk3YWIwYzY0N2QyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFhYmQ5YWYzYmJmZmI4ODE4N2M3ZjU3N2ZmMGFmNDIzMmVjMmVkZmRlNDE5ZTAxNGY5ZWVlNTFmMWYyNDUyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1NzdjMDRhYjgzNTEzNjUyNmUyZTc4YTUwYjA1NjE5MTFlYTg5ZDNkZjI3YzllNzBmOTdjZWE5YzBkNGUwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg5YWY0NjY0YTZkZmRiZTZhZTgzMTJmMThlYjdjNTFiNGNmZGZjYmE5YjRjMWRlMjA2NDk2ZTMxMzJkNGU1MyJ9"
+        },
+        {
+          "resource": "repo://tizen/install.mjs#L55-L64",
+          "version": "repo-lines-v1:sha256:5c0356323bb390e0bcb8c2795890d08839886c57db7266c02f7ba5efe55e752b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1OWJhOGQzODVhODA5NWRkNWFiY2M4MjkyNTBmYTdjYzViY2YyODkzNzU2M2ZhM2QyMGRjYTJlMGVhNWYzNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZTdjNWQ0YjhiY2M3ODQwMDJhZGUyYzg5YTE4MDljNjk5YjY3NTExNDc4OGJhZWI5Njk0ZjQwYjc1OGQwNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NGFmNDhjMmJmNzQ3Y2NkNzM2NDMwNTg4MzljYWUzNDg1OTZiYzJkMzAyYWMwMDBhY2VkMzRhMmZlZGY1NTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1a44535a1d242de9cbb0a11892b4f88",
+      "statement": "A packaged-app failure to start surfaces on screen as 'Couldn't start: …' and boot.js retries an unfinished start up to three times before giving up.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/public/boot.js#L1-L16",
+          "version": "repo-lines-v1:sha256:78887da8c380b27f1113e3dc7a25a7a668bf1e67318c6102e98f1947f1fdd50d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZGY2NWQxZGM2Y2U3MWMzZmM5YTg5YjQzY2U3MGIwYTA1YWU1NDY3Mjc0MjU1ZmM5OTgxOTljMThjOWJmZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZmFjNWEzMDM5YmJhZDI4N2FjODE1ZDUzM2NmM2FiZDRiNDIxNzkyMGNiZTJjOTNiYjM0YTZlMzAwMDMxNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L151-L157",
+          "version": "repo-lines-v1:sha256:c156065536d243cbfebeb077a093c282c5e43254d4281c86fb6859f338686521:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQ4ZmRmYmZiZTdiNDFmMDhjYmVjNmUwOTU5MTY4MWJiMzczZTM5NGZmMzczNTI3MTljMDgyOThjODVkNGEzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjBlYjg1MWFiZDNiOTlhYTZmZTk0MGZkMDMxMGVhOGMwZGRkNmE3ZjYwY2RkZTdiZmNjODA3YjdhYmY5MTQzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk5NTkzYTg1NTFhZTU4YTVjYjhhNjlkOWJjZWMxMDcwYmUyOTZiNTI1ZDc3MTc1YzI4Mzc2MjU2Njg0N2U3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWNjMzgwMTg0MmQ2NzdjOWMxMmZkZTI1ZjAwODRlNzRjNmUyOTgxMTFlZTU4YjJkYzc2NjU1MWJlN2FkMGRkNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45fa8c1ea7054dbda7430742672e7bd0",
+      "statement": "The device checklist is instrumented with a no-key diagnostics build (--demo --diag --probe=<worker url>) so every checklist item is readable on screen through the overlay lines that platform/tv/main.js contributes, and the probe answers whether the TV applies CORS to a packaged app.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L45-L61",
+          "version": "repo-lines-v1:sha256:106e01f7f5d1fa2f8c245f4101c3f8575e1d33b625547871cedb28270d8edeb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkN2QwM2E1MWEyNTQ2ZGRkOGIyMWM3MjZkYjM0NTI5OTEzODdiZDNmYzk1YWE3NDU5MDE4ZTRmYzgxZGI3OTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyOTRlY2Q3ZmMyY2ZkOTVhYTVjM2FlY2RhNTg3MTI0MjI1YWExM2MyZDE3MjVmYWZhOTFjMDA2MWI4MjZiZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L50-L56",
+          "version": "repo-lines-v1:sha256:6e14a33c6ebe94b141d5e5bfe85deaa03c1843cdcfb4ed9cdd7c0db32a10acfa:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmODRmMWVjYTlkMjhhZmQzN2Y2N2E1MWEyMGIyMTQ1ZDc0ZWMzODk4ODM0ZGM2OGRlODI1OTYwYTkxN2E3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzYyYTI2YmMwYWIzNzVmOTQ2ZTViYzEyZjdjN2VkMjU4MGVhMTg4M2E3NjNlYmYyOWE4NzNkMjYzNGU4ODBmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzkyMDNmODg3N2UyZGM5ODQ3MDU3Njg2NjM2NmNlZmJmMjg3MDM1ZWM0Mjg1NzBkZGVhOTU5Yzk5ZTkyNTBmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdhOGQ5OWUyYjQ5NGIyZDY3ODE4ZWFhN2EyMWRkYTg1NWY2YjkxNTg1ODAyNGQ4NDliNDcyNWY1YzNhYzczMyJ9"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L9-L14",
+          "version": "repo-lines-v1:sha256:3b497ea16c26d834df5439aaf090df9a60c0c4f30e1416365c22ad77170d3cff:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM4ODZjNDBlM2ZiODQ3NTI5MjYxNGVlNGRmMmIxNDI2ZTc4ZDQxYWY3MDk0OGY5OTAyZTgxNzU2OTc2Y2VhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwYTBiMWU1OGYwNWRhNWQxMjUxZGFkMzFjMWIxZjVjZmEwNmMyZWUxZTE1YzUyNDU4YmIxMmQwNWJjZjFlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWFjOTgyODVmMGMyMTQ5YjI1NmZiOGQ4ZjBkZGVjODA3OGFmZjIyNGZhOWU4YTYzM2Y1MmNmMDZlOGZlNGY4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRmYTFlZDA2MjVlYTZiOTA1YmQxNDcwOGZmNDgyNzIyMzVmZjkxNzBmNGNhZWYzZDYxNTExMDgyMTJlYjQ0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e372d36f1814b24a11458a112ec6c0c",
+      "statement": "tizen/tools/drive.mjs can drive either a desktop Chromium 76 at 1920x1080 or an already-running TV app over the forwarded DevTools port, with step files of key/shot/eval/wait entries; on the TV only eval steps work because Page.captureScreenshot does not answer on that firmware.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/README.md#L210-L211",
+          "version": "repo-lines-v1:sha256:b202b4f99c71ef25ddf92601cd8549534e0d678ffe4936576d6889bc575ffaf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJhODE3MDE5YWFmYjc1MDA5OWY5OWNkOTQ3MTdkY2Y1ZjhkZTZkYTM5ZGMyMTNkYjM2ZTk3YWUxNjNmNjVkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE2YzRiZmI5ZGQ0YzMyM2YzM2I5YjY4MDJkNTFkNDUyNjY5MTMxZGFiYTgwMmViNWU1OTcwNzhkY2ZlMDVlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Q0Nzc3MzA4MDgyMzRkYTQ1YmZkYWNhZWNjZDE0MDdmYTdhY2Y0Nzg5YzljZDE4ZDY4MGQyNTA1MjcwNGM3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFiZTQ5M2MxM2EzODE5YmIyMzQyNTJhNTc5ZWVhM2IyMDVjYTc0ZGEyOGVlY2UxODkzMTNkYzczMTg4MGViYiJ9"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:69be1eed56cd08f8304b7771ddb67cd3c60b2cf1fbb419d535c9e2a0dabed0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTdiMTc5NGViYmE2Yzk3ODI2YjBjM2E3NWFmMzZmMTBkMWQxMWZmNGYzZGU0ODU4ZDdmZTI0MjA5ZmViM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODFkZGI3OWY5ODY0Mjc3YWYwNDAwYzc2MzNkNDkyODE3OTdkYTlkOWU0YmY1MWZjNDcyNTFlOWY4ODdmYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MThmZTM5MWU1ZmM2YjA3MmJhZjZhYWYzMTg0NTkwMzYyMGRjNTI4MWY0ZmFlZjI5Yjk0ZWVhNTgyOGRlNjcifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L20-L31",
+          "version": "repo-lines-v1:sha256:321b021fe71a55f5d10f991ec4c44bc6eb6a2a8e53d822d197555d938fa855b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZmY1ZTZlOTIzZmQzNzYyZGMyMzhhNThlYjcxODJkNGI4OGJjMTdiMjViOGM5Yzc0ZGIwNTEwZmRmYjVkZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2Y2ZkMjQ5MzAwMjBkMDA3ODNkZDIxY2QxZmVmZTRhNjM5ZjhmNjlkZjg0MjBkYTY1MjkxNDhlOTkxYjkwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZDgzMTUzNGZmNjU5YjFjN2UyZDRiZjVhNzU3OTliODQ3YmI1Y2RlMzc2ODMwZjA4NjMxMTk2NzgzYWRkN2UifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L62-L86",
+          "version": "repo-lines-v1:sha256:c8a659be14e57423b80fc1ecf36d7efa85a9ac5356f942a2e9df08f01ce6a39c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5YzJmODBjZjgyZTk0N2IyYTc0ZWUzNTk0YjFmOWZjNWZjNjA5MjNmNmEyMzM3NWYyMmNjMjQ0ZDU4ZDYxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYjJjYTJkZmEwN2ViMGQ0NTcyMGRiNzZkY2RlNmQ5YTQzNjI0NTNiZDVhNmMyNGY2MWFmOGNmZTA3MzhkNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZGYwYWNiZjVmYzMxOTczZTA2ZTEyZjA0NWI1ZDQ4ZWFkMmE3ODcxY2VmN2I1NGQyYjAzMzIxYTYwZTA2ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2abb5fb5fa5f4f5bae9bd755a54890f6",
+      "statement": "Two things remain unresolved on the real TV: keeping the TV's screen saver off, blocked by the package CSP that refuses webapis' plugin object, and the slideshow's memory over a long run.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L46-L51",
+          "version": "repo-lines-v1:sha256:4d11040cb6d9aecf5a9a1531174ef94f074eff9a9ed41485a0c7fbc741a07f47:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRmZjQ5YzY5MzhkOGQyNzFlMGNiYzAxYzRhMTE3NDZjMjA0ZmE2MzNmYzNkMTRjNDUxYmJlMDA5M2I3NTU5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjgyNzgwYWY5YTVkODcwNDk3NjcyOGY3YTgxOTk3MWU2NzkwZGM5YWMyMDFhMWNhOTU1ZmJjMTkwNDcyNWE4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWYxN2Y4ZmM2NjJkMWU3NzJkMDEyY2IyYmFjZTY3ZDQzMzgwOTMxNjQzMDg2ZWEzNDI0NWJlY2Y0NThjNDU4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBkZDg2NTY0Njk1MThhYzk4OTNiNzBjMTJjMTI5YTc5Y2MxYjQ3YjJjM2QyYjdhOTg0MGY0NzQ0NWM5ZjhhOCJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L206-L211",
+          "version": "repo-lines-v1:sha256:a7d0efa04a840207a97a95133a741d884a2c852dbe9b4689a11341fa5fab3fe2:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM5ZDJhODViNDEyOTY0N2RmYTlhNmE5OTRiMGY5OWQ5NjNhNDQ2YjViZTkxZDc0N2RjMTcxZDgzNTE3MWVlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE2YzRiZmI5ZGQ0YzMyM2YzM2I5YjY4MDJkNTFkNDUyNjY5MTMxZGFiYTgwMmViNWU1OTcwNzhkY2ZlMDVlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYxZWExZDc3ZjUyMGQ4NjYzNDgxZTY2NGIxZTE2MDJmMWY0MjY0Mjk2NWE2MGI0YmIzNjJmMmE5M2JmNTZlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFiZTQ5M2MxM2EzODE5YmIyMzQyNTJhNTc5ZWVhM2IyMDVjYTc0ZGEyOGVlY2UxODkzMTNkYzczMTg4MGViYiJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L78-L83",
+          "version": "repo-lines-v1:sha256:e61c876622ac7827829f2be7d449aacc8694de7cd2e3a8e1948cfdcde5bd7ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEwYjU5MzdmYzAyMTgyODhkNTNkNjkxOGI5ZDM4MWY5ZGY2YzZjZDIyYTU5MGY4ZGFmZDI4NzA0M2NmZGYyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIzN2NhMWVjMTI2Yzk1ZjZiNTU4MWNiZmNmYWNiZDE2ODlhZTdjNTlhYTg1MjAyYzFiZjc1OWFhY2ZiODEyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZmMDc3YWZhMzA3NjUzMzRhOTkwMWQ3NjFmNDQ3NjY3ZDQ5ZTc4ZjRiZTAyNTI0Y2RiNjU3MzdkMmI0NDI0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBhNGE1NWM0ZDU4OTYwYTRhYzlkZDdhMjRjMjAwNmIzZTc0ZGFjZThmZDU4YmU2MDVkOWM5MDNkMGE0ZTkwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_003e1a85f10b49f8974189bd1d651572",
+      "statement": "Whether the app resumes the same page or restarts from saved state after the TV hides it is not established on the device, and the --resident metadata is kept off until a slow cold restart justifies it.",
+      "evidence": [
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L43-L45",
+          "version": "repo-lines-v1:sha256:ef17f8fc662d1e772d012cb2bace67d43380931643086ea34245becf458c4587:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyNGIyZWUzYjBlMTk0MjcyNzI4NjE5MDYzNDhkYWM5ZmZkOGM1MjYxY2FlN2Q3YmZlZTc4Y2ViMmEzZGYxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjg0NDA0MDMxNzVjNjVjNjU3NWYxOTg2ZDdiYWE3NDcwNDY1YTQwZjhlZWEwYzMzNzFlNDE3NzU1OTkyMGUyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNiNzdhNmEyOTJkNGNiZmY0NTYwMDlkYjQxYTUzNjJlZjMzOTM5MjZmOGYwZTE2YWI0YzY2MTY3MGNhZDc5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODhjMmVlZDEzZDVkZTNjZGI0YjA2ZmNjYjdkN2IzN2I5MmIzZmRlOThhZmE2NDg4MmQwMzA4MjI2YzE1M2RhYyJ9"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L53-L58",
+          "version": "repo-lines-v1:sha256:279c826ffa90e397b335ee2b189f7288319de98a327b750a2f56105313afd2f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZmOWZkMzAxMDAwNTU2MjM0N2ExZmU2MjRiYTliNGFkMDljNDdkOTkyYWZkMDEzNGZlOGFiYTMwYThhYjU0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM0ODJkNTdjYTlkNTcxMTRlNDc4NmQwOTc5OTk0OGU2MzliMTQ5MGIzMDc1OWI4Mzc1OTg5MjkyOTY4YjlhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ1N2RhMzY3YWNjYmU0ODgxYWFiOGUzNjUzNTNmYzA3MzM4N2IxMzhiMGViYjcyOTEyNTU5MDBlMmY4MTg5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA3ZTk0MjEyMjcwNTI2MTkwYWUxNzhkZjI3Mjc2MTJlNTJlM2I0ZGViOGQwMWZiMDU4Nzc2YzdiYTAzNzZjYSJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L206-L208",
+          "version": "repo-lines-v1:sha256:3ecb72a183dc24b40c3cb31714ba6eadd6d933e78b49778028c150c57ee8729b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM5ZDJhODViNDEyOTY0N2RmYTlhNmE5OTRiMGY5OWQ5NjNhNDQ2YjViZTkxZDc0N2RjMTcxZDgzNTE3MWVlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzcyM2ExZmI1MDk4OTMwNjhhZmM1ZGQxYjhjYzMxZjc2OWJjMjkzMTk2NTljODNhYTI4NzJlZmQ3NmI1YmI2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWYxZWExZDc3ZjUyMGQ4NjYzNDgxZTY2NGIxZTE2MDJmMWY0MjY0Mjk2NWE2MGI0YmIzNjJmMmE5M2JmNTZlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFjZmM3YjgyN2Y3N2YzY2M4OWJjNGIxNTk0MTI1NTc4NWY0YWE4MDVmNTg5Y2E2ZTlhMDFiMzUwZDhiYTJlNyJ9"
+        },
+        {
+          "resource": "repo://tizen/README.md#L65-L70",
+          "version": "repo-lines-v1:sha256:2a1f6fe3c45d3bcaaa9db529b04b6299983f5308e2b68fce78e680a9100e5eef:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJkOGRkOGM4N2QzMmRiMzQzZmUzNTllZDE0YmI0OTQ3MjkwNDU0ZGYwNzUyODBiYWQ5N2QzMzA3NWNkNTg5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzViZjRlNjcxY2Y0YjhlNGIzYWU1YjM1MDAxOWM5ZTQxMjUzZGQ3Y2Y4MTkzNGUzODY1ZmIyNjQ1ZjZlZmZiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTJjZGI5ZDhjMTA4YzNlYTZjMWE1NGZkNWZhZTVlNDA4MGFmNGQ1NjJlYWVlZDRkZmEzMzJmOWFkNDM3YWUwZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTIwODBlYTQ4MTc2MWQxNDZmMmRiYTk4ZWMzY2M5MmM3NjE3NGQyZGFiZTc3NzRhMGNhYTU4NTdmNzgzMDJkMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-29T18:01:38.058Z"
+  }
+}

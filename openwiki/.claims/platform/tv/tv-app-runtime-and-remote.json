@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6a7d4b97dde8769ab1f14724c5478f2648e344a2a328ca827415a03125a2da89",
+  "claims": [
+    {
+      "id": "claim_e5ad69aaa5cb4dff80e1bf1be6ee6ab8",
+      "statement": "The TV app is a second Vite build of the shared dashboard: vite.tv.config.js roots at src/platform/tv, outputs to dist-tv with base './' and target chrome76, forces a single non-split stylesheet and an IIFE bundle, and its classicScript() plugin rewrites the emitted module script into a deferred classic script at the end of body (dropping crossorigin), so the entry runs after the plain frame-config.js and boot.js scripts.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/index.html#L1-L13",
+          "version": "repo-lines-v1:sha256:a2e97b410f196d6b3be54a3fa85cdc66ed53aa7097023354809a4abbba6e09dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWZjYTg1NzRmMDYwZWVhMjRlYmNkYWU2Yjc4ZjMyNDE0ZjVkZTAzZGExMDg0ZmQwZTczZDcxMDc2OGUzYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MGI4ZDVlYTM3ODk1ZDYzMWEyNjlmY2QxMGEwM2QwMjljZTQ0ODQ3NDJlZDRiZGY3MDQ3NGM3MGMyMWYwM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZWQ4MWNkMTZkZjg4ZDY5MjE2NjQ2ZDhkYWRhNzYzNGIzM2E2OTg2ZTljMjNhNzI2MzFkMTkzM2I2MzVhNTIifQ"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L1-L41",
+          "version": "repo-lines-v1:sha256:6a8552514f6549114efaaf3f6540bccc6b9942c3508c29b6e0ea0087ef9912b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZDU2YjdjZTk4YTY1NDQyZTJhNTY1ZWEwN2QyNjljM2Q5ZGM4OWMxNDkwOGMxZGFiOTBiM2IyMWU0ZjVhZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMDRkODYwMWFhYjlkZWIxZDgyMTUwY2ZiYzA4M2IzZWY0YWFmYTAxYmMwYzBkYWE5N2U3MDY2MjJmYzlkYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b343ad5d4714a3593fe21ab72fea095",
+      "statement": "legacyCss() rewrites the single CSS asset for Chromium 76: every :where(.class) scoping wrapper becomes .class, and flex containers with gap/row-gap/column-gap receive an adjacent sibling rule adding margin-left or margin-top to direct children (grid gaps are left untouched), while a child that already sets its own margin on that side keeps it.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/scripts/legacy-css.js#L1-L57",
+          "version": "repo-lines-v1:sha256:2a4fca359b8b1045d7ea7137698a0c8a8849045a42ac17c698336ecd9723b2ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMzczZjU2YTYwYWQ5NTIwNjcyOTg0NzcxYmQ5Y2JjNmMwZjMxMGUxZWNmODc2MzZlM2RiODJlYTQ5YjI2ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OWJkZDQ1N2I0ZWMwM2UyOGE0YjY5YzhiMzE3NTM2ZjM5ODRkZGQyNjFiYjIyNjk0ZDFhY2VlNjViN2ZkM2QifQ"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L30-L38",
+          "version": "repo-lines-v1:sha256:46536415d3501978b1da9a13b656ad9aedf651680c681869d8a335f38f855f7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTBhMjJhMzhiNjZiMmVhNWIzM2U3MjE1ODY3MjA2NzM4MTM3MzkwOGViYjY3ODA0M2NlNzhlZjljMzUwMzFlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAzY2YzMjJiMjMxYThmOTRlNWRmMTM5MWE2ZTcyNzRlYmUzNDAwMjM2NjlmM2NjZWI4ODZhZWM2MzA4N2YzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjZkZThlMDU5ZDliMzA1NjJiNjU3ZDJkN2UxNWMyZWRlMmFkN2MzZjk2NzJmN2JiMGUyOGZhN2NmNTUzZmE3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIwYzBhZTI2YmU5ODkyNWYzNjYzZWU1OWQ2ZjRiOWU5MmI5OTUzMmZhOTVhNGY1YzgzZTNiNzg3NDhkMjBjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a68f9f3c60d444b85186f458e073d75",
+      "statement": "tv.css (gated on html.tv) supplies the remaining Chromium 76 fallbacks the shared views need — padding-top square cards in place of aspect-ratio, word-wrap: break-word, explicit 100% size on the absolutely positioned .standby button — and defines the remote focus ring per shared class rather than using a browser outline.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tv.css#L1-L46",
+          "version": "repo-lines-v1:sha256:244564eab0f3beeaff51ca2b809863800d4edefd7e403279d6dceee487d4f838:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTkxZjg1ODZhYmRiMjViZDFiYmEwYTdhN2I4OTNlYzRmYTc2YzFmODU0MGRlZTQ5NmE5NmRlMTMzMDNmYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmMwZDAzODliNWNkMGJhZDljZTA0YTQ5MjdmMmY1N2FiOGU3YTNmZTFiNjVmYjI5YjE3NzIwYzhiZmUyNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25c1c989676542d18358ae9fb5f8db4c",
+      "statement": "polyfills.js installs String.prototype.replaceAll on the TV bundle because the Svelte runtime calls it when creating templates and Chromium 76 lacks it, honouring global regex and function replacements and throwing TypeError for a non-global regex.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/polyfills.js#L1-L15",
+          "version": "repo-lines-v1:sha256:269b6b26168e3ed121e669423268453a7e758b7f3c92dfd6847336ea3680944d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1Zjg2MjA0NTA5NjBiZjY2NmQxYTM4N2EwYWQzNmY3MTU2MTEzYjJkODgwMTFhOGQ0OTU1MWI5NDdhZTNhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb9b24621baf4150a20b9a50f79311d9",
+      "statement": "main.js must import polyfills.js and config.js first: config.js is the only TV writer of window.FRAME_API, which lib/api.js captures into a top-level const when it evaluates; config resolves the Worker origin from window.FRAME_CONFIG or the stored frame-tv-api (null meaning no requests), and also seeds frame-key, Home Assistant credentials, diag and the TV defaults (demo mode with no Worker, read-aloud off).",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/api.js#L5-L12",
+          "version": "repo-lines-v1:sha256:652274feb5dd172b1d4491f67dc89324e7b6f7eb2ac3d20b590e83d80916ab85:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmM2NWE3NWU1NmY4MjE2N2YwNDg0Njc1YmU2YTk0OGUxN2EzYjg5NjUzOWYxNDIyNWMxNjIwNDQ4OTljN2NjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGIyMzExMGRjNzU4ZTQ0Y2Y2N2ZkOWNiOGEyMWRkNGI3NTU0ZDBjYmFlMDRlMjNhYzNlZjZkNGQzMDhlODZkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTE0NWY0NjVlYzJlYzhkYzEwMmZjMTc1ZDYwOTllYjIyYWY0MGM2OGFlYjdkYTAyZDBiMDE1MzliNjk4YjcxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjkzN2QxODQwNzAyMzhiNWZmZjY0MmMzNTE2Njc1NWNiYmEwM2I5MTUxOTg5MmMzYWZiM2IwMWQ1OWJlMjgyMyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/config.js#L1-L26",
+          "version": "repo-lines-v1:sha256:297caf3de584513bc88dc6d1284fffed499fb04e3b63b41eb9698437a3179858:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNmU0NjlhODE2MzVjZmJiYWEzYTdkMTA1YzIxNzZkM2JjODA3ODBlYTMzNjAyZjIwNTY2N2M5YzVkMzRmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNDRkOTg4ZDU1ZWFiODhjNzdmMWFmODM2YjJmMDg4NmUwNDhiMjFjYzY2NjQwODc4M2Q0NjQwZWIzMmZkNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L1-L14",
+          "version": "repo-lines-v1:sha256:5b0ad0c1b76cad49c305da43ae1ce3513a5987d51a28ff90c30551feb5280fa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMWQ2YmRkNWNjNGViNTYxZWRlMWZlMDYzYzk3ZGI5M2FiZGJhYjlhODYyODBmZWIyNWZjYmQ4N2IyODI4NGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZmQxOGI2M2Q0NjAxZWJmOGYzMjNlYTU2ZDQ3ZDliZWFkZGYxMzYzYTU0NTU0NGVhYjljNWZjNmMyNDJjMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjZGYyMjU3YjJlMmVkOWNlODczNDM1Yjg4Yzk5OGQyZmIyMzJhNTUyMjgxOWY0Zjc0YzcxYWRhY2IxNmM5MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cec933ba0704daca6eb2d9f861002a0",
+      "statement": "main.js zooms the 1280×720 layout to fill the TV page (min of width/1280 and height/720, refit on resize) and publishes --tv-w/--tv-h to stand in for 100vw/100vh, which this engine would zoom twice; it also caps slideshow decoding at 3.2 megapixels by setting limits.maxPixels.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L11-L11",
+          "version": "repo-lines-v1:sha256:d893c8e9d0284bcedeb462e5c41ec3e6f3604f072434d6a063066cc78f743ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5M2M4ZTlkMDI4NGJjZWRlYjQ2MmU1YzQxZWMzZTZmMzYwNGYwNzI0MzRkNmEwNjMwNjZjYzc4Zjc0M2NlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg5M2M4ZTlkMDI4NGJjZWRlYjQ2MmU1YzQxZWMzZTZmMzYwNGYwNzI0MzRkNmEwNjMwNjZjYzc4Zjc0M2NlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmVkMzY4ZTQ2MzU3YWFiNmUxMGQyZWY4OTFjMzQ5N2VlOGYzOWFkNTA3N2UyZDI4ZTQwNWI4NzI0NTlmN2ZkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWIwNTBkYWQ3OTgwODgyYmFlM2JlYTc5Y2EyZTdkM2QwMjQ0ZDkyMzRiMDU2MDA4N2UyZmVlZGQwMGQwOGI3YiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/slides.js#L49-L49",
+          "version": "repo-lines-v1:sha256:546025936e7df3a1203e958b4227d3a9673331ea214af90a7ba455d87f3268ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ2MDI1OTM2ZTdkZjNhMTIwM2U5NThiNDIyN2QzYTk2NzMzMzFlYTIxNGFmOTBhN2JhNDU1ZDg3ZjMyNjhlYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ2MDI1OTM2ZTdkZjNhMTIwM2U5NThiNDIyN2QzYTk2NzMzMzFlYTIxNGFmOTBhN2JhNDU1ZDg3ZjMyNjhlYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiNjQ5NDk5NmEzOTk2ODMzNGNmNTQ5MTExYjU3ZjMxYWY1ODk3ZGQ1ZmIzMjIxZDI2MDNkZWFlNjg2ZTcwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2VjZDU5OTA5YjlhZDFkYWFiZDY0ZGE3ZGZlMDdlNTdjOGQ4ZmRjNWM2M2NkZWI5YmUxM2NiMzkyMTJiYmM3NCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L16-L31",
+          "version": "repo-lines-v1:sha256:01de43cde0042cddb5254cf38a37ef6b345a645a7a761808028265268feb78c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NmU2MTAxODFmNTZlNzliMWM0MTFhMGExYjkwZjYxMzNlZWNmYmNiOThiOTE3N2IxZWEzYzU2NTMyZDhlYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMDJiODQ2MmRjNGM5ODU1ODBmNGMwMWI2NTYxM2YyYzg1ZTczNjkwZTk4MDQ3YTA2MDdkZGRhOTQyMjQxYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYWFjMDJkNjY4OWM4Njg5NWYwNjVmNWE0YzVjOWQ4MTkyYjNiYzQ0ODFiNzAxYTg4YzJkNzNhMTJlNzlkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4ZGRlNjJmMzgzNGU2NjNhZTkxN2QzMjNkMThiMjZiYzNhZjc1ZjMwYjA2ZWY1YTA4ODExMzE4ZjM0ZjhiNzkifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/tv.css#L33-L36",
+          "version": "repo-lines-v1:sha256:dec0f3614427319bf62bf811e96d31026fea7bb75cac595d1b96a5cfb61562b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBlYTBkYzVhMGMxYzg3ODkzOGI3MDk0NTVhZWE1OTZmNzA1OTlkZjg0MTFlZDMyNjU3ZTIzMTQ3YzE5YTFmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxYTAzYTA0MzY1ODFhZTY3NDk5N2U2OTdiMjkzYWZjNmJjNGU1YTkzZDEwNjQ0ZDhmNDliODJjZDgxMjA4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjViMmQwNTUwNzkwNzMwYjU5MmJmMzUwMzQxMTUzY2U1MWE4ZmM4YTFjOWNhODZlNjZjNjllODc3NDg2MjBhMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI5YTY5N2JhYmRiZDllOTEwZGU0MWE4NTgxOGZiZGMyMzA4ZTMyZjFiY2RmODM2YjQ3MmJhMGZjMzc0YTA5OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_363fb1baa2a4489da4441db250bf23cf",
+      "statement": "boot.js runs as a plain script before the app bundle: it paints any early script error into #boot as 'Couldn't start: …' and, if window.__booted is still unset after 15 s, reloads up to three times using a sessionStorage counter; main.js sets window.__booted only after App, the Connect panel, lifecycle, remote and diagnostics have started.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L33-L46",
+          "version": "repo-lines-v1:sha256:761eed5a2386cbf074b8f721064d3ca8d92a27590823b13871b3d4d5b7e251a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MmY0ZWNmNDBkZDBiYmI2NmNlODU0Yjg1M2U3OGIwMGE4OGM3NGQ5ZDRlYmE0MzIyZDk3N2U4MzlkMzJmYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNzZlZmU2N2EzMWYxY2NlMDU1OWU0YTkyZGIxNDhkYTc2ZjIyMTk5YWZiOTA0OGMzZTE1ZThmZGFkNGQ3ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNmU0YjFhYzI2YjRjMmRjMDkyYmYyYmM2MDI0Yjc1NTljNzMxYTcyZWYyM2NlYzdjNmIwYmE4NTgxYWUxMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5MjAzZjg4NzdlMmRjOTg0NzA1NzY4NjYzNjZjZWZiZjI4NzAzNWVjNDI4NTcwZGRlYTk1OWM5OWU5MjUwZmYifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/public/boot.js#L1-L16",
+          "version": "repo-lines-v1:sha256:78887da8c380b27f1113e3dc7a25a7a668bf1e67318c6102e98f1947f1fdd50d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZGY2NWQxZGM2Y2U3MWMzZmM5YTg5YjQzY2U3MGIwYTA1YWU1NDY3Mjc0MjU1ZmM5OTgxOTljMThjOWJmZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZmFjNWEzMDM5YmJhZDI4N2FjODE1ZDUzM2NmM2FiZDRiNDIxNzkyMGNiZTJjOTNiYjM0YTZlMzAwMDMxNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0d21c6f8d5c43d795faa75d80bb6544",
+      "statement": "The Connect panel is a separate Svelte component mounted into its own body div, driven by a module-level $state connect.open that remote.js toggles with the Red key; main.js opens it once when there is neither a packaged Worker nor a stored address (tracked by frame-tv-connect-offered). Saving requires an https origin, probes GET /api/weather with a Bearer key, stores frame-tv-api and frame-key, flips demo off, and reloads; Disconnect clears them, restores demo, and reloads.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/Connect.svelte#L1-L65",
+          "version": "repo-lines-v1:sha256:3ef3ab3aa71d57acc5b57fcaff32de738c7e33469b668ac8ff96953c53de5fdf:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MWE0ZWI1ODcwOTJhOWY3ZDgyM2MxOGY5OTM3NDI4MTRlNzc4NGY1NDYxMjk4NDc2OTFkY2M3ZjdmNWFlYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZmU5OTlhNWM0MzE0ZTdlNjM2ZDhlYWZhYTlkNTBmNmE1MTQ5YmY3NzkzYWEyNDFiNmE5NmJjYmZiZjhjMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxOTI5MmY0YzFjZThjMjZlOTk0MGYzODdhNGJmNWUxZDM0YjFlY2Q0MWQ2YTQ5Yjc3NDhkYWVjMjViZDU1ZjMifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L33-L42",
+          "version": "repo-lines-v1:sha256:93c7bbb52b554335897b193d671b380b701f47fe23580a05952dfc642fc14a49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MmY0ZWNmNDBkZDBiYmI2NmNlODU0Yjg1M2U3OGIwMGE4OGM3NGQ5ZDRlYmE0MzIyZDk3N2U4MzlkMzJmYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNmU0YjFhYzI2YjRjMmRjMDkyYmYyYmM2MDI0Yjc1NTljNzMxYTcyZWYyM2NlYzdjNmIwYmE4NTgxYWUxMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNDNmZWZiOTIzNzhiYWFlZDMwYjQzOWEzNzBlNWJmODlkMDJiNTM0YjIwY2IzNmUxZmE2NTJjM2ViOWVmY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4a183bd52044a1d86fda13a4f22f8ef",
+      "statement": "remote.js installs one keydown listener and registers Tizen media/channel/Red/digit keys first: arrows move focus, Enter/OK clicks the focused button (recovering nearby focus after 450 ms if the control disappears), Back/Esc peel one layer, Play/Play-Pause start the slideshow unless a message cover is up, CH± and keys 1–6 change tabs, Red toggles Connect, and any key wakes the clock screen; inputs retain Left/Right for the caret and range sliders keep them always.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L124-L132",
+          "version": "repo-lines-v1:sha256:911f9d2a9476a2d66d9cd6b0e4019ddee4c72ad11dc02e70d54110ca7454adf3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRlYmZjOTk3MTlmNWE2ZjA3M2U5MzkwZmRlYWJiYjUyNTI5YWVjYmNiN2RmYzVmNWE4OTU2NjdiNjczZDM5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTE1NTM5NWYwMzIzN2NmMmM2ZWEzMDk3M2ZhMDdlZjBiYjVkMWMxN2I0ZGNlMDcxOTRiMDdlOTc1NjZkZGI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFmODg4ODBkNGI1YzAzNGRlMjk1YjRkMTA0OWY0N2QwYzRiY2E5MDg4MTExMGNmMmEzY2RmMTU1MWU5OWYxMCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L164-L222",
+          "version": "repo-lines-v1:sha256:354d2fb87ad5c2833b8f84ce5789f552ea47d33fb3b603eb4aa50eece2cf5782:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OWVjMDhhZGQ0MWFhNzY1NGUyMzBhYTgzMDg1MmVlMjNiZDMwZTJkYzNhNTc0M2I2YzA3YmQ2YzI2Y2MzNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMjgyZmIxMDAxYmE5OTBjZDQzMTA3YjBkNmU4OTZiMDg1ODkxYWNkZDZkZWQ4Y2Q5ZTVjYjhkYTJkNjNkNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L9-L13",
+          "version": "repo-lines-v1:sha256:dd1cac9a9aa891616b24019a65497dd560ad13084413790d8ef2afbc91f00ac3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU2NmI1M2UzM2Y5ODQ1ZGU3Y2I3ZDU1M2EwYTliNDA0NThkNjgzMWZiNDVlNjg3OWE3ZDEzYWU3ZjQ5MjJhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDEwOTFjOWFjOTY3Y2I1MGRmZDQzNTNlNzIwNzA2NWI0MjBmOTg2Yzc4ZmMwNjc2OGFhZjBhYWIxNWQ3MTE2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBjMTI4MjE4N2I4N2Q3MmVkNTQyMTE1MWJkZDZmMjQwYzdlYmU2ODdlNWU5YzMwMzE5ZjBiYWM3ZGY1NjE3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2OTZjZjhmYTkzNDc1NjYyZTk1MzJmZWJlN2VjYzU2Y2QzZjQyMzQ4NTNkNjRjN2RhZjMwNmJmZTlkMjk1YSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/tizen.js#L5-L12",
+          "version": "repo-lines-v1:sha256:caf8d601398c22fe5642c753eaf5b0689ee98a0316fff292de2bf38cab03ed7a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMxNTRkZjhkNmMxNTVmNTgxMDVhODIyMzk3NzJhZGM2OTJhMGZhYzczMmZmYjE0NzI3YTZjMWM1NjcyODdiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjM5Y2JhZmQ0NjBlOTIzNjA4MmNlZDQ5N2FmYmYwZTgxYjY5OGQ0MzMxMzc0M2ZlYjgxYjI0OWZjNzdjYTIyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcyY2VlNzVjODNmYmE0OGZmNGRmZmEyMjM2ZmI0MzQ4NTIzZWI3YjM4MzRhM2RmNmUxMjMzNGNiZTNkZDRiNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee89d2be567d478fa53e3190c1909d1d",
+      "statement": "TV focus is computed from the DOM: candidates are enabled buttons, enabled inputs and [data-tv-scroll] inside the active layer with a visible non-zero box; overflowing text blocks matching SCROLLERS become their own stop scrolled by 60% of visible height on Up/Down; layers resolve in the order .tv-connect, .cover, [role=dialog], .detail, .stage, body; nearest() scores distance plus a heavier sideways penalty, and Left/Right are confined to the current row band while Up/Down may cross columns.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L110-L132",
+          "version": "repo-lines-v1:sha256:a9ea5980290b3d0150d308c28a7d503e1a34f86c80d96d43aad877b680434257:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTg0NTkyMmE2ZmJlNDMzMWIwOTkzYjY5Yjc5YTIxYzg2NWY2Yjg1OWFjNzA1MzVjYWRiNjMwNDJkYWRlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlODY2MzYxOWM4MTI5YjMxNGIxN2UzOTA3YWRmMTQyMmI4MTViNWE4ZjUwN2FiYmVkN2U5ZjM2OTRjOTE2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZjg4ODgwZDRiNWMwMzRkZTI5NWI0ZDEwNDlmNDdkMGM0YmNhOTA4ODExMTBjZjJhM2NkZjE1NTFlOTlmMTAifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L14-L72",
+          "version": "repo-lines-v1:sha256:ccc3fedab96561a5e14058623b3dbade7cdae17d9201ceea27aea0da927e39ed:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5Mjc4ZjE2YzQ3NzZlMjYwM2M5M2I2YzJmZWI5YzQ2N2YyNGFlZmRkYjRmYTA1ZTdkZDg3ZGI3YjliNDk0Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNTFhNzY4MTQwNWU3ODg0MDMyOGRmZWVlMzJmNWZmNWExODI5MDMzMjhkNWZjMTkyZTc0ZGNiZmM4ZDhkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNmMwMDA5OGRhNWFhMWJjNDM1ZmFkMTljMDkwNmZmMTI5MjQ0NjNiOTNiNzY1ZjMwMmE1ODA5YTBjMjAxMzAifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L82-L108",
+          "version": "repo-lines-v1:sha256:49eda2dd98eb251ab125e63aad005d01be5fc3e92a98ca0d1c8bb95a6384f8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzVhMGFmNDgzMzdhNTA1NWZkMTI0ZmUwMWM3YjkzZGU3Mzg1NmJkODY0NzRkMzhmNDdjN2I4NWM3NmM3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmMGQxMzk5Mjg4YmY2ODVhZTgzOWJkNzhmYjhhNGMyYWVmZWRiM2U5MmVjMjRkNDQ1MjE3MGUyODFjODg1OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNjhhMTlkZjY0NjYyMmZiNTcxMDU3MmE3MWY0OWYwODFiY2VjOTUyZWRiMGRjYzdjZDFmYjE2MGI0ZGE3NGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d73d94e60f249998ffe6a9d1639e0d5",
+      "statement": "Back steps out one level at a time in a fixed order — closing Connect, focusing a message cover's close button (a message is never dismissed by Back), closing Settings, leaving an open recipe or add form, exiting the clock screen, returning to the Home tab — and only at Home calls exitApp(), which exits via tizen.application and falls back to window.close().",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L145-L162",
+          "version": "repo-lines-v1:sha256:254a9709cc7fe1919ce8d7c4e6dbb070d1ec8ff2dd8d807cb6ad91e36d52d7a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0Nzc0MjRmYTg5YzhiMGU3Nzk2MGQ4MmJlZThlNTA1MWQxMmZiOTlmMDM3MzI4Y2I1MGQyNzU3ZDZmNGE2MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlYTg1OWM2YzI4MzA5ODliZmZjN2JmYzY0NDk3MGE4YWQ1M2RiMzdiMzkyZDgxN2E1OGFhZTUyYTU4MzVmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ZTExOWMzODhhMDNjNzZjZTJiNjE4Yzk5MmNlMzJlNTg2ZDZjNjA1ZjAxODFlOGE2ZDU2MmU4N2NmMWIwOGUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/tizen.js#L14-L18",
+          "version": "repo-lines-v1:sha256:d176d5b84816a7e238a029d9a192d595b3c22efbb9ebbf096ee8d3837a8333c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFiNDEwZTg1NWMwYTRmNGYxOTJlNmM3Nzc3MTQwZWZjY2M4MTY3YzdmNzJmNzE2ZGUyZWU4Y2Y3MjY0YjdkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRlMmI5NzdmMmY4YmQ0MzE4MmJmOTAyMTFmODIwNjc5MjJjYmQ5MGQ1MjY5MDYzNDA0YWQ1MjUyYTQzZDVkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAyYmQ2MjU2NDA2NDQyYWNkZGZmZDBiOWE1ZGZhNjVlYTYzZGQyYjliZGJiOWQxOTJkNmU4NDQwYjhmZWVjMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_60f04092e9ca40b6b377feab49debcc7",
+      "statement": "lifecycle.svelte.js persists ui.tab to frame-tv-tab and restores it before mount only for known tab ids (music only when frame-ha-token exists), and wires visibilitychange to the shared pause()/resume(): hidden sets ui.hidden, clears the idle timer and closes the message socket while pollers skip their work and Ambient releases its slide layers; visible catches up once (clock, theme, socket, messages, calendar, current list, photos if idle) and leaves the same screen. Because the TV may kill hidden web apps, the tab, view choices, settings and last good feeds are restored from storage on a cold start.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L262-L270",
+          "version": "repo-lines-v1:sha256:252ec4b18656a9b1a962b154d58b4c76924013bcf392fd2961082c8a8ed51c67:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5YTZhNjVhMWE5Mjg4ZjQ3ZWY4NGMzZmViOTA0OWIwOGMwOTQyNjc0ZjExNWNjM2JlNGU2OTA4ODRmNGFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI1ODBlOTY0ZjgzYTQ3M2Y0M2Q0NDM4NDYyOTQ5ZDY4YjU2MDBmZGE3ODdmMTYzNzQ1ZDAwZGU4OWNiZjM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTliODdjZTc0YTdjNTU1OTAzN2MyM2Q3Mjk1NzlkMjk3YjhmNzQ2ZmMzYjZkNzQxMTQ2ODJjZjkyYzJmM2FhMiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L318-L340",
+          "version": "repo-lines-v1:sha256:75a18db63655d96e1335ad542b847b0d6fb9992a84e5293dead6e1c5d1e8c16b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiY2Y4NzI0NTM0NzNlZWM5NTE5MzVkYjgzOGY2ZDg3OTdkMTZlN2E2NDVlMmY4YmJlZWRiZjkwMTk5ZjljZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNzk5ODhkODBjNzgzODY5MmIyZTliNDc1MzRlODY3NjVjMTZjNTlkODYzZDgwZDk5M2VhYTBiODI5NTU1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/lifecycle.svelte.js#L1-L26",
+          "version": "repo-lines-v1:sha256:0399e9a6f791a58be8bf6c5e976fff8dd23d64baaae540991b128f8e17ccf1a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjZTMyYjczMTNiZjM2MGY2MTRhZmNmODQ5MDdhYjg2MTk5MGQ1ZmRlMmUyOTgyZDUxNTNjMjVhZDU4MjI4NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L20-L21",
+          "version": "repo-lines-v1:sha256:d05905f2d6f3618f093d48291d15209e537eb6621ab049fbf39ab10d1dc07c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE1MzZkYTA4NjExYzUwYmRkZjk1Yzc3M2U5MjEyMGIxODJiZjE5NDY2MjdkYzZhZTllOTQ2N2EwZmU3ZmYxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmI5YzVlMTdiMjZhNmZhZDk0Mzg0YmIxZGNjZmQ4YmRjNWVjNjc5NDE3Nzg0MzIwM2M1MzdiNzcxOGNlNTM1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjM4ODZkNDQxYjNhZmUxNDQyZDliMGI3MzBhM2M3MzgzMzJmNTQ4NzUzMTFhZDM5YmY1ZGZiZjI2YmQ4YjdlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThhODg3YjRhNWY5MjA5NWFmNDQ0Y2Q1ODAxM2E3YmQ5YTIyZGY3MzQyYTNmMDNlNjIyMDZhOTQ2MGUxNzU1NCJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Week.svelte#L9-L11",
+          "version": "repo-lines-v1:sha256:7ab92b690069bbc2b3976034c2d360e8865405cf746ab1deeaba8611395fc9d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkzOWI3M2RlMWZjZjA3ZDZjNjAwMmU2YThmYTcxZThkZTcxOGQ1NjA0OWJiYzZjMWRhZWZlM2IyYWEyOGUyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAwNDgyN2IwMmY3OTkyYTU0ZDI3NGI4YzU5ZjgxMGVmYjYyMjc0ZTNhZTllYjA4NWQ5ZDczMzA0NDU5YWFlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRkZDkzYzU4YmZhNzUyNTg5NmE4M2M0ZDc0NGI5N2U3ODI2OTRmOWY0ZjBjZjI3MWExZTdhNjIyNGFmNGQ4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE2Y2M0ZDU3Zjk0Njc0YTdlODY5YzVlZTgwYmY4ZWExOGEyYjczZjlmOGMzNDY1OWVmYjUyNDIwN2NkYjE4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8c957764da840689978e9fa2896f894",
+      "statement": "tizen.js guards every Tizen/Samsung product-API call so one bundle also runs in a browser, prefers tvinputdevice.registerKeyBatch with per-key fallbacks, and swallows screen-saver failures around webapis.appcommon.setScreenSaver so the TV's own screen saver can still act when the package CSP blocks the webapis plugin object.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tizen.js#L1-L27",
+          "version": "repo-lines-v1:sha256:8af224939984ff8d8481599266a3d4eeac684c56f4fc9ad1b2b86fad37ddc568:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YWQyZTk4YjEwZDY5NjZhMjg1NjQyNzBkNzE2NzU2MDJhMDEwNGQzOWQyYTM0ZjkxNGE4MzZmMTBkM2NhMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tizen/README.md#L78-L83",
+          "version": "repo-lines-v1:sha256:e61c876622ac7827829f2be7d449aacc8694de7cd2e3a8e1948cfdcde5bd7ce4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzEwYjU5MzdmYzAyMTgyODhkNTNkNjkxOGI5ZDM4MWY5ZGY2YzZjZDIyYTU5MGY4ZGFmZDI4NzA0M2NmZGYyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIzN2NhMWVjMTI2Yzk1ZjZiNTU4MWNiZmNmYWNiZDE2ODlhZTdjNTlhYTg1MjAyYzFiZjc1OWFhY2ZiODEyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZmMDc3YWZhMzA3NjUzMzRhOTkwMWQ3NjFmNDQ3NjY3ZDQ5ZTc4ZjRiZTAyNTI0Y2RiNjU3MzdkMmI0NDI0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTBhNGE1NWM0ZDU4OTYwYTRhYzlkZDdhMjRjMjAwNmIzZTc0ZGFjZThmZDU4YmU2MDVkOWM5MDNkMGE0ZTkwYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6af4c196f3d344cb9f4a3112e1fc10ff",
+      "statement": "The TV layer has no unit tests; it is validated by driving dashboard/dist-tv in desktop Chromium 76 (or the TV's debug port) with remote key events via tizen/tools/drive.mjs, by the --diag overlay whose extra tvChecks() lines report Tizen/webapis presence, zoom, last key code, background returns and the cross-origin probe, and by the on-device checklist in tizen/DEVICE-CHECKS.md.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L48-L60",
+          "version": "repo-lines-v1:sha256:900785afeea9e06f09698a2dda15b57baa5dea7695b3b89e550ad9e5daeb4ee0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NGNmYWZkNmYwZDFhNWUyNjFkNWYwZTU5ZWQ2ZjBkYmY5M2I1OWM1N2M4Y2YwNzQxY2M5ZjZiZTUyODNmNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDE5MGEzMDU4ZDliMWU3NmIzYzU1MzdlNzI3YjViYzM2ZGIwNTU0Yjg3MWU1MGRiYjhkYzk1Yjg2OTgyNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZDk4MWZiNjQxNmRiY2RhMDY3NjU1NDk5ZGYwN2ZjZGYzMjlmYmNlNDgzNGMxMDJiMDJhYjRhMzBjNDAwOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://tizen/DEVICE-CHECKS.md#L1-L52",
+          "version": "repo-lines-v1:sha256:e26c223cef85554831b79756076440331a70d191e0b8c6346f9ea3b44a126390:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmQxMjY4YzU2YjM4ZGExOTY4NzVlYjY5NDlmYzE1NTQxNTNiZTdiYjZiNDcyOTY1YmVkYWIzMGNjZWM2NGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmYTg4YjNkY2ZjYTgyNjQxYWIzMzNmYzkxNDMxYzUyYjhlZTg4NDQ0YzNmMTQxYWMxNjk2NzAzZTk5ZjFjMzQifQ"
+        },
+        {
+          "resource": "repo://tizen/tools/drive.mjs#L1-L14",
+          "version": "repo-lines-v1:sha256:69be1eed56cd08f8304b7771ddb67cd3c60b2cf1fbb419d535c9e2a0dabed0d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTdiMTc5NGViYmE2Yzk3ODI2YjBjM2E3NWFmMzZmMTBkMWQxMWZmNGYzZGU0ODU4ZDdmZTI0MjA5ZmViM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODFkZGI3OWY5ODY0Mjc3YWYwNDAwYzc2MzNkNDkyODE3OTdkYTlkOWU0YmY1MWZjNDcyNTFlOWY4ODdmYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MThmZTM5MWU1ZmM2YjA3MmJhZjZhYWYzMTg0NTkwMzYyMGRjNTI4MWY0ZmFlZjI5Yjk0ZWVhNTgyOGRlNjcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.7.2",
+    "at": "2026-12-29T18:01:38.058Z"
+  }
+}

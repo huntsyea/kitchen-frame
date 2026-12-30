@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad8f632e13739cb6064049adada934ad18c2ea114f18b4afdf4bf1b5569a3c07",
+  "pageVersion": "sha256:a3980206bf26ff3cfc096958a41aa181ed787bb82faf1196ff67d2bdfb22548d",
   "claims": [
     {
       "id": "claim_70282ed54898498c8426a49239d6aee9",
-      "statement": "The two lists map to Todoist projects by name from TODOIST_TODO_PROJECT and TODOIST_GROCERY_PROJECT (defaults To-do and Groceries), matched case-insensitively; the name-to-id map is cached per isolate and concurrent lookups share one in-flight /projects request.",
+      "statement": "The two lists map to Todoist projects by name from TODOIST_TODO_PROJECT and TODOIST_GROCERY_PROJECT (defaults To-do and Groceries), matched case-insensitively; the name-to-id map is cached per isolate and concurrent lookups share one in-flight /projects request, while an absent name fails the request and a failed listing leaves the map unset so the next request retries.",
       "evidence": [
         {
           "resource": "repo://dashboard/worker/todoist.js#L1-L11",
@@ -28,7 +28,7 @@
     },
     {
       "id": "claim_d47c67c2c5d044d3b2bad2b14cff8500",
-      "statement": "getList returns tasks fetched on every request plus sections and collaborators that are cached per isolate for 10 minutes.",
+      "statement": "getList returns tasks fetched on every request plus sections and collaborators cached per isolate for 10 minutes, and metadata fetch failures are swallowed into empty lists that are cached for the same period.",
       "evidence": [
         {
           "resource": "repo://dashboard/worker/todoist.js#L47-L74",
@@ -38,7 +38,7 @@
     },
     {
       "id": "claim_7b35fecd393a49df95041cdb0913b4f1",
-      "statement": "sortTasks hides subtasks and completed tasks, keeps Todoist order for groceries, puts dated to-dos first by date, and exposes the first non-empty description line (up to 120 characters) as a note.",
+      "statement": "sortTasks hides subtasks and completed tasks, keeps Todoist order for groceries, puts dated to-dos first by date, and exposes the first non-empty description line (up to 120 characters) as a note, carrying the section id, string assignee id and date-only due value.",
       "evidence": [
         {
           "resource": "repo://dashboard/worker/api.test.js#L294-L303",
@@ -52,28 +52,24 @@
     },
     {
       "id": "claim_4d24dd6d89ff4260adbe195dd1b8bd90",
-      "statement": "POST /api/lists/:list accepts one item or an items array (added in parallel, at most 40), trims content and description to 500 characters, and list routes return 503 when TODOIST_TOKEN is missing.",
+      "statement": "POST /api/lists/:list accepts one item or an items array (added in parallel, at most 40), trims content and description to 500 characters, returns 400 when no content or items remain, and list routes return 503 when TODOIST_TOKEN is missing while an unknown list name returns 404.",
       "evidence": [
         {
-          "resource": "repo://dashboard/worker/index.js#L96-L114",
-          "version": "repo-lines-v1:sha256:2674347f7db44f3e3e6a5413e170ffd62938e1103a44740f6715eb4d39501b3f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZTk0MzU3OWI3OTEwYjQwODhjZTBiMTY5NGMzN2ZjYTJlYmQxNDU4Zjg0NDJjZGYwNTdjNzYyNGY3OGU1ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNWMxNTQwZTdhYzdmMGZkNGMyOWUyZWUxMmFkYWYyNjRkNDIxZTI3ZDE3OTE2NjE0ZjVhMTBjOTUyOGNmN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiZGNiMjIzNDYyN2Q3ZjA4MTU3MTA2MWM3NzdjODgzZTMyNWUzM2QzNmViNjE5ZTBiNDAwOTFhNDU1MDEyNGIifQ"
-        },
-        {
-          "resource": "repo://dashboard/worker/index.js#L99-L99",
-          "version": "repo-lines-v1:sha256:f8c61bf6beefaf909bad6d7028e361c188514c0b2405c3d2996423fe046df360:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhjNjFiZjZiZWVmYWY5MDliYWQ2ZDcwMjhlMzYxYzE4ODUxNGMwYjI0MDVjM2QyOTk2NDIzZmUwNDZkZjM2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhjNjFiZjZiZWVmYWY5MDliYWQ2ZDcwMjhlMzYxYzE4ODUxNGMwYjI0MDVjM2QyOTk2NDIzZmUwNDZkZjM2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNhMWQ4Y2Q5Y2NhOGFlZjQzMjEyYmFhZjFkZmU2NmNjYWZmNTU1N2E2MWJkNTk0NDQ0NTA5N2VhNDdlZmM0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E5MDY1ZjRlOTk5OWQzMjA3YTg1MDMwY2ViN2IzYzM1NGYxYzE5ZmJjMDQyMDg3ZGQ1NTI2MmFkZWE3ODMxMCJ9"
+          "resource": "repo://dashboard/worker/index.js#L97-L116",
+          "version": "repo-lines-v1:sha256:16c41086b34f7a3508ee18b0002b4fbe70f1c0d903b4ad0f7ac969533e4f38ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjlkMzgwZDg4YzIxZDg5YzNlZjkzYzk5ODQ3YjVkMDllMmMzZDQzMjAxMjQ0OWM0MDRiNTYxN2E0YTgxYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2N2NlMTVkMTg1ZjMxNDlkZDYwNDJmZjJlMzQ4MzhlY2RjNzY0ZWQyNjQ3ZGVmZmYwMzRjMTEzZTZmOGIyZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NTUyNzIwNmJlYTQyOGY5NmFmMWExZTJiOTJiNjIzODk5OTlkYjhiMTYyMjlmZDE2OTgxZDdjZGFhMTM5YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiMjY2YTBhMzY1ZWFjNWQwYWQwYzBmZDBkNjExYzE1NDNkYTRlNjczZGJlNGNjMGI3MmRmN2FkMjQ3ZjQ5Y2EifQ"
         }
       ]
     },
     {
       "id": "claim_38a5aa351e5340adb13616d29127d0a3",
-      "statement": "loadList replaces list items or metadata only when the fetched content changed, through the shared in-flight guard, and demo mode serves local demo lists.",
+      "statement": "loadList replaces list items or metadata only when the fetched content changed, through the shared in-flight guard, clears list.error on success, and demo mode serves local demo lists.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/api.js#L36-L43",
-          "version": "repo-lines-v1:sha256:c6c513008300e984bdbe1f790192c7ddcf0784417425ea9ab004e268bd86a5e0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ2MWFjODBjMDc0ZmViODYyMDNkMTI2NDRjNjNjNTU4NGM3NTE0YWYxYTZjOWIzNzQzYzRlZWZkZjJhYWJjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdkMTZiNjAyNjVmMDE3YjViODA0YTA4NzI0ODI2YzhlYzI5YjllMzczODVkNjk0OGE4YTFkNjllMmU2M2QxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmZjY2MzNThkYmYxYWE1MmQxZDQ0ZDI3MjE3NTNmZDFlZDhiYjdkNTA1MDYwMDRiNjFiNGFjMDEwYThjZGJiOSJ9"
+          "resource": "repo://dashboard/src/lib/api.js#L36-L55",
+          "version": "repo-lines-v1:sha256:fb79bf46edcab967dc8292c8689ee123480cc6d5749e4eb176a1c830d8a9428f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMGUzNGRhNjNhMzY0MDhhN2RjZWExZDRjYjYzMzEwYzBiZmYxYTE2ZTQ5ZTBmMTRmNzQzZjg1Nzg3NjhlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2Mjk5NDdlODAwZGY0NDRjY2YxODA2MDMzMmJjMmRmYzRiZGE0NGNiODg2NjM4MDkwOTU2ZjgwYmE3MmFlOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmY2NjMzU4ZGJmMWFhNTJkMWQ0NGQyNzIxNzUzZmQxZWQ4YmI3ZDUwNTA2MDA0YjYxYjRhYzAxMGE4Y2RiYjkifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L209-L227",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L214-L232",
           "version": "repo-lines-v1:sha256:425a182c8dadb520f2ecd0a6ff7815dab0c88c9cf254d4b0d3ecdd0b374562c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxN2MyMjY0NGJiZDZjNDE3ZjI2ZjljYWJiNTFiZTQzNmZkODQ4YjFiNWFlOTk2ZmM5YTlhYjc5YWUwZGE2OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1YzI5ZjY2ODg4MGE4NzkxMTQ2YTRiY2UyNDJmNmI3NjM2MDQ1NjMwMGNjZTMxYzM0ZWQ5YWU5Y2M2NWU5OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YjExY2E0NjE3ZDg4YjEyZDVlYzk0YjQ4YTdhMWQ3YjUxZTU1OWJhNjM3MzgzMmI0MjZlN2ZkNDcyMDhmMzAifQ"
         }
       ]
@@ -87,52 +83,150 @@
           "version": "repo-lines-v1:sha256:8d9b2ca05dd0289ffb808661e6232d3d42fc5ca585675c9db6b12bed150e7aaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjEzYjNmOTJkYTRjZWMwMWQ4ZmQ3YTcwYmUwNmI3ODM1ZmZmMGMxOWIyMjg0MWMzZjhiNWUzMGE1MzdmMGI5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFmY2NkNjA4ZDdlMWQ4YjYxMGMzN2JhNGNiODVhNTcxYjllY2E3YjVhN2MwZjM4YTg2ZjA1YzEzMDE0MjI3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzE3MGVmYjFhN2Q0MzEyZGY5OGM0NGU5Yjk1ZDQ5MmNjZGVkMmVkMWFjZTIzNTg0MzlmOGJmNTE1YzRjYzIyMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmJiNDMxMmY2OTg2ODhlOGI5YTgzNGU5MTQwYmFmZWVkNjJhYzUxNjYwZGM1NzEyYmExYTUxY2FmNDllNWY1MSJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L288-L299",
-          "version": "repo-lines-v1:sha256:56a67acc521871aeaeb5456d016cab359cf473de199ad3d191b8f7bf6b9319f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYmNkYTVkNGVjYzczYmI0NGY1Y2FmMTllYzM2OTA4MzRhZWVhYmNlMzdiZDJmMjU4MWQxMTNjZDk1MzA5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODViMTQ0ZGQzYjJlM2RiZThjMmE3MWYzYWQ1NTY1Mjk1MDgzNTZlMTQ1ZDUwNWFmMjU1MTIwZWQzYjFiNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhZjI0YzhhODMwMjNhMTRhOWY3YWFjYjUyMmMzN2ZlYjY1NGFhMTQwNzAyMGRlOTA4MTgyOTNkYjdhMmM2MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhOTFkMjBiMGE4YmU1YWE5ZmVhYjIwZjlhOGEwYThiMzE4MDJlYTA1ZTE4YmMyZDhkYWIxZWY5NTE0NmQ3MWQifQ"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L302-L304",
+          "version": "repo-lines-v1:sha256:bf8ad91c255c84577fea053a455c19a7b550297bebe1f68608d8704813e563c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwYzczNzMxODIyZDk3MzcxZWVmZjk5NzM5YTU4ODU2MTFhODFiYjhjYzExZWY3N2FmZDJjMWI0OTNiNmE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM4NWIxNDRkZDNiMmUzZGJlOGMyYTcxZjNhZDU1NjUyOTUwODM1NmUxNDVkNTA1YWYyNTUxMjBlZDNiMWI0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVjZGY2OTBmOGI4OTJjYTZkNWM1ZWFlNWI2MjcyMmJiOWE2MjQ3MjkwM2IxZDI1MWEyZjI1MDgwMjkzMjBjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE5MWQyMGIwYThiZTVhYTlmZWFiMjBmOWE4YTBhOGIzMTgwMmVhMDVlMThiYzJkOGRhYjFlZjk1MTQ2ZDcxZCJ9"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L327-L330",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L357-L360",
           "version": "repo-lines-v1:sha256:27704a1b37a808990b462acab8799e1f9d1e9c3f8c506da71110227c7ba4fddc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE2ZmNlM2ZlYTY3M2ZlYWM3OWRmNGFkZDQ3ZmZkY2ZlNzVjNTUyODc4Y2U2NWY1ZDZkYzU3YmYyYjE1YTdjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEyMDU3ZWY4Y2IxYTRjOTU2MGMwZmNiNGIyODY4OWI0NGMwZTJmZWQyNDhmOTUxY2I4Y2U3M2MwNDRhMzViOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
     {
       "id": "claim_4d57ca99727a4439961da3766ba1346b",
-      "statement": "Completing an item removes it immediately and restores it with an error if Todoist refuses; add appends the returned item; bulk add from recipes appends returned items with notes; demo mode never calls Todoist.",
+      "statement": "Completing an item removes it immediately and restores it at the top with a Couldn't complete error if Todoist refuses, adding appends the returned item with a Couldn't add error on failure, and bulk add from a recipe appends returned items with notes and lets the error propagate to the recipe page toast; demo mode never calls Todoist.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L229-L255",
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L234-L260",
           "version": "repo-lines-v1:sha256:8db3289119020f55202a834a2dbecc95fef752cb1c9f54fb7d0313495c365ba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YTYzMmRhOWE4ZWMxYzYyYzM5ZGFiN2VmMGM1NjJmNDlkZDdkNmJlMjEzODBhODg3MGY5NTg5ZjkxYjQ4Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkMGYyZDNhM2FhZGEyNzU4NjQ1NzhkMGE0MzkxNTYzOGQ1NDNmZWNhMmM5NDg1OGRiOTQxMjExZTg2Y2VmMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2M2FmYjg2MWU5M2UzMDdkN2E2ZmI4NGVkN2YyNGE5Mzc1YmM3NDRlYzcxOWE2MDE3MzkxNmIyNWRkN2RhZDcifQ"
         },
         {
-          "resource": "repo://dashboard/src/lib/state.svelte.js#L74-L82",
-          "version": "repo-lines-v1:sha256:df934e4549f72222cdd798b8eef163de8d917561d51a654ed7b718a38f042ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThhMDYwYjMzYTBhMWE4Mjk0ZjhiMDZhY2JjMjFmODExNzEwMjk4ZjFjODRjZmVmMDdiNGYzNGZlYTVjZjQ5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM1ZWU1NTUzNDEwMTRlMzRhZDdlMmIwZjE5ZGIwNjExNzkzMTA3YjcyOGFiYzIxNGI3ODMyOTFlYTc2OWYxYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQ3MTU5NDZlMjdiZTVhOTdjNmEzNTMyN2ZkZDU4MjIzOTNmNTkyMTg2MGE4MWMwZWIyMGYxZWI0MWU3MzA2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWU0MzA4NTk2MjFhMzA4OWY2MzU4MGM2OTdkYzJhMDJmNjE4NDU1OGEwNmYwYWFmODViMjg5OGQ3YzFhMDg4NCJ9"
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L74-L84",
+          "version": "repo-lines-v1:sha256:5868653ca228631fcf510449e619d3bdf30dbefb1d9a7f799e18012e705eca47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZDY5YzlhNTMwZGEzOWQyNmRkMzA5MWJkNjdjNDRlM2NjMWI2YjU3YmUxOTM0YWFmZjlmNzBkNGFjZDljMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YzYwYzg3ZTM4YTNmMjBiNDA1ZmQ0M2ZhNjUyZDhiMzc4MmZiZmZlNWFlZDZhMWM5NWI1ZTVmY2Q2OWI0YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYTY0YmYxMDNjYWM5NTBiZjdmNWQwZmIwM2Y2MTYyYzdjYWFjOTEyNTkwYjM3ZTM5ZTdhNGVmZmEzNmRhMjUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/RecipePage.svelte#L23-L27",
+          "version": "repo-lines-v1:sha256:b71e738aa42a092785ce399c378e373a59c977334dad1176466f5f0ddbc7f1c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZiNTIzMTY2NTVjZGZlMzhiN2UyNDI4Y2MwNzllZjBhMGFhOGY2ZjM4ODg3MGYxZDhkNTBmMjM4NWFiOWJiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU4YWI1NDc2YTc3YjdhMTkwNGFhZWZkM2NiMWQyMjUyMTA5NTU3YWNlN2I5ZjA4NTAyODA2NjYzNjhhODM0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThlYzU1NThkZmZiYTdiNzA3ZTUzYzhjNDBhNjMzMWYyNDU2NDk5YTA3NWI3NjFlMGMzMTY3YWI3Y2YyOGVjMCJ9"
         }
       ]
     },
     {
       "id": "claim_1fedfadd2b0c4b999b5da3fb6ec6799c",
-      "statement": "Unsectioned tasks are shown first without a heading; the Tasks board shows every section in Todoist order including empty ones, while Groceries shows only non-empty sections as headed groups.",
+      "statement": "Unsectioned or unknown-section tasks are shown first without a heading; the Tasks board shows every section in Todoist order including empty ones while Groceries shows only non-empty sections as headed groups in one flow card, and the header shows the Todoist project name with an item count.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/views/List.svelte#L5-L26",
-          "version": "repo-lines-v1:sha256:d2c52c357bb63b28f1e84095efa2d6b7be276ee8dc2d097353d336f920f075f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzNlOGM5MDY4NWJhMDgwNTJmYjhhYTkzYjZmMTZkZGM5YWIzMTE5ZmE3ODE3OWZjZTAxMzUzMDY4YjlkZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYTlkYjQyOGQxMTI2MjRlYTUyY2UyYmVkNTg3MGZiZWQ1Y2ZlOTRjYWZkMjc5MzA1NzMzMmE0YWJmNmViM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4OTUzMzgyMDQzMzdjNzk4MWJhMzQzZGNlYTQ3YzQ2OWI4NzExNmY1MDA0Zjk1YTRjNmI1N2ViMjNkZDExMzAifQ"
+          "resource": "repo://dashboard/src/views/List.svelte#L58-L58",
+          "version": "repo-lines-v1:sha256:55f8219eafbf54bbb2cd2c7f94b8a93bd6f8a37dc21e873b4c4243872316aaa9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVmODIxOWVhZmJmNTRiYmIyY2QyYzdmOTRiOGE5M2JkNmY4YTM3ZGMyMWU4NzNiNGM0MjQzODcyMzE2YWFhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTVmODIxOWVhZmJmNTRiYmIyY2QyYzdmOTRiOGE5M2JkNmY4YTM3ZGMyMWU4NzNiNGM0MjQzODcyMzE2YWFhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhiNTU3NTZhYjgwM2RkOGEzMzkxNWI0Mjc3NDMxNzE4NGNhOTc1NDVjZjJmMmZkMGRlOWNjZjA5ZDk5NGQ2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Q1OGQyNjg4MGM4MzBjZDk0YjcxZDQyNTdiODVhZGIwYjA5MmM5ZGYyNDlkODE5MGRjODcyMjdlODE3Y2EwZiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L9-L26",
+          "version": "repo-lines-v1:sha256:8068f4fde9a9622d666473e7c7bb5ae1775eb6016dab922d50ebeaa052089d87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMWFhMTI4NWY4MGQ2YzVmYTFiNTg4MGJmYTgwYTI1MDFmMjFjMDRlMjA4YjNhZmM1ODI2NTViNjdiNTE4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNDZmMjhmYzM0OThlMzIzOTQyNDdkOGI5NDg5ZTFmMzAwN2M3MTIwNDRhYTdjN2E1MjJiNWJjZTY2MDNmZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4OTUzMzgyMDQzMzdjNzk4MWJhMzQzZGNlYTQ3YzQ2OWI4NzExNmY1MDA0Zjk1YTRjNmI1N2ViMjNkZDExMzAifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L95-L106",
+          "version": "repo-lines-v1:sha256:a1633a77c59016f06f47751e0e07ac22391459598d92d7c55043badaedb9b4c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OGE3ODVjNGYyZjgxNDY5NzE0OTFjZDQ4MTgwM2ViYzdmN2YyYWNhZTc1MmE0OTIxNDY5ZTA4OTJjMGNkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OGU3YzVlZWM1ZmEwYzU3NTFlMjQ1MGQ4YTYxZmUzYWVmOTUzMDNhMzgwYTc5ZmU2ZjdiYTA1Y2UwNzUxMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjOGJlM2ZmOGVhMDZmNWYxMzI4ZDMwZGJhNmEyMjkzMmZlMWZkNTk5NDZlNzkzODFiMzgzNjNhNjQxNDI2ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MWE2YWYzZGVjYjVlODI4ODZhNGI1YzcwMmM3ZDI1NzYyMGM5NzkwZmVmZjVkZmUzODU2YTNmYzI0ZjdmZmMifQ"
         }
       ]
     },
     {
       "id": "claim_bdec47670e1444d49c707faa189a2e63",
-      "statement": "A task row shows the due label, section name and description note on one small line under the item, plus the assignee's avatar, and fills its ring for 350 ms before completing.",
+      "statement": "A task row is a single Complete button showing the due label, section name and description note on one small line under the item plus the assignee's avatar, and it fills its ring for 350 ms before completing while ignoring repeat taps; List passes the assignee but not the section (its headings carry that) and disables row separators, whereas Home passes both.",
       "evidence": [
         {
           "resource": "repo://dashboard/src/components/TaskRow.svelte#L5-L30",
           "version": "repo-lines-v1:sha256:ee2e3d93e9cfe4d3fce92415ea74d87791265c01f18bd036e682294b9b53fabd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MThmYWQxN2JhMmE4ZWM2ZGM5NWMxNGI2ZTVjN2UwMWE2N2VmYmU4Nzc1NGM1ZjJjM2JkYmVmNGZkYzY5NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljODQ3OTRiMDViNjQwNTc3NWViMGI2Nzg2NGJmODA4ZmY0N2IyNTBlZmVmYzc3ODhmMGEyZmE3ODgzMGViNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOTU0NTNmMzk2NWEwMzA0YWI2ZGQ4NDNhN2RhOGZmMzY5ODE2MTMyZTljMGVmN2U0ZTk5ZGFiNDk5NjM4MzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3N2M4MmNiYzg0MGJhMDMzNmRhNTJjZGVhMDk3NDgwMGQ5ZGY0MzI5MWUyMDdjODhjYjg3NTA2YzE2ZjFhOTQifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L99-L102",
+          "version": "repo-lines-v1:sha256:5850b1aa0d022df96d9ab6ddd78414acdebb2d6caef7535c01340f441f706496:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjhkYTY3NjE4ZTI4NzlhMTAzYTA2YTkzNmQ2ZGI0MzQ2OTA3ZTQ2YTNkMDNmOGQwNjRjYWUzYzA2NmZkN2I5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY1ZTNhZTM0NzcwODQ3ZGRjODM5YTZjZmUwMDUyMzVlNWM2NGRkZmYzNmNmOWM3NTY1NGIyYjE2NWUwYzA4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgzMDY3NDkzYmI2NGNhOWJiOTU0MjU4YWQ1NjA4ODRlZGJkZDllMjljYjdhYWJmY2Q0ZDMzZWVmY2FlNDQzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmRlMDg3Nzg0ZDUxYjA4NjMyZDJkNmUxZDU1MmNlYmQyYThjYTE0MWZiMWNhYmZlNGU3MTA2OWExMWUzZTA0MyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L75-L101",
+          "version": "repo-lines-v1:sha256:2f528cff0e7bd55bc2689d21826513262a4977d8ceb57554125ca9da8cb73c2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3OWQzMDAxYzExYjRiOTY3NTUzOGFmYWYyYjJmMzcwODllZWJhZWRiMGVjM2FhN2ZlZWI2OTMxN2QzM2E2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MzNjZDhmZWFlZTk2Yjg4Mjg3ZTU2M2UxYzVmNTcwZGQwOThjMGY0ZDU0ZTBhMDkzY2Y3NTE4NWE3YTJmNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZDBjZWE0ZDMzNWVkZmNlMTM1YTgyMjRkNjcxNGRlZjJjMGIwYWM5YWRlZjQwMTc3YTRmYTIwYWJmMjM4ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOTI2ZjhhNjY3NDdmNDRkM2M1N2NjOGM3MTgwN2RhMTJmYTQyYjY2ZGViY2IxYjc3OWZmNGI5MWVkNWJlZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_28cdda54ee1e4cd7885be0817efe596e",
+      "statement": "Todoist list route failures, including Todoist HTTP errors and project lookup failures, surface to the frame as a 502 JSON body carrying the error message, and all API responses are sent no-store.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/index.js#L117-L120",
+          "version": "repo-lines-v1:sha256:1f866ec60bd5e10346c49908ad5f1299ad419600572e78525ecc817f9773d5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFiOWE2NmY1ZTQwOWJiZWRkMWNjZDVkN2M0MDdjMjI2NTk0M2NmMDA1ZjZkOGVlN2FmN2IxOWQyNWY2NzhhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYzM2ZiMGNlNGQ3OGIwNTU1OGYwY2QxMDI4NjNhNzY5NTdmZTBjOTIwZDU2MjlkZjk4NTUzNDk1YWMwMzMyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYzMmIzOTU5ZDVkZWIzYzU2MDQ5MTUxYjdiOTc2YmJhZWVjN2UwY2MxYjU4ZDg4MDY3YjQzNWYxMzJkMDU5MCJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/index.js#L173-L178",
+          "version": "repo-lines-v1:sha256:8cf23d8d267ccbfc75c5d3444af84fd107984a59632b80701b39b5332bfb8d8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWMwMDk3YjU3OTE4OWJjMDExY2Q1ZmI5OWYwMzEyZGEzZGM5ODU1ZGIyNTI4MjJjOGI0YWEwYTc0NzViM2E2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTAyM2ZmYWYzN2UyNGRhNzY0ZDM4YzI5M2Q2ZjIxMTVhMDZiMzc5N2E4ZTBkMjk3OTBjZDRkMTEwZTRhYTc0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/todoist.js#L13-L20",
+          "version": "repo-lines-v1:sha256:e568bd0605f90d4a99addf29c4415d5713087e59be109501dfd4a7a06f4ab705:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE3Y2ZkMWQ3N2E2NDVjZWM2ZTI5ZmY2OTgwN2RhYTBkOGZhOTc0MWFmZmI1YjkyYWRhZTgzNzM1NTExMGMxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjgwNWJmM2Y0OTdmN2JjNTI0OWUyZmMzMmVlYjAzZTdjZmJkZWRkODBiNDI0ZWJhMDRhYTliMGYwMmYyMTU0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBjNDIzNzVhNjA4YmNiMGM0M2I0OTkwNzExNmQ0YTU3YjQxODI3MDc2MDFmZTkxZjRmMzRmNmU2ZTcyZWI1YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1e9c5c6164f402382a9aa45749a803c",
+      "statement": "resume() reloads whichever list the current tab needs when the platform shell returns from the background.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/lib/state.svelte.js#L329-L340",
+          "version": "repo-lines-v1:sha256:2732fe1e36e2b939fba5c775de3ba18ad925692ad1552c83fa88a88f839263bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2M2Y2MjQxM2E5YmM3M2IyYTlkMTM5YjI1Y2RkOTgxZWNkOTc0MWE0ZTA5NTJiNDRlMmMzOWE4YWNjOTFhNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZTJmMjkxMzM4ZWM5NjJhOGY2OWEzMmZmNzhlNjdjZjJlODZiZTAzMzVlNzQ4NmMyMWU4NzE0ZjU3ZTUwZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNzUxYmJiZjA4NTJmM2U2OTY0ZjVjNTQyOTIxYTEyNTM2ODcyYzM0MmFjNzdiMjY1ZGJiMjA4OWY5OWZiZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_23d12ef6c9734274a9dac91d0fbd9a06",
+      "statement": "List errors are shown under the List header and in Home's Tasks footer, where a TODOIST_TOKEN error is rewritten as \"Todoist isn't connected yet.\" and a cached list still renders with a Retry button.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L107-L115",
+          "version": "repo-lines-v1:sha256:efffe45bd2fad72d0471034d2906d6521ca2be80858d2190979fc7d11dd469b6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEzZTlkNjI2MDFkODA1MTJiZTdiOGU5ZDRjMDM0YmM2NWY1MDg0YTViNzU3M2E3YzJkODZmYTUxM2ZmNWFjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzYwNzNkYjljY2M3MjE2ZDQ2ZTg5OGQ1MDk3NDQ5ZGZjNmRiOGM2MDdmYWE0ZTYwMGI5OGFmNTNiN2EwZjZhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTk2ZmY5MGViM2UyMzk4NDg2YWY1MWNiZGIzOTMwODU2NWZhMmI4NmJiY2JhODJiOTJkZmZjOGQ4MmVhNDA0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBlZTVhYmUyNGYwNTMxYWU3MjgzZDJiYzMzZWE5MjBlM2JlNmY3NzQ5NGE5ZWUzNGM5MjAzYjI3NTI2MzljNSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L27-L27",
+          "version": "repo-lines-v1:sha256:a877e07fdba61fa4928d659ddf07fca36791de7319dcb393c77b37d1caf7db36:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg3N2UwN2ZkYmE2MWZhNDkyOGQ2NTlkZGYwN2ZjYTM2NzkxZGU3MzE5ZGNiMzkzYzc3YjM3ZDFjYWY3ZGIzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTg3N2UwN2ZkYmE2MWZhNDkyOGQ2NTlkZGYwN2ZjYTM2NzkxZGU3MzE5ZGNiMzkzYzc3YjM3ZDFjYWY3ZGIzNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZlN2ZkYWQ4MjYxMTFiYjJhMTBiNjIyMTMzOWJhMjZjMDEwYTEzY2E3NWVkZjZjNjkyMTgxZjA0ZjY4MjExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg5YThlZGQ1YmJmNjQwN2E4MjcyOTEwM2IwMmJjNjllZTFiZTJkN2MyOGU3ZDYwODhmYWY3OWUzZjFmNDJhZSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L29-L62",
+          "version": "repo-lines-v1:sha256:41c7262c4e8921ed092fb4be7ef060c941d709ab5cffc2eed6bc91d96979184d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZmVmZjY4NmU2OTZkNDgzZTNmOWMxMjlkMjViNmQ3MWYwM2NkNzg4YTc4MTQxMDdmMTMyZGZjM2E3NzE0ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NmY4ODZkNzZlYWQ5NTA0MzU5ZTE2ODU0Y2M1MzgzMTZiMWVhMWNhYzUyOWIyMmM0NDgyMmFiNjI3NWE1YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNzI5MzM1MjVkMjJjYWJhYTg2ZTc2YTcwYWVmZjE2M2Q2MjRjMzk2NGRhYWQwZWVmNTA0NDM4OTc1MGI1ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhODgwY2JkNzcwYjNiZGQ3ZTU3OTk2N2E2OGI4ZjFiMjg2NzA1YWE2MGFkMTZkMDZhYzg5YzNjYTkxZWVhMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_777e4b30feab42c6af9c0c8657767873",
+      "statement": "The Add control opens an inline field that stays open for successive additions, clears the draft only when the add succeeded, and an empty loaded list shows its own empty card.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L31-L45",
+          "version": "repo-lines-v1:sha256:64c94412ba3de9d6cc52dd45e080230b3f403595349ab92f0f4abc4bc0bff519:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1Y2IzZDI4NTUxNzgyMGNkZTNjYzg5YmYyYzE3YzFhY2E2YmU4NmI1MzEyNzQwZGUwOWI3ZGQyMmU3MTY0ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0MjAzM2RjMzNjYWE3NjEyZmU5MTJiNGIyYjVjMzgzOWFjOGE4OTIwZDEzZWQ3MzIxYzM5ZDVjZGRjODBkOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhZGZjYzBiN2NkMTE4ZTA4MzFjMmNmZGJkMGExYzg1YjYzYTU1ZjQ0MmM2ODU1NDcxYjhhMmRiMWZkMTA5NjEifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L64-L70",
+          "version": "repo-lines-v1:sha256:ce5d9e329d9924fe2824574a901be1f78c120c4061b94b0efff919bde4869769:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNhOTFlYzdhOThiYjQ2NTQwZDJjNDUxMDIxMzQ2Y2U2Y2YxOWUwMDAzZWQ4YjdjNGIyYmYxYjgxODlmZTRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA1NjMwNGIwZWVhYmQ4OGFkNGNiZGQ2MGJkZjQ2NjUxYWQ4NTdhZDFlMDEwNGU0MmFiZmY2YjA0M2FlOGVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk5MTA4OWFhYjA2ODM3MzFmOTJiMWNjYzNiNjc2MzZkOWY3NGI1MTg2MjE5YWYxYzRhOWMzNjg1NmI5MmExNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFmZGEyMzdiMGE5MTU1MDJkMmUzZTE2YjQ1NWU1MjY3OWVhNTRlYzkxMDQxMDc2Njg4MzcyZjYyYmE5YjE0OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5691733a559942cf9d65286945120f48",
+      "statement": "The API tests against a fake Todoist API cover project lookup across pages, Todoist order with hidden subtasks, dated-first to-dos, sections and assignees, add and complete including project_id and the close call, the 404 unknown list and 503 missing token, the bulk add with descriptions, and the sortTasks note rules.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/worker/api.test.js#L20-L97",
+          "version": "repo-lines-v1:sha256:c7151a4744f5b97ab511e4f3a843343238caf29a461312aa92d3cd5ab7930d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNjk0ZTBiZTg3YzdmYTk0M2U0YjM3MThmOWMwNDY0ODYxMmU4NjU2MmY0NjI3MjQxNTI2MzM0YTI5NjNkMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0OTkyMGRlODVmZDQ1MjljOWQ0YWRmNTUwMmMzMWIxOWY1NzljNTFhMzc4NDRhOTA4MGU0ZjIyOGIxMDE0NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OGJmYmRlZGM4NjUyYmFhZWJhODQ0NmI4MjE1ODM3OTIxZmU5ZDk0ZTU1M2Y0MDNjZjJjMjI4OWRkYTE2ZTkifQ"
+        },
+        {
+          "resource": "repo://dashboard/worker/api.test.js#L272-L277",
+          "version": "repo-lines-v1:sha256:8b11c2f999d4af92ef64de4f2c87aa78c7e36fd30da014ad07e5a418e49a75f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBhZTJjNWUxYTQ4NmZlMWRjMjE3YjEyMWVlMDEyZDJhN2RiNDkxMTdkY2ZjNTQxZjZhZGIyZDIzMjE0N2ZhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIxMjIwMTMyMWRhNGY5YWIyZTdkMmEzYjZiMDZkMDE4YTNhZGI4MzE0YmFkZmEwNWRjNGQ2NTM2YzkyNGE0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFmY2QyYjNhM2JjM2JjZWVhMTAxOTc1ZTU1NzlkYjRiY2YzODIyNDk1MGQzYWU4OTcxNGQ0MDMyOWQxM2E0MiJ9"
+        },
+        {
+          "resource": "repo://dashboard/worker/api.test.js#L294-L303",
+          "version": "repo-lines-v1:sha256:4c231b58779c5f5a3e5339a45972d7736e79897b2e13bc066157ecaf96e26519:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MmFmNjkwZGQ2NmU5YzViMjI5OGI4MjNmZmZhZTFjOWRmNGU4YzcyNjA3NmYwODQxNzkzZTIxZjI0YzU2ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MGM5NWRmMjc5YTZjNTZkYjYwNmRjZWRlMjIzMmQzMmQ2Yzc1NDg5NTYzZTVjY2MzNjY2NGY1ZDQ3ZGM2Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwM2QwNjkzNjIwNTY0YjhiM2JiMDk0MGQxMjlhZmMzYTNmODI1YjgxNDM1MDI0ZTg0NGFjNmNmYTNhMzQ1YTkifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

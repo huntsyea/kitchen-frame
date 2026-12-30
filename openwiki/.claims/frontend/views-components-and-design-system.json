@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:224de126276455205264aec34e1c13caf5b3707e7003fb306d547b5ca65f621b",
+  "pageVersion": "sha256:04228857341b847eaab47b0388a40b7ab84093111f1be756de2f4e4678bf0f6a",
   "claims": [
     {
       "id": "claim_0eb699c6eb754973b1731df4bb0d335e",
@@ -153,7 +153,7 @@
       "statement": "Ambient is a full-screen black stage that shows a large clock, date, weather, next event and now playing; when photos are visible it aligns content to the bottom over a gradient scrim with a cross-fade between slides.",
       "evidence": [
         {
-          "resource": "repo://dashboard/src/views/Ambient.svelte#L45-L104",
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L46-L105",
           "version": "repo-lines-v1:sha256:3f0309638856518ac71feba1b29fec5ea5f62c87f41c784634d2d701cad93a79:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNjA0YWUxZWMwZDUxMTU0NTRhNDlhMDM4NGJkMjMyNWNjYjc4OTNlNjFmMjNmZWFkMTAxODg1Mjc4MWZmMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiOTAwNDUxNGRkOGJiNTI4N2I1OGUzODVhZTM4NzJiYjllZTdjODllNjFjMGM1ZmUxYWI4NTBmZWE1NjVhNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5YjgwOTg1NDBiNzcwZWU5NjFlZGU3ZDFhOTdkNjAzYmEyMDg0ZTU1OTZhMjRjNDI3Nzc5MDA1YmQzYWUzOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -167,10 +167,176 @@
           "version": "repo-lines-v1:sha256:e7f9fc1018d3f52160365c20acb8f145c38e76298fd2ead6cceb852c0312be6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzM2FlNzZlZWU5YTljYWYyNzQ4ZmE1MDFhZDk1OWU3MTQxNzA4ZmU4N2NjYzRiNmMxZDBmNWJkOTgxMWMzMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMTZlMzkwODBmMDA2MDE1MjVhM2I2ZDk5MGI5ZGVkYmYwNmM4MTk0OTk5ZDZiMjY2ZTJmZTJkZjg5NjQwNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOWI5NjljOGU5NWFiYjE3YzZkOWFhODA2M2UzZWUzMDk0ZTk1MGVlYTdiZDRmMTM2MGE4ZGJiNzM0OTdiYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYWFiZWFmZWQ1ZDIxZjhlYzZjY2U2OTk1Y2M2MzQ2ODhmNzdmZWUwZmNhZDdjNGNkNjI5NGEyYzExNWRjMWMifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c61350d6d689411d846e4b05577b3750",
+      "statement": "The TV build rewrites the single built CSS asset after bundling: legacy-css.js replaces Svelte's `:where(.class)` scoping with the plain class and appends `sel>*+*` margins for flex gap, leaving grid gaps untouched and skipping flex containers it cannot identify from the rule or an earlier flex rule.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/scripts/legacy-css.js#L1-L57",
+          "version": "repo-lines-v1:sha256:2a4fca359b8b1045d7ea7137698a0c8a8849045a42ac17c698336ecd9723b2ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMzczZjU2YTYwYWQ5NTIwNjcyOTg0NzcxYmQ5Y2JjNmMwZjMxMGUxZWNmODc2MzZlM2RiODJlYTQ5YjI2ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OWJkZDQ1N2I0ZWMwM2UyOGE0YjY5YzhiMzE3NTM2ZjM5ODRkZGQyNjFiYjIyNjk0ZDFhY2VlNjViN2ZkM2QifQ"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L27-L40",
+          "version": "repo-lines-v1:sha256:22e663605552d114021efbdf6995f48b221a63c8882e9efcc4e1430a1879f1c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyY2VjYjE0NGE0NmY1ZGNmMTJhNjE2OWZjZWVkNzY5NWU4Mjk0YjA5MGRlNzZmMzY2MWNkZDAyNDkzMDAxNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNGQyMmNlMTYxYmIyMGZiMmMwMmIzNDdmNWJjMDNjMTI2NTUyZWM2ODU5ODkwM2YyMzRhMGNjOTBjMjNlMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72e145b6d44441b689c3e398575a0b6c",
+      "statement": "The TV build emits one stylesheet (cssCodeSplit: false) and runs the legacy CSS plugin only on a production build at post-enforce, so there is exactly one CSS asset to lower for Chromium 76.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/scripts/legacy-css.js#L10-L24",
+          "version": "repo-lines-v1:sha256:f601461cd2a5fb1ad14f186f59cb10f9b209f44116bfd00d801ed04db7af7b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTcxYjlkNGFjOGViOTg5MzE4Yzg4MmIwNTJlOWMzMTRjYjA0ODg1Y2FmZjZlMGM1YTFhNGQ1MjIwMzU5NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzOGY4OTA5OGRmZjMzNTM2MjIwZTQzZGFlNjhjM2JlNDEwMWI2YWQ5Mjc3M2M4YjkxZGMwZTgzOTllZjJhZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZjQ3OThhZTRlYWM4OWU0ZjQwNmVjMDQ4NDAwYmI1Y2E4YzIxNmU2ZDkwNTI4OWRjM2VhNjU5ODI2MWY2MWYifQ"
+        },
+        {
+          "resource": "repo://dashboard/vite.tv.config.js#L27-L40",
+          "version": "repo-lines-v1:sha256:22e663605552d114021efbdf6995f48b221a63c8882e9efcc4e1430a1879f1c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyY2VjYjE0NGE0NmY1ZGNmMTJhNjE2OWZjZWVkNzY5NWU4Mjk0YjA5MGRlNzZmMzY2MWNkZDAyNDkzMDAxNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMDQwZTA5NWE5NGUyYWRhNzRlNDIxZjM3MTg3NTFhOTFhODEwYmZkNjZmNDhmNGU5MzljN2I3NDgwZWI2NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNGQyMmNlMTYxYmIyMGZiMmMwMmIzNDdmNWJjMDNjMTI2NTUyZWM2ODU5ODkwM2YyMzRhMGNjOTBjMjNlMDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cef5f429b2d24e36be7b94b7b502e9b2",
+      "statement": "Gaps the shared views still have on Chromium 76 are patched in platform/tv/tv.css under `html.tv`: square recipe cards with a padding-top pseudo element instead of aspect-ratio, word-wrap instead of overflow-wrap: anywhere, an explicit 100% size for the absolutely positioned clock-screen button, and --tv-w/--tv-h standing in for 100vw/100vh because TV zoom would scale viewport units twice.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/main.js#L16-L25",
+          "version": "repo-lines-v1:sha256:f35c44bb217c39a7a4dab04db3d58e28178848b5513f19b9815bfabb49681739:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NmU2MTAxODFmNTZlNzliMWM0MTFhMGExYjkwZjYxMzNlZWNmYmNiOThiOTE3N2IxZWEzYzU2NTMyZDhlYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYWFjMDJkNjY4OWM4Njg5NWYwNjVmNWE0YzVjOWQ4MTkyYjNiYzQ0ODFiNzAxYTg4YzJkNzNhMTJlNzlkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3M2JjZGE2ZjRmYzlhMTU4MjJhZDY2NTczOTQ1MWE2MTUyOGU4ZGE2ZjE3OWMyNWMyMmE3YWI5MDE3N2FkNWIifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/tv.css#L33-L46",
+          "version": "repo-lines-v1:sha256:856ece4f42da12258e236d651758bc93dddfbcaee9973b7138fb3bf402688882:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZWEwZGM1YTBjMWM4Nzg5MzhiNzA5NDU1YWVhNTk2ZjcwNTk5ZGY4NDExZWQzMjY1N2UyMzE0N2MxOWExZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NmMwZDAzODliNWNkMGJhZDljZTA0YTQ5MjdmMmY1N2FiOGU3YTNmZTFiNjVmYjI5YjE3NzIwYzhiZmUyNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YjJkMDU1MDc5MDczMGI1OTJiZjM1MDM0MTE1M2NlNTFhOGZjOGExYzljYTg2ZTY2YzY5ZTg3NzQ4NjIwYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d546942d10564851a586ea423a12f162",
+      "statement": "The TV layer adds its own theme-aware --focus token (blue in light, cyan in dark) and draws the remote focus ring as an inset box-shadow over the shared class hooks .card, .seg button, .row, .ing, .done, .more and .back, so those class names affect TV appearance as well as layout.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tv.css#L1-L31",
+          "version": "repo-lines-v1:sha256:80a5d58cdf3164b4ca6e1d61dacd507e1e22b5d2256d629e70544e62043c1426:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTkxZjg1ODZhYmRiMjViZDFiYmEwYTdhN2I4OTNlYzRmYTc2YzFmODU0MGRlZTQ5NmE5NmRlMTMzMDNmYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZDFlMzExMDg3ZTMxZGQ1YzVjNDk2ZTZjNzc5ZjQyODZmZDIwMGVjODFmZmRhYWFiNWViZTFkZmU5MGVkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlN2M5NzYxZmIyZWNmNTJkZjRkYWFhNDMzMGY5MGQyMjc4MmIyYzU2OGFiNDBiODRhYjQ5ODU5NjViNTgzYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9fcdec1c6e941e8b4ceb3c5011c7c57",
+      "statement": "The TV remote layer decides focus from DOM queries rather than view-specific events: candidates are enabled buttons, inputs and [data-tv-scroll] elements inside the active layer, and the layer is resolved in order .tv-connect, .cover, [role=dialog], .detail, .stage, body.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L14-L44",
+          "version": "repo-lines-v1:sha256:db5b388f41c3a77fe2136c26734a8a9c1735a9f5eca5f5d6532939b4980a79ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5Mjc4ZjE2YzQ3NzZlMjYwM2M5M2I2YzJmZWI5YzQ2N2YyNGFlZmRkYjRmYTA1ZTdkZDg3ZGI3YjliNDk0Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNTFhNzY4MTQwNWU3ODg0MDMyOGRmZWVlMzJmNWZmNWExODI5MDMzMjhkNWZjMTkyZTc0ZGNiZmM4ZDhkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YzY2YTI2ZjYxOTZjYWY4OWNlYjM5NThhZjQ2OWNmNWE5NGJjODQyNjNkZjM1NzQ1Mzc3ZWI0YmE2OWI1MzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_418c997c7d7b444b90eff29b7af899f3",
+      "statement": "Long text regions become their own remote focus stop when they overflow and contain no button: remote.js marks elements matching a fixed selector list (.cal .scroll, .month .list .events, .steps .scroll, .cover .body) with data-tv-scroll and tabindex, and Up/Down scroll them before moving focus on.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L110-L122",
+          "version": "repo-lines-v1:sha256:9898c37157b45a49289afb671d87969be0b0f27f94b273fb955a820cb6b66c02:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyOTg0NTkyMmE2ZmJlNDMzMWIwOTkzYjY5Yjc5YTIxYzg2NWY2Yjg1OWFjNzA1MzVjYWRiNjMwNDJkYWRlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlODY2MzYxOWM4MTI5YjMxNGIxN2UzOTA3YWRmMTQyMmI4MTViNWE4ZjUwN2FiYmVkN2U5ZjM2OTRjOTE2MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMjhjODkwZTk0ZTRjNmE0MGU0OTRlNDE0ZjcxYWRjMWYwOWJlMTZhNzc3MTYwNTU1NWZiYjAzOGY1ZTgzOGMifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L14-L33",
+          "version": "repo-lines-v1:sha256:4721a9a30c1addc5ad1afc99514e1b5b2dd783aced6e7673a307f971425f3bfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5Mjc4ZjE2YzQ3NzZlMjYwM2M5M2I2YzJmZWI5YzQ2N2YyNGFlZmRkYjRmYTA1ZTdkZDg3ZGI3YjliNDk0Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNTFhNzY4MTQwNWU3ODg0MDMyOGRmZWVlMzJmNWZmNWExODI5MDMzMjhkNWZjMTkyZTc0ZGNiZmM4ZDhkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNWU3MDNmMDdmZjRhMTYzODYzYmI1ZjEyODk4MDg5ZjYxNGVkMTk0OGQ4MjBkOGVlNmYzYzk1NDFiNTFjZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c3f31a707df467d9af4bcea0117e0f2",
+      "statement": "TV Back steps out one level by clicking known view hooks (.detail .back for a recipe page, form.add button[type=button] for the list add field, .cover .x for a message, the Settings state, then the clock screen, Home, and exit), so those markup hooks are part of the TV contract.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L145-L162",
+          "version": "repo-lines-v1:sha256:254a9709cc7fe1919ce8d7c4e6dbb070d1ec8ff2dd8d807cb6ad91e36d52d7a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0Nzc0MjRmYTg5YzhiMGU3Nzk2MGQ4MmJlZThlNTA1MWQxMmZiOTlmMDM3MzI4Y2I1MGQyNzU3ZDZmNGE2MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlYTg1OWM2YzI4MzA5ODliZmZjN2JmYzY0NDk3MGE4YWQ1M2RiMzdiMzkyZDgxN2E1OGFhZTUyYTU4MzVmNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ZTExOWMzODhhMDNjNzZjZTJiNjE4Yzk5MmNlMzJlNTg2ZDZjNjA1ZjAxODFlOGE2ZDU2MmU4N2NmMWIwOGUifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/views/List.svelte#L50-L56",
+          "version": "repo-lines-v1:sha256:b1e7c697e0bf6838b481812cf0b3ae0e9c820fd52cbba34a0b88da4d320878e3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBkODYwNGViZWFkYjlhYTFmMDUyY2Q2YWI5NzQ5MzhmNzdjOGNmOGU3NDJjMzlmNWEyMTNlYjIxMDA0ZDE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdmNGFjNGJmN2YxNjEyZjQ1MWJiM2Q5OGY3MjdkZmIzNjk0MDJlZGNhZDg3N2ZkNjM0MmYyYjE3NmM5YzAyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQzOTkzY2QxZDk1MDQ2MDJhMjUzM2NjOTkzNzc1NDVlZGRiM2FjZDllY2E4MmVlZTM0YTRjNWY0N2NlNGQxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE5ODNiZDg4MDQ5Y2NmMjhlYjkwNGE0NWY4Yzc1MzRlYWFhMDc2Y2JiYWU4OWMxZjkwMjcyNTUzMTNhYjIxMSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/RecipePage.svelte#L30-L32",
+          "version": "repo-lines-v1:sha256:499ebe2c982439aca96425314ff2cd4056dc7fda250d488552e64d6e9d1f4e3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDNlMjAxMzNlNWI4ZmRiMTc1NzhiZTE0N2FiMzE5ZDlhZWY4ZDg1ZTY1ZGM1YzBjNzE3Mzc1NDk1OGM0OTRmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZjN2ZlNWQ5NmU5OWNlMmIzOGIyYmNjNzM4OGExNzBmM2M5MjQ4ZDRjM2M2NTY4NjBmYTljODAzMTNkOTFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU5N2FkY2E2MTRiZGRlZWM5OTFkYmU2NmI2YjYzN2QwNDhiMWY0ZTkxOWM1NWE3NTJkOWVmZmI5N2ZjNDljOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlkYjliNTZhNmU2YzEwOTA3ZTRkZDYwM2I2NTk0NjA0NTE5MTI2ZDZmNjk5MzcxYzBmNmFhNWExOTY3Y2IyZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c688fd96b4d48698c1ecca100201a93",
+      "statement": "CH+/CH- and the number keys drive only nav[role=tablist] [role=tab] tabs, so the view-level Week/Month and Explore/Saved segmented controls (div.seg role=tablist) are not part of that cycling.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L134-L143",
+          "version": "repo-lines-v1:sha256:b09c0c46f7153c8931e51a1f60209ed08fcd82581272ddcdf19d7f5b161cf558:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMzk0OTBhNmYyYjVlYzBlOTk5NmY4ZmNlYjAyOTc3MjkwNzRlOWFmODU0ZTQ2YTM5OWFlZDljZjBjMTM3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1MjVjMjgxOWIzN2JhMWY0NmJlOWVmOTRlNzYyOTcwZDAxZGQ5ODQ2ZDljODQwMTNhMTg3NTY3NzM4N2E5YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNGNmMGQzYWZiZjQwODBiMjg3ZjBkODE1Y2NiOTUyMjk1M2NkZTcwM2VhY2JjZDI2Zjc0ZGZmNzY2YjUyMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0M2U1M2UyNmE4OWU2MjgzMGU3YTgyNjIzMmRiMjRiYmE4YzlkZDdmNzliMTQzODkzODA1YjNhMzlkNDc3NDkifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L205-L212",
+          "version": "repo-lines-v1:sha256:f2d91d43722cc8d304bbde75c427b2dc9ff4b698941c800b08c78c54eceeaf7e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y4M2IxM2VmN2VlOTI0ZTA2ZTAyNzQxNTE2N2YxM2RiMjkwNTE0ZjJiZGZhMjdkMDA0MzY1OGI5YzIyZWE0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODUxNTZhNTExZmVmNjY0OTZjMTg5NWU1MzgzYTE1Mzg2M2JmM2RkZDY1Njk4ZWNlZjQ4ZWRlOGEwYmY5NjE5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzJjZDc3M2U4OTk3NTI3Y2Y1ZTc5NDQ0NDYyNDRhZWZiZGRlZDY0MDU5YjI0YzUzOGJhN2M5ZWIyZTcxOGVlYSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Week.svelte#L41-L44",
+          "version": "repo-lines-v1:sha256:3f0026d95a76cd84d81b0a38ae041d42eb4ea2665894739893e45e936513c27d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IxMjU5ZDE5N2VhMmJjMGVjNDA3NjA2M2ZhNTdlZjQzYzgwZTBkZTgyYWJmMDNiMmRmZmY4MzdjOWNkNmQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODJmM2NmZDExZGE2MTUwMTk3YWNlZWQwODQwNmFjNjRiMDUwMzQwZGU3YmMwNDEyNGE0Y2I3ZWZhNjcxMzQwYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODA2NjJjN2Y4NDJiZjE4NDYyNjk0NzVmNTc5MzMxN2RmNzY4NzliODQ0NTcwMzQyMDVmNjkyOGUyOTY0MDkxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTBiYTgwMDA4MDg3YTk1ODdjZTE2MTFkM2RiMzA2MGEyYTI2MDBiOWRjNjg2ZDcwMjc0ODgzMGFlNTUzMzBmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11a7b948a3f846a28daccd36d5918a6f",
+      "statement": "NowPlaying renders only on Home; a tap opens the Music tab and its inner button pauses in place, while the clock screen draws its own inline music line, and the card (a div role=button) is not a TV focus stop because candidates are buttons and inputs.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/components/NowPlaying.svelte#L1-L23",
+          "version": "repo-lines-v1:sha256:32757a1df76855da95351f1076029cc9861dd12643f6cb181c132db17beae4a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMTRhMzIxMjBjMDM0ZWFmYzc2ZDQxMzgxNjZiZWI4YzdhOTY4YTM2MzNhMDAwOGU3NGY0MDZkZDlkMjEyNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjUxNjU4YzRmZjAzNWZlY2RlYjRjMjY5ZWZiMmQzM2E2N2FjOTkyOGEyYTZjMmQyZDlhMTQ2MzBhMGVjMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlOWI2NjMyYjU1YjYyOTkyOGZlOGRjOWMzMzlhY2VhMDIwZGQwNmVhNDBjMjU0OWM2NzFlN2FjZDM3ZGU2ZmQifQ"
+        },
+        {
+          "resource": "repo://dashboard/src/platform/tv/remote.js#L14-L14",
+          "version": "repo-lines-v1:sha256:a9278f16c4776e2603c93b6c2feb9c467f24aefddb4fa05e7dd87db7b9b494cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkyNzhmMTZjNDc3NmUyNjAzYzkzYjZjMmZlYjljNDY3ZjI0YWVmZGRiNGZhMDVlN2RkODdkYjdiOWI0OTRjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkyNzhmMTZjNDc3NmUyNjAzYzkzYjZjMmZlYjljNDY3ZjI0YWVmZGRiNGZhMDVlN2RkODdkYjdiOWI0OTRjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM1MWE3NjgxNDA1ZTc4ODQwMzI4ZGZlZWUzMmY1ZmY1YTE4MjkwMzMyOGQ1ZmMxOTJlNzRkY2JmYzhkOGQ0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjgyMWEyYTE2MTIxZDdmNDYzMTkyNjQ2NDNlZjlmMmE5YmQzYzI4Y2FlZTY1Y2VhZjVjZmYxYzg0Y2ZlMGExMSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Ambient.svelte#L65-L67",
+          "version": "repo-lines-v1:sha256:44d66a149f9d52aaca610db8c3d2570d9f9bf72940bff5e59d0060ed13d44c3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNlYmQ5ZDBmMTI4OWQwMDY4YmFhYTMyZTlhZTMyY2M1NWNkM2Y5MDVmODBkMjY5Y2U4YTdhYzRmNjU1MGY3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQzMGYyODE0N2NhNjMzOGNmMjkyNmEwNzA3MzFiMTY3MjFlMjdkZmU5N2E4MDM3NjljNmMyMTg3OTQxODc2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E4OTM4MjkyZmZiYjJiZDQwZmVmMzgyN2M4OTBmNjkzOGFiYjlkMWZjYjM3MTgyYmU0YzgzN2U2NTQyMjU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmMwMTRlMDkwYjEyMmFiOWExNjYwZGQzNDBjZjkwN2Q1MzU2ODllNDQxZWU1NGU1NTdmNTk4NmZhZTg2ZjdmNyJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L34-L34",
+          "version": "repo-lines-v1:sha256:4253258f31f63d7a53ded20718cfbe8bfec88f59525a6c1662a03d753b327544:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI1MzI1OGYzMWY2M2Q3YTUzZGVkMjA3MThjZmJlOGJmZWM4OGY1OTUyNWE2YzE2NjJhMDNkNzUzYjMyNzU0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI1MzI1OGYzMWY2M2Q3YTUzZGVkMjA3MThjZmJlOGJmZWM4OGY1OTUyNWE2YzE2NjJhMDNkNzUzYjMyNzU0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFkYjg0Y2RjYTlmZDA3YzM4ZDI2ZTE0MDkwMzAwNWVmYTBjZThmZGM3NmJjOGZjNjQzOTMwNGQzYmU0NzY0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGFkZjhmYjFjZDYyYWE0ZDk4NmExOGQ3NTdlYjllN2QwMjhiYTVjOWUwMjc4NzQzNDJiOWVkMzZjNmMzOTEwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fbe1b9a984648de85dbee93658edff0",
+      "statement": "The style accent rule is enforced by convention across views: -text accent tokens colour text (.more, .done, .back, overdue dates) while the plain accents fill rings and icons, and the task completion ring uses the view's injected --accent.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/components/TaskRow.svelte#L35-L36",
+          "version": "repo-lines-v1:sha256:f746aecfb316960044badd18cd057120278e8e2735eea75e71d8c95d1126dec5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWYyNzEwYTAyOTAyYzA1Yjk4MmJmMzFiNDU2NjA4NmEyZmE5Yzk4OTc0NDQ2ZWY3ZWQ5NjViMTA0ZWQ5ODZjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4MmIzYmMwOTc1MDY2MGRlNGRhMDJlMmQ3ZGJkODY2NzU1NmQwODAwNGFhNjM0Njg2YzVkMjAzMmIzNjIxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ2ODcyMzMzZjYxZmYzZmQ4ZTM3Njc0NTcxNTE3NWZiYjlmNmE0YjdjYzg5MTRjYjk4MDY3OGRhNDU1NzI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjc4YmEwYWNhMGY5OGQ1OGY1ZjI5ODBhZjgxZWVlMjRhOGE5Y2U5MjA5NmZmMTJjOWU4NzU2MmFjY2ZkOWZkNiJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/style.css#L18-L22",
+          "version": "repo-lines-v1:sha256:e2b1891536d57f4a113fa0641fe256a711413b22fef67e1bfac729985f0948ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzg2MWI2ZGE0ZGMxYjkxODFjODcxZTRkOWU2MGM5YmU3NjU2OGUyMWQ0MWMzZWRkYTg0M2Y5MTlmYjYzZWQ0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDU1M2RlODM4YWMzMzE0YjRmOWJkODc1ODc2YTZiMTlmNGZmYWQ0NjZhNzY0NjQ4MWI3OTlhZDUzY2JjZThlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzc1NDcwNWFjYzgwMjk2ZjQ4NjE5MmZiYzk5NTYyY2I3NmUzMzM4MWVkNTQ4YjlmZmYwNzlhMWFlMWY0ZjdlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk2YjU5ZjQ3MGNlOTZmYWZmNmZkMGJkZjkzNDg5Y2RmYWNjNjFiYzVjMmU1MGRlZWNkMzcxMjIyNGM0OGY2NSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Home.svelte#L151-L151",
+          "version": "repo-lines-v1:sha256:4334e2bd951d568dae1aaadf3eadff77fb6d52b1f0c383ed3dc8674f5cb8b055:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzNGUyYmQ5NTFkNTY4ZGFlMWFhYWRmM2VhZGZmNzdmYjZkNTJiMWYwYzM4M2VkM2RjODY3NGY1Y2I4YjA1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzNGUyYmQ5NTFkNTY4ZGFlMWFhYWRmM2VhZGZmNzdmYjZkNTJiMWYwYzM4M2VkM2RjODY3NGY1Y2I4YjA1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2VmMWQwYmVlMGQyZGRjMWRiNWNiZGE2MjFlMGExN2I0NTFkODgzZjI5MmQ5MTk0YzgwMTYzYzZhOWRlMjI4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGViMGI4OTNlZDRkYmQ2NjFhODg5NzU5NzAxNWM0NDk3ZGJiNzA1MDYzNjI1OGExZDI4ZWUzZWY4OTc0YjZlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5bdf7f095a9d4460b6a452fcb20078e7",
+      "statement": "Music's artwork box is sized as calc(100vh - 224px) rather than with aspect-ratio, so the layout is complete on the first frame after a tab switch and the TV build only needs to restate it in --tv-h terms.",
+      "evidence": [
+        {
+          "resource": "repo://dashboard/src/platform/tv/tv.css#L35-L36",
+          "version": "repo-lines-v1:sha256:63f987a6e9d141c01af05801ee0b1295bafcd8b0fff037d51db2793ce8afd654:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlmMDI2MDEzNWVkMzY4MDlhMzlkMTM3ZTczOGRjNGFlZDM3ZGIxNGFkYmZiOGU4MWQ0OTUzYjUxZTQyYmM2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYxYTAzYTA0MzY1ODFhZTY3NDk5N2U2OTdiMjkzYWZjNmJjNGU1YTkzZDEwNjQ0ZDhmNDliODJjZDgxMjA4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U3Yzk3NjFmYjJlY2Y1MmRmNGRhYWE0MzMwZjkwZDIyNzgyYjJjNTY4YWI0MGI4NGFiNDk4NTk2NWI1ODNhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI5YTY5N2JhYmRiZDllOTEwZGU0MWE4NTgxOGZiZGMyMzA4ZTMyZjFiY2RmODM2YjQ3MmJhMGZjMzc0YTA5OSJ9"
+        },
+        {
+          "resource": "repo://dashboard/src/views/Music.svelte#L117-L121",
+          "version": "repo-lines-v1:sha256:dbca031dd4ddba67ec75e3119c3d8e9af50334464d632a1331a0924ca27803c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFiZmU3Y2ZlNzhjN2FjMjI1YTNiY2MwZTBjMTI4NzE1YzNhZTgwNDE2YWJiOWZkMTQ1YzVhNjhmMWY1M2U1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDA0YjAxYjQ2ZGQzZTlmNzE3OWFhMTdjODcyOGRmYTQ0NGI4Mzk0MTAwZTg5NDljNjc2ODU5ZjM0MjJiYzM3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmYxMDdkZGEwMzhlOWRmN2IwNTIwMmY5ZjVjYTdmNTU1ZTU1ODdlZTZhMTg3MzZkYTEyZjQzM2VlZjM1NjY0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNmNTg3ZGNjZTc4MGYwOTRjMTRmNjA0NWFiM2NkYTI3ZTdlNmQ5MTE2MTVlMzM2ZGQ1NmQ4N2ZiZjhmOWNiMyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.7.2",
-    "at": "2026-10-13T17:09:19.129Z"
+    "at": "2026-12-29T18:01:38.058Z"
   }
 }

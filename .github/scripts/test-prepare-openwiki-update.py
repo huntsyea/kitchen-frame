@@ -14,7 +14,8 @@ class PrepareUpdateTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.git('init', '-q')
+        self.git('init', '-q', '-b', 'main')
+        self.git('remote', 'add', 'origin', '.')
         self.git('config', 'user.email', 'test@example.invalid')
         self.git('config', 'user.name', 'Test')
         for path, content in {
@@ -51,6 +52,29 @@ class PrepareUpdateTests(unittest.TestCase):
                        capture_output=True, text=True)
         self.assertFalse((self.root / 'openwiki/.run.json').exists())
         return dict(line.split('=', 1) for line in output.read_text().splitlines())
+
+    def test_main_advanced_during_generation(self):
+        self.git('commit', '--allow-empty', '-qm', 'New main')
+        self.git('checkout', '-q', 'HEAD^')
+        self.assertEqual(self.prepare('success')['has-changes'], 'false')
+
+    def test_update_branch_deleted_during_generation(self):
+        self.git('update-ref', 'refs/remotes/origin/openwiki/update', 'HEAD')
+        self.assertEqual(self.prepare('success')['has-changes'], 'false')
+
+    def test_update_branch_created_during_generation(self):
+        self.git('branch', 'openwiki/update')
+        self.assertEqual(self.prepare('success')['has-changes'], 'false')
+
+    def test_existing_update_branch_unchanged(self):
+        self.git('branch', 'openwiki/update')
+        self.git('update-ref', 'refs/remotes/origin/openwiki/update', 'HEAD')
+        self.assertEqual(self.prepare('success')['has-changes'], 'true')
+
+    def test_remote_failure_is_not_a_successful_skip(self):
+        self.git('remote', 'set-url', 'origin', './missing')
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.prepare('success')
 
     def test_failure_status_only(self):
         self.assertEqual(self.prepare('failure')['has-changes'], 'false')

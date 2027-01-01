@@ -37,5 +37,18 @@ if [[ "$outcome" != success || "$status" != complete ]] &&
 elif git diff --cached --quiet -- "${paths[@]}"; then
   echo 'has-changes=false' >> "$GITHUB_OUTPUT"
 else
+  # Generation can outlast a merge. Don't recreate a deleted PR branch or
+  # publish documentation against a superseded checkout. Keep Git's lease intact.
+  refs=$(git ls-remote origin refs/heads/main refs/heads/openwiki/update)
+  main=$(awk '$2 == "refs/heads/main" {print $1}' <<< "$refs")
+  : "${main:?Missing main branch on origin}"
+  update=$(awk '$2 == "refs/heads/openwiki/update" {print $1}' <<< "$refs")
+  checkout=$(git rev-parse HEAD)
+  previous=$(git rev-parse --verify --quiet refs/remotes/origin/openwiki/update || true)
+  if [[ "$main" != "$checkout" || "$update" != "$previous" ]]; then
+    echo 'has-changes=false' >> "$GITHUB_OUTPUT"
+    echo '::notice title=OpenWiki update deferred::main or openwiki/update changed during generation. The next scheduled run will regenerate from the latest checkout.'
+    exit 0
+  fi
   echo 'has-changes=true' >> "$GITHUB_OUTPUT"
 fi
